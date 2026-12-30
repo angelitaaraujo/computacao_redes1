@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fila e perda de pacotes — Redes de Computadores I</title>
+  <meta name="description" content="Ajuste a chegada, a taxa e o tamanho da fila. Veja a fila encher e perder pacotes.">
+  <link rel="icon" href="../index_files/logotipo.png">
+  <link rel="stylesheet" href="../css/basecoat.css">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/animacoes.css">
+  <script src="../js/tema.js"></script>
+  <link rel="stylesheet" href="../css/acessibilidade.css">
+  <link rel="stylesheet" href="../css/redes1.css">
+  <script src="../js/acessibilidade.js" defer></script>
+  <script src="../js/visao.js" defer></script>
+</head>
+<body>
+  <a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
+  <header class="futuristic-header" role="banner">
+    <div class="top-bar-flex">
+      <div class="brand-title"><span>🚦 Fila e perda de pacotes</span><span class="brand-badge">E4 e E10</span></div>
+      <div class="control-group" role="group" aria-label="Controles da página">
+        <a class="btn-icon" href="index.html" aria-label="Voltar para Animações">← Voltar</a>
+        <button type="button" id="btn-som" class="btn-icon" aria-pressed="true" title="Ativar ou desativar o som"><span id="som-icone">🔊 Som ativo</span></button>
+        <div class="zoom-group" role="group" aria-label="Zoom">
+          <button type="button" id="zoom-menos" class="btn-icon" aria-label="Diminuir o zoom" title="Diminuir">−</button>
+          <button type="button" id="zoom-reset" class="btn-icon">🔍 100%</button>
+          <button type="button" id="zoom-mais" class="btn-icon" aria-label="Aumentar o zoom" title="Aumentar">+</button>
+        </div>
+        <button type="button" id="theme-toggle" class="btn-icon" aria-label="Alternar tema claro e escuro">🌓 Tema</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="anim-main" id="conteudo">
+    <nav class="anim-breadcrumb" aria-label="Você está em"><a href="../index.html">Início</a> › <a href="index.html">Animações</a> › Fila e perda de pacotes</nav>
+    <div class="anim-titulo"><h2>Fila e perda de pacotes</h2><span class="quadradinhos" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></div>
+    <p class="anim-sub">Pacotes chegam em horários sorteados e esperam a vez de sair. A semente guarda o sorteio: a mesma semente repete a mesma história, então dá para comparar duas configurações de forma justa.</p>
+    <p class="so-simples">🚦 Se chega mais do que sai, a fila cresce. Quando enche, os pacotes se perdem.</p>
+    <div class="pref-bar" role="group" aria-label="Preferências de leitura"><button type="button" class="pref-btn" id="pref-movimento" aria-pressed="false">✋ Sem movimento</button></div>
+    <details class="theory-details">
+      <summary class="theory-summary"><span>📖 Teoria em resumo</span><span class="seta" aria-hidden="true">▼</span></summary>
+      <div class="theory-grid">
+        <div class="theory-card"><strong>Intensidade de tráfego</strong>La/R. Compara o que chega com o que consegue sair.</div>
+        <div class="theory-card"><strong>Perto de 1</strong>A fila cresce muito, mesmo sem passar da média, por causa das rajadas.</div>
+        <div class="theory-card"><strong>Descarte</strong>Fila cheia joga fora o próximo pacote. Quem percebe é a ponta.</div>
+        <div class="theory-card"><strong>Fila grande</strong>Perde menos, mas faz todos esperarem mais.</div>
+      </div>
+    </details>
+<section class="ac-card">
+<div class="ajustes"><label>Chegadas (pacotes/s): <span id="ao">80</span><input type="range" id="a" min="10" max="200" step="5" value="80"></label><label>Saída (pacotes/s): <span id="mo">100</span><input type="range" id="m" min="20" max="200" step="5" value="100"></label><label>Espaço na fila<select id="K"><option>3</option><option selected>8</option><option>20</option><option>100</option></select></label><label>Semente<input type="number" id="s" value="7" min="1"></label></div>
+<div id="nums"></div>
+<div class="rola" id="q"></div>
+<div id="ctl"></div>
+<p class="ac-explica" id="ex" aria-live="polite" style="min-height:4rem"></p>
+<div class="rola" id="g"></div>
+</section>
+    <nav class="prox" aria-label="Voltar ao texto"><a href="../encontros/e04.html">Texto do encontro 4</a> <a href="../encontros/e10.html">Texto do encontro 10</a></nav>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-container">
+      <p class="footer-brand">Redes de Computadores I · Profª Angelita Rettore de Araujo</p>
+      <p class="footer-pill">IFC Campus Videira</p>
+      <p class="footer-year">© 2027 · Bacharelado em Ciência da Computação</p>
+    </div>
+  </footer>
+  <script src="../js/icones.js"></script>
+  <script src="../js/redes1.js"></script>
+  <script>
+(function () {
+'use strict';
+var $ = R1.$, ev, res, pp;
+function sim() {
+  var a = +$('#a').value, m = +$('#m').value, K = +$('#K').value, g = R1.rng(+$('#s').value || 1), t = 0, fila = [], serv = null, livre = 0, perd = 0, n = 0, esp = 0, at = 0, serie = [[0, 0]], T = 6; ev = []; var ts = 1 / m;
+  function marca(x) { serie.push([x, fila.length]); }
+  function ate(x) { while (serv && livre <= x) { var f = livre; ev.push({ t: f, o: 'sai', id: serv.id, fila: fila.map(function (z) { return z.id; }), serv: fila.length ? fila[0].id : null }); if (fila.length) { marca(f); serv = fila.shift(); esp += f - serv.t; at++; livre = f + ts; marca(f); ev[ev.length - 1].fila = fila.map(function (z) { return z.id; }); } else serv = null; } }
+  while (true) { t += -Math.log(1 - g()) / a; if (t > T) break; ate(t); n++; var p = { id: n, t: t }; if (!serv) { serv = p; livre = t + ts; at++; ev.push({ t: t, o: 'serve', id: n, fila: [], serv: n }); } else if (fila.length < K) { marca(t); fila.push(p); marca(t); ev.push({ t: t, o: 'entra', id: n, fila: fila.map(function (z) { return z.id; }), serv: serv.id }); } else { perd++; ev.push({ t: t, o: 'perde', id: n, fila: fila.map(function (z) { return z.id; }), serv: serv.id }); } }
+  res = { n: n, perd: perd, esp: at ? esp / at : 0, serie: serie, K: K, rho: a / m }; $('#ao').textContent = a; $('#mo').textContent = m;
+  R1.nums('#nums', [['Intensidade (La/R)', R1.n(a / m, 2), a / m >= 1], ['Pacotes em 6 s', n], ['Perdidos', perd + ' (' + R1.n(perd / n * 100, 1) + '%)', perd > 0], ['Espera média na fila', R1.tempo(res.esp)]]);
+  R1.grafico('#g', { rot: 'Tamanho da fila no tempo', x: [0, T], y: [0, Math.max(5, Math.min(K, Math.max.apply(null, serie.map(function (z) { return z[1]; })) + 2))], ex: 'tempo (s)', ey: 'pacotes na fila', series: [{ nome: 'fila', pts: serie, c: 'la' }] });
+  if (pp) pp.recomecar();
+}
+function ver(i) {
+  var e = ev[i], s = R1.quadro('#q', 900, 150, 'Fila do roteador'), K = Math.min(20, res.K), w = Math.min(44, 520 / K), x0 = 620 - K * w; s.classList.add('cena');
+  s.appendChild(R1.el('text', { x: 620, y: 28, 'text-anchor': 'end', 'font-size': 13, 'font-weight': 700 }, 'fila: ' + e.fila.length + ' de ' + res.K));
+  for (var k = 0; k < K; k++) { var id = e.fila[k]; s.appendChild(R1.el('rect', { x: 620 - (k + 1) * w + 2, y: 45, width: w - 4, height: 44, rx: 4, class: id ? 'fa' : 'no-base', style: id ? '' : 'fill:none;stroke-dasharray:4 4' })); if (id && w > 24) s.appendChild(R1.el('text', { x: 620 - (k + .5) * w, y: 72, 'text-anchor': 'middle', 'font-size': 12, style: 'fill:var(--bg-page);font-weight:700' }, id)); }
+  s.appendChild(R1.el('rect', { x: 640, y: 40, width: 70, height: 54, rx: 8, class: e.serv ? 'fc' : 'no-base', style: e.serv ? '' : 'fill:none' })); s.appendChild(R1.el('text', { x: 675, y: 72, 'text-anchor': 'middle', 'font-size': 14, style: e.serv ? 'fill:var(--bg-page);font-weight:700' : '' }, e.serv || 'livre')); s.appendChild(R1.el('text', { x: 675, y: 114, 'text-anchor': 'middle', 'font-size': 13 }, 'saindo'));
+  s.appendChild(R1.el('line', { x1: 710, x2: 880, y1: 67, y2: 67, class: 'elo' }));
+  if (e.o === 'sai') s.appendChild(R1.el('text', { x: 800, y: 55, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 700 }, '✔ nº ' + e.id));
+  if (e.o === 'perde') s.appendChild(R1.el('text', { x: x0 - 8, y: 130, 'font-size': 15, 'font-weight': 700, style: 'fill:var(--r1-b)' }, '✕ pacote ' + e.id + ' descartado'));
+  $('#ex').innerHTML = '<strong>' + R1.tempo(e.t) + '</strong>: ' + ({ serve: 'o pacote ' + e.id + ' achou o enlace livre e saiu direto.', entra: 'o pacote ' + e.id + ' chegou com o enlace ocupado e entrou na fila.', sai: 'o pacote ' + e.id + ' terminou de sair.' + (e.serv ? ' O próximo da fila começa a ser transmitido.' : ' O enlace ficou livre.'), perde: 'o pacote ' + e.id + ' chegou com a fila cheia e foi <strong>descartado</strong>.' })[e.o];
+}
+sim(); pp = R1.passos('#ctl', { n: function () { return ev.length; }, ver: ver, ritmo: 700 });
+['a', 'm', 'K', 's'].forEach(function (i) { $('#' + i).addEventListener('input', sim); });
+})();
+  </script>
+</body>
+</html>

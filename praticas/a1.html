@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prever e medir um enlace — Redes de Computadores I</title>
+  <meta name="description" content="Calcule o atraso do seu enlace, simule no NS2 e compare. Depois cumpra um prazo.">
+  <link rel="icon" href="../index_files/logotipo.png">
+  <link rel="stylesheet" href="../css/basecoat.css">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/animacoes.css">
+  <script src="../js/tema.js"></script>
+  <link rel="stylesheet" href="../css/acessibilidade.css">
+  <link rel="stylesheet" href="../css/redes1.css">
+  <script src="../js/acessibilidade.js" defer></script>
+  <script src="../js/visao.js" defer></script>
+</head>
+<body>
+  <a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
+  <header class="futuristic-header" role="banner">
+    <div class="top-bar-flex">
+      <div class="brand-title"><span>🧪 Prever e medir um enlace</span><span class="brand-badge">A1</span></div>
+      <div class="control-group" role="group" aria-label="Controles da página">
+        <a class="btn-icon" href="index.html" aria-label="Voltar para Práticas">← Voltar</a>
+        <button type="button" id="btn-som" class="btn-icon" aria-pressed="true" title="Ativar ou desativar o som"><span id="som-icone">🔊 Som ativo</span></button>
+        <div class="zoom-group" role="group" aria-label="Zoom">
+          <button type="button" id="zoom-menos" class="btn-icon" aria-label="Diminuir o zoom" title="Diminuir">−</button>
+          <button type="button" id="zoom-reset" class="btn-icon">🔍 100%</button>
+          <button type="button" id="zoom-mais" class="btn-icon" aria-label="Aumentar o zoom" title="Aumentar">+</button>
+        </div>
+        <button type="button" id="theme-toggle" class="btn-icon" aria-label="Alternar tema claro e escuro">🌓 Tema</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="anim-main" id="conteudo">
+    <nav class="anim-breadcrumb" aria-label="Você está em"><a href="../index.html">Início</a> › <a href="index.html">Práticas</a> › Prever e medir um enlace</nav>
+    <div class="anim-titulo"><h2>A1 · Prever e medir um enlace</h2><span class="quadradinhos" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></div>
+    <p><span class="selo e">A1</span><span class="selo">Encontro 10</span><span class="selo">NS2 e NAM</span></p>
+    <p class="so-simples">🧪 Calcule primeiro. Depois simule. Compare os dois números.</p>
+    <article class="aula-corpo">
+    <div class="decisao"><b>Missão</b>A AngelCorp vai ligar uma filial. Preveja quanto tempo os dados levam no enlace, confira no simulador e diga o que mudar para cumprir o prazo.</div>
+<h3>Como a atividade funciona</h3>
+<ul>
+<li>Cada pessoa tem a sua taxa, a sua distância e o seu tamanho de pacote.</li>
+<li>A entrega é no Moodle, ao fim do encontro, sem foto e sem celular.</li>
+<li>Conta para a nota: a conta certa, a medida certa e a justificativa.</li>
+</ul>
+    <section class="ac-card" id="matricula-caixa" aria-label="Matrícula"></section>
+    <section id="valores" hidden>
+<section class="ac-card"><h3>Seus valores</h3><div id="tv"></div><div class="ac-controles"><button type="button" class="ac-btn primario" id="bx">⬇ Baixar a1.tcl</button></div>
+<details class="theory-details" style="margin-top:1rem"><summary class="theory-summary"><span>Ver o roteiro a1.tcl</span><span class="seta" aria-hidden="true">▼</span></summary><pre class="term" id="tcl" tabindex="0"></pre></details></section>
+    </section>
+<h3>Passo 1. Prever (no papel, antes de simular)</h3>
+<ol>
+<li>Atraso de transmissão de <strong>um</strong> pacote: L/R.</li>
+<li>Atraso de propagação: d/v, com v = 2 × 10⁸ m/s.</li>
+<li>Total para o último bit do primeiro pacote chegar.</li>
+<li>Quantos bits cabem no enlace ao mesmo tempo (R × d/v).</li>
+</ol>
+<p>Escreva a conta com as unidades. Converta bytes para bits e km para m.</p>
+<h3>Passo 2. Simular</h3>
+<p>O roteiro já vem com a sua taxa e o seu tamanho de pacote. <strong>Falta a propagação</strong>: na linha marcada com <code>COMPLETE</code>, troque <code>0ms</code> pelo valor que você calculou.</p>
+<pre tabindex="0"><code>ns a1.tcl          # roda a simulação
+nam a1.nam         # abre a animação
+grep '^-' a1.tr | head -3     # início da transmissão dos primeiros pacotes
+grep '^r' a1.tr | head -3     # recepção dos primeiros pacotes
+</code></pre>
+<h3>Passo 3. Medir</h3>
+<ol>
+<li><strong>Transmissão medida:</strong> tempo do segundo <code>-</code> menos o do primeiro <code>-</code>.</li>
+<li><strong>Total medido:</strong> tempo do primeiro <code>r</code> menos o do primeiro <code>-</code>.</li>
+<li><strong>Propagação medida:</strong> total menos transmissão.</li>
+<li>Compare com o Passo 1. Se a diferença passar de 1%, ache o motivo antes de seguir.</li>
+</ol>
+<h3>Passo 4. Decidir</h3>
+<p>A tabela traz um arquivo e um prazo. Do jeito que está, o prazo <strong>não</strong> é cumprido.</p>
+<ol>
+<li>Calcule quanto tempo o arquivo leva hoje.</li>
+<li>Descubra a menor taxa que cumpre o prazo. Arredonde para uma taxa que se vende: 10, 20, 50, 100, 200, 500 ou 1.000 Mb/s.</li>
+<li>Rode de novo com a nova taxa e a quantidade de pacotes do arquivo (<code>set npac</code> no roteiro) e confira.</li>
+<li>Responda: por que mudar a distância ou o tamanho do pacote não resolveria?</li>
+</ol>
+<h3>O que entregar</h3>
+<ul>
+<li>A conta do Passo 1, com unidades.</li>
+<li>As linhas do trace que você usou e a medida.</li>
+<li>A nova taxa, o tempo conferido na simulação e a justificativa em 3 a 5 frases.</li>
+</ul>
+    <nav class="prox"><a href="../encontros/e10.html">← Texto do encontro 10</a></nav>
+    </article>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-container">
+      <p class="footer-brand">Redes de Computadores I · Profª Angelita Rettore de Araujo</p>
+      <p class="footer-pill">IFC Campus Videira</p>
+      <p class="footer-year">© 2027 · Bacharelado em Ciência da Computação</p>
+    </div>
+  </footer>
+  <script src="../js/icones.js"></script>
+  <script src="../js/redes1.js"></script>
+  <script src="../js/glossario.js"></script>
+  <script>
+(function () {
+'use strict';
+R1.atividade('A1', function (g, m) {
+  var R = g.de([2, 4, 5, 8]), d = g.int(4, 40) * 50, L = g.de([500, 750, 1000, 1250, 1500]), F = g.int(3, 9), hoje = F * 8 / R, px = Math.max(1, Math.round(hoje * g.de([0.2, 0.25, 0.35, 0.45]) * 10) / 10);
+  R1.$('#tv').innerHTML = R1.tabela({ cols: ['Grandeza', 'Seu valor'], lin: [['Taxa do enlace (R)', R + ' Mb/s'], ['Distância (d)', R1.n(d) + ' km de fibra'], ['Tamanho do pacote (L)', R1.n(L) + ' bytes'], ['Arquivo do Passo 4', F + ' MB (1 MB = 10⁶ bytes)'], ['Prazo do Passo 4', 'menos de ' + R1.n(px, 1) + ' s']] });
+  var t = ['# Atividade A1 - Redes de Computadores I', '# Matricula: ' + m, 'set ns [new Simulator]', 'set tr [open a1.tr w]', '$ns trace-all $tr', 'set nf [open a1.nam w]', '$ns namtrace-all $nf', '', '# ---- valores da sua matricula ----', 'set taxa ' + R + 'Mb        ;# taxa do enlace', 'set tam  ' + L + '       ;# tamanho do pacote, em bytes', 'set prop 0ms        ;# COMPLETE: atraso de propagacao que voce calculou, por exemplo 2.5ms', 'set npac 5          ;# quantidade de pacotes', '', 'set n0 [$ns node]', 'set n1 [$ns node]', '$ns duplex-link $n0 $n1 $taxa $prop DropTail', '$ns queue-limit $n0 $n1 100000', '$ns duplex-link-op $n0 $n1 orient right', '$ns duplex-link-op $n0 $n1 queuePos 0.5', '', '# trafego: npac pacotes entregues de uma vez, para o enlace ficar sempre ocupado', 'set udp [new Agent/UDP]', '$udp set packetSize_ $tam', '$ns attach-agent $n0 $udp', 'set fim [new Agent/Null]', '$ns attach-agent $n1 $fim', '$ns connect $udp $fim', 'set cbr [new Application/Traffic/CBR]', '$cbr attach-agent $udp', '$cbr set packetSize_ $tam', '$cbr set rate_ 10Gb', '$cbr set maxpkts_ $npac', '', 'proc finish {} {', '    global ns tr nf', '    $ns flush-trace', '    close $tr', '    close $nf', '    puts "Pronto: veja a1.tr (trace) e a1.nam (animacao)"', '    exit 0', '}', '$ns at 0.5 "$cbr start"', '$ns at 120.0 "finish"', '$ns run', ''].join('\n');
+  R1.$('#tcl').textContent = t; R1.$('#bx').onclick = function () { R1.baixar('a1.tcl', t); };
+});
+})();
+  </script>
+</body>
+</html>

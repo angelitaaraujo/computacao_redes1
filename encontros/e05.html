@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Camadas, encapsulamento e os modelos OSI e TCP/IP — Redes de Computadores I</title>
+  <meta name="description" content="Como dividir um problema tão grande para que cada parte possa mudar sem quebrar as outras?">
+  <link rel="icon" href="../index_files/logotipo.png">
+  <link rel="stylesheet" href="../css/basecoat.css">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/animacoes.css">
+  <script src="../js/tema.js"></script>
+  <link rel="stylesheet" href="../css/acessibilidade.css">
+  <link rel="stylesheet" href="../css/redes1.css">
+  <script src="../js/acessibilidade.js" defer></script>
+  <script src="../js/visao.js" defer></script>
+</head>
+<body>
+  <a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
+  <header class="futuristic-header" role="banner">
+    <div class="top-bar-flex">
+      <div class="brand-title"><span>🧅 Camadas, encapsulamento e os modelos OSI e TCP/IP</span><span class="brand-badge">E5</span></div>
+      <div class="control-group" role="group" aria-label="Controles da página">
+        <a class="btn-icon" href="index.html" aria-label="Voltar para Encontros">← Voltar</a>
+        <button type="button" id="btn-som" class="btn-icon" aria-pressed="true" title="Ativar ou desativar o som"><span id="som-icone">🔊 Som ativo</span></button>
+        <div class="zoom-group" role="group" aria-label="Zoom">
+          <button type="button" id="zoom-menos" class="btn-icon" aria-label="Diminuir o zoom" title="Diminuir">−</button>
+          <button type="button" id="zoom-reset" class="btn-icon">🔍 100%</button>
+          <button type="button" id="zoom-mais" class="btn-icon" aria-label="Aumentar o zoom" title="Aumentar">+</button>
+        </div>
+        <button type="button" id="theme-toggle" class="btn-icon" aria-label="Alternar tema claro e escuro">🌓 Tema</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="anim-main" id="conteudo">
+    <nav class="anim-breadcrumb" aria-label="Você está em"><a href="../index.html">Início</a> › <a href="index.html">Encontros</a> › Camadas, encapsulamento e os modelos OSI e TCP/IP</nav>
+    <div class="anim-titulo"><h2>Camadas, encapsulamento e os modelos OSI e TCP/IP</h2><span class="quadradinhos" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></div>
+    <p><span class="selo e">Encontro 5</span><span class="selo">Módulo 0 · A Internet e as camadas</span><span class="selo">Degrau: o mapa inteiro</span></p>
+    <p class="so-simples">🧅 Cada camada coloca o seu envelope na mensagem. No destino, os envelopes são abertos na ordem contrária.</p>
+    <article class="aula-corpo">
+    <div class="decisao"><b>Pergunta do encontro</b>Como dividir um problema tão grande para que cada parte possa mudar sem quebrar as outras?</div>
+    <div class="caixa fato"><p class="tit">Ao final você consegue</p><ul><li>explicar por que as redes são feitas em camadas</li><li>dizer o que cada camada faz e o nome da sua PDU</li><li>acompanhar o encapsulamento de uma mensagem</li><li>comparar os modelos OSI e TCP/IP</li></ul></div>
+<h3>Ver primeiro</h3>
+<a class="ver-anim" href="../animacoes/encapsulamento.html"><span class="ic" aria-hidden="true">🧅</span><span><b>Encapsulamento passo a passo</b><small>Veja cada camada colocar o seu cabeçalho e o roteador trocar só o envelope do enlace.</small></span></a>
+<h3>Por que camadas</h3>
+<p>Enviar uma página da web envolve sinais elétricos, endereços, rotas, erros e formatos de texto. Ninguém consegue projetar tudo isso de uma vez. A solução é dividir em <strong>camadas</strong>, com um acordo entre elas:</p>
+<ul>
+<li>cada camada <strong>presta um serviço</strong> para a de cima;</li>
+<li>cada camada <strong>usa o serviço</strong> da de baixo, sem saber como ele é feito.</li>
+</ul>
+<p>O ganho é a troca independente. Você sai do cabo para o Wi-Fi e o navegador nem percebe: só as duas camadas de baixo mudaram.</p>
+<p>O custo também existe: cada camada soma um cabeçalho, e às vezes duas camadas repetem trabalho (o Wi-Fi e o TCP retransmitem, cada um do seu jeito).</p>
+<h3>Os dois modelos</h3>
+<div class="tab-rola"><table class="tab">
+<thead>
+<tr>
+<th>OSI (7)</th>
+<th>TCP/IP (5)</th>
+<th>O que resolve</th>
+<th>PDU</th>
+<th>Endereço usado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>7 Aplicação, 6 Apresentação, 5 Sessão</td>
+<td>Aplicação</td>
+<td>o significado dos dados para o programa</td>
+<td>mensagem</td>
+<td>nome, URL</td>
+</tr>
+<tr>
+<td>4 Transporte</td>
+<td>Transporte</td>
+<td>entrega entre <strong>processos</strong></td>
+<td>segmento</td>
+<td>porta</td>
+</tr>
+<tr>
+<td>3 Rede</td>
+<td>Rede</td>
+<td>entrega entre <strong>redes</strong>, da origem ao destino</td>
+<td>datagrama (pacote)</td>
+<td>IP</td>
+</tr>
+<tr>
+<td>2 Enlace</td>
+<td>Enlace</td>
+<td>entrega ao <strong>vizinho</strong> no mesmo meio</td>
+<td>quadro</td>
+<td>MAC</td>
+</tr>
+<tr>
+<td>1 Física</td>
+<td>Física</td>
+<td>transformar <strong>bits em sinal</strong></td>
+<td>bits</td>
+<td>não tem</td>
+</tr>
+</tbody>
+</table></div>
+<p>O <strong>OSI</strong> é um modelo de referência da ISO. Ele nasceu para ser um padrão completo, mas o TCP/IP já funcionava e venceu na prática. O OSI ficou como vocabulário: quando alguém diz "switch camada 3" ou "problema de camada 1", está usando a numeração do OSI.</p>
+<p>O <strong>TCP/IP</strong> descreve o que a Internet usa de fato. Algumas fontes juntam enlace e física numa camada só e falam em 4 camadas. Aqui usamos 5, porque as duas de baixo são metade da disciplina.</p>
+<h3>Encapsulamento</h3>
+<p>Ao descer as camadas, cada uma acrescenta o seu <strong>cabeçalho</strong> na frente do que recebeu. O que veio de cima vira <strong>carga útil</strong> e não é aberto. No destino, cada camada lê e retira o cabeçalho da sua camada par.</p>
+<pre tabindex="0"><code>Aplicação   [ mensagem HTTP ]
+Transporte  [TCP][ mensagem HTTP ]                      segmento
+Rede        [IP][TCP][ mensagem HTTP ]                  datagrama
+Enlace      [Eth][IP][TCP][ mensagem HTTP ][FCS]        quadro
+Física      0101100110…                                 bits
+</code></pre>
+<div class="caixa conta"><p class="tit">🧮 Conta · Quanto pesa o envelope?</p><p>Uma mensagem de 1.460 bytes ganha TCP (20), IP (20) e Ethernet (14 + 4 de FCS): 1.518 bytes no quadro. No cabo ainda passam o preâmbulo (8) e o intervalo entre quadros (12): <strong>1.538 bytes</strong>.</p>
+<p>Eficiência: 1.460 ÷ 1.538 = <strong>94,9%</strong>. Por isso um download em Gigabit Ethernet não passa de uns 949 Mb/s.</p>
+<p>Com só 1 byte de dados, o quadro é completado até o mínimo de 64 bytes, e com preâmbulo e intervalo ocupa 84: a eficiência cai para cerca de 1%.</p></div>
+<h3>Quem olha até onde</h3>
+<ul>
+<li><strong>Hub:</strong> só a física. Repete o sinal.</li>
+<li><strong>Switch:</strong> até o enlace. Lê o MAC de destino.</li>
+<li><strong>Roteador:</strong> até a rede. Lê o IP de destino, <strong>joga fora o quadro que chegou</strong> e monta outro para o próximo enlace.</li>
+<li><strong>Hosts:</strong> todas as camadas.</li>
+</ul>
+<p>Guarde esta frase, ela volta muitas vezes: no caminho, <strong>os endereços MAC mudam a cada enlace; os endereços IP ficam os mesmos</strong> (a exceção é o NAT, no encontro 24).</p>
+<div class="caixa aula"><p class="tit">🧪 Em aula · Primeira captura no Wireshark</p><ol>
+<li>Abra o Wireshark, escolha a interface ativa e comece a captura.</li>
+<li>Acesse um site e pare a captura.</li>
+<li>Clique num pacote TCP. Expanda as linhas do painel do meio: <em>Ethernet II</em>, <em>Internet Protocol</em>, <em>Transmission Control Protocol</em>.</li>
+<li>Para cada uma, anote: qual camada é, quantos bytes tem o cabeçalho e qual endereço ela usa.</li>
+<li>Clique em outro pacote para um site diferente. O MAC de destino mudou? E o IP? Explique.</li>
+</ol></div>
+<div class="caixa seguranca"><p class="tit">🔒 Segurança · Ataques por camada</p><div class="tab-rola"><table class="tab">
+<thead>
+<tr>
+<th>Camada</th>
+<th>Exemplo de ataque</th>
+<th>Defesa típica</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Aplicação</td>
+<td>página falsa (phishing)</td>
+<td>conferir o endereço, segundo fator</td>
+</tr>
+<tr>
+<td>Transporte</td>
+<td>inundação de pedidos de conexão</td>
+<td>limite de taxa, SYN cookies</td>
+</tr>
+<tr>
+<td>Rede</td>
+<td>IP de origem falsificado</td>
+<td>filtro na borda do provedor</td>
+</tr>
+<tr>
+<td>Enlace</td>
+<td>ARP spoofing</td>
+<td>inspeção de ARP no switch</td>
+</tr>
+<tr>
+<td>Física</td>
+<td>grampo no cabo</td>
+<td>acesso controlado, cifra</td>
+</tr>
+</tbody>
+</table></div>
+<p>Proteger uma camada não protege as outras.</p></div>
+<h3>Teste rápido</h3>
+<div class="quiz"><p class="q">Um pacote atravessa 3 roteadores entre você e o servidor, sem NAT. O que muda a cada roteador?</p><button type="button" data-o="0" data-f="Ele precisa ficar igual, ou o pacote perderia o destino.">O IP de destino</button><button type="button" data-o="1" data-f="Cada enlace tem o seu par de vizinhos, então o quadro é refeito.">Os endereços MAC de origem e destino</button><button type="button" data-o="0" data-f="A porta é da camada de transporte, que o roteador não altera.">A porta de destino</button><p class="fb" role="status"></p></div>
+<div class="quiz"><p class="q">A mensagem "o cabo está mal encaixado" descreve um problema de qual camada?</p><button type="button" data-o="1" data-f="Sem contato, não há sinal.">Física</button><button type="button" data-o="0" data-f="O enlace depende do sinal, mas a causa está abaixo dele.">Enlace</button><button type="button" data-o="0" data-f="O IP nem chega a ser usado.">Rede</button><p class="fb" role="status"></p></div>
+<div class="quiz"><p class="q">Qual é a melhor razão para usar camadas?</p><button type="button" data-o="0" data-f="Camadas somam cabeçalhos; não aceleram.">Deixar a rede mais rápida</button><button type="button" data-o="1" data-f="Do cabo para o Wi-Fi, só as camadas de baixo mudam.">Poder trocar uma parte sem refazer as outras</button><button type="button" data-o="0" data-f="Só algumas camadas tratam de perda.">Evitar que os pacotes se percam</button><p class="fb" role="status"></p></div>
+    <div class="caixa fato"><p class="tit">📚 Para ler</p><p>Kurose e Ross, 8ª ed., seções 1.5 e 1.6. Tanenbaum, 6ª ed., seção 1.4.</p></div>
+    <nav class="prox" aria-label="Outros encontros"><a href="e04.html">← E4 · Atraso, perda e vazão</a><a href="e06.html">E6 · Sinais, frequência e espectro →</a></nav>
+    </article>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-container">
+      <p class="footer-brand">Redes de Computadores I · Profª Angelita Rettore de Araujo</p>
+      <p class="footer-pill">IFC Campus Videira</p>
+      <p class="footer-year">© 2027 · Bacharelado em Ciência da Computação</p>
+    </div>
+  </footer>
+  <script src="../js/icones.js"></script>
+  <script src="../js/redes1.js"></script>
+  <script src="../js/glossario.js"></script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Glossário — Redes de Computadores I</title>
+  <meta name="description" content="Glossário de Redes I">
+  <link rel="icon" href="../index_files/logotipo.png">
+  <link rel="stylesheet" href="../css/basecoat.css">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/animacoes.css">
+  <script src="../js/tema.js"></script>
+  <link rel="stylesheet" href="../css/acessibilidade.css">
+  <link rel="stylesheet" href="../css/redes1.css">
+  <script src="../js/acessibilidade.js" defer></script>
+  <script src="../js/visao.js" defer></script>
+</head>
+<body>
+  <a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
+  <header class="futuristic-header" role="banner">
+    <div class="top-bar-flex">
+      <div class="brand-title"><span>📖 Glossário</span><span class="brand-badge">3 termos</span></div>
+      <div class="control-group" role="group" aria-label="Controles da página">
+        <a class="btn-icon" href="index.html" aria-label="Voltar para Consulta">← Voltar</a>
+        <button type="button" id="btn-som" class="btn-icon" aria-pressed="true" title="Ativar ou desativar o som"><span id="som-icone">🔊 Som ativo</span></button>
+        <div class="zoom-group" role="group" aria-label="Zoom">
+          <button type="button" id="zoom-menos" class="btn-icon" aria-label="Diminuir o zoom" title="Diminuir">−</button>
+          <button type="button" id="zoom-reset" class="btn-icon">🔍 100%</button>
+          <button type="button" id="zoom-mais" class="btn-icon" aria-label="Aumentar o zoom" title="Aumentar">+</button>
+        </div>
+        <button type="button" id="theme-toggle" class="btn-icon" aria-label="Alternar tema claro e escuro">🌓 Tema</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="anim-main" id="conteudo">
+    <nav class="anim-breadcrumb" aria-label="Você está em"><a href="../index.html">Início</a> › <a href="index.html">Consulta</a> › Glossário</nav>
+    <div class="anim-titulo"><h2>Glossário</h2><span class="quadradinhos" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></div>
+    <p class="anim-sub">Os mesmos termos que mostram um balão quando você passa o mouse nos textos.</p>
+    <p class="so-simples">📖 Digite uma palavra para achar o que ela significa.</p>
+    <div class="ajustes"><label>Buscar termo<input type="search" id="busca" autocomplete="off"></label><span class="msg" id="conta" role="status"></span></div>
+    <div class="tab-rola"><table class="tab" id="tg"><thead><tr><th scope="col">Termo</th><th scope="col">O que é</th><th scope="col">Para que serve</th></tr></thead><tbody><tr><td><strong>host</strong></td><td>Equipamento na ponta da rede, onde os programas rodam.</td><td>Criar e consumir os dados que a rede transporta.</td></tr><tr><td><strong>protocolo</strong></td><td>Regras sobre formato, ordem e reação às mensagens.</td><td>Fazer equipamentos de marcas diferentes se entenderem.</td></tr><tr><td><strong>rede de computadores</strong></td><td>Conjunto de equipamentos independentes ligados e que seguem as mesmas regras para trocar dados.</td><td>Compartilhar informação e serviços entre pessoas e máquinas.</td></tr></tbody></table></div>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-container">
+      <p class="footer-brand">Redes de Computadores I · Profª Angelita Rettore de Araujo</p>
+      <p class="footer-pill">IFC Campus Videira</p>
+      <p class="footer-year">© 2027 · Bacharelado em Ciência da Computação</p>
+    </div>
+  </footer>
+  <script>
+(function () {
+  'use strict';
+  var b = document.getElementById('busca'), l = [].slice.call(document.querySelectorAll('#tg tbody tr')), c = document.getElementById('conta');
+  function limpa(s) { return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+  b.addEventListener('input', function () { var q = limpa(b.value.trim()), n = 0; l.forEach(function (r) { var ok = limpa(r.textContent).indexOf(q) >= 0; r.hidden = !ok; if (ok) n++; }); c.textContent = n + (n === 1 ? ' termo' : ' termos'); });
+})();
+  </script>
+</body>
+</html>

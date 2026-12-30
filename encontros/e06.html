@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sinais, frequência e espectro — Redes de Computadores I</title>
+  <meta name="description" content="Como um zero ou um vira algo que viaja num fio, numa fibra ou no ar?">
+  <link rel="icon" href="../index_files/logotipo.png">
+  <link rel="stylesheet" href="../css/basecoat.css">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/animacoes.css">
+  <script src="../js/tema.js"></script>
+  <link rel="stylesheet" href="../css/acessibilidade.css">
+  <link rel="stylesheet" href="../css/redes1.css">
+  <script src="../js/acessibilidade.js" defer></script>
+  <script src="../js/visao.js" defer></script>
+</head>
+<body>
+  <a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
+  <header class="futuristic-header" role="banner">
+    <div class="top-bar-flex">
+      <div class="brand-title"><span>〰️ Sinais, frequência e espectro</span><span class="brand-badge">E6</span></div>
+      <div class="control-group" role="group" aria-label="Controles da página">
+        <a class="btn-icon" href="index.html" aria-label="Voltar para Encontros">← Voltar</a>
+        <button type="button" id="btn-som" class="btn-icon" aria-pressed="true" title="Ativar ou desativar o som"><span id="som-icone">🔊 Som ativo</span></button>
+        <div class="zoom-group" role="group" aria-label="Zoom">
+          <button type="button" id="zoom-menos" class="btn-icon" aria-label="Diminuir o zoom" title="Diminuir">−</button>
+          <button type="button" id="zoom-reset" class="btn-icon">🔍 100%</button>
+          <button type="button" id="zoom-mais" class="btn-icon" aria-label="Aumentar o zoom" title="Aumentar">+</button>
+        </div>
+        <button type="button" id="theme-toggle" class="btn-icon" aria-label="Alternar tema claro e escuro">🌓 Tema</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="anim-main" id="conteudo">
+    <nav class="anim-breadcrumb" aria-label="Você está em"><a href="../index.html">Início</a> › <a href="index.html">Encontros</a> › Sinais, frequência e espectro</nav>
+    <div class="anim-titulo"><h2>Sinais, frequência e espectro</h2><span class="quadradinhos" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></div>
+    <p><span class="selo e">Encontro 6</span><span class="selo">Módulo 1 · Transmissão de dados e camada física</span><span class="selo">Degrau: 1 Casa</span></p>
+    <p class="so-simples">〰️ O bit vira um sinal. Todo sinal é uma soma de ondas.</p>
+    <article class="aula-corpo">
+    <div class="decisao"><b>Pergunta do encontro</b>Como um zero ou um vira algo que viaja num fio, numa fibra ou no ar?</div>
+    <div class="caixa fato"><p class="tit">Ao final você consegue</p><ul><li>diferenciar dado de sinal, analógico de digital</li><li>calcular período, frequência e comprimento de onda</li><li>ler um sinal no tempo e na frequência</li><li>explicar por que um canal estreito arredonda os bits</li></ul></div>
+<h3>Ver primeiro</h3>
+<a class="ver-anim" href="../animacoes/onda-quadrada.html"><span class="ic" aria-hidden="true">〰️</span><span><b>Onda quadrada por harmônicas</b><small>Some senoides uma a uma e veja o bit ganhar cantos retos.</small></span></a>
+<h3>Dado não é sinal</h3>
+<p>O <strong>dado</strong> é a informação: a letra A, o número 65, os bits <code>01000001</code>. O <strong>sinal</strong> é a forma física que carrega o dado: uma tensão no cobre, luz na fibra, uma onda no ar.</p>
+<ul>
+<li>Sinal <strong>analógico:</strong> varia de forma contínua, com infinitos valores possíveis. A voz é assim.</li>
+<li>Sinal <strong>digital:</strong> usa poucos níveis combinados. Por exemplo, +1 V para o 1 e −1 V para o 0.</li>
+</ul>
+<p>A vantagem do digital aparece quando há ruído. O receptor não precisa saber o valor exato, só <strong>de qual nível o sinal está mais perto</strong>. Um repetidor digital recria o sinal limpo; um amplificador analógico aumenta o sinal e o ruído juntos.</p>
+<h3>A onda básica</h3>
+<p>Toda onda senoidal tem três medidas:</p>
+<div class="tab-rola"><table class="tab">
+<thead>
+<tr>
+<th>Medida</th>
+<th>Símbolo</th>
+<th>O que diz</th>
+<th>Unidade</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Amplitude</td>
+<td>A</td>
+<td>a força do sinal</td>
+<td>volt, watt</td>
+</tr>
+<tr>
+<td>Frequência</td>
+<td>f</td>
+<td>quantas repetições por segundo</td>
+<td>hertz (Hz)</td>
+</tr>
+<tr>
+<td>Fase</td>
+<td>φ</td>
+<td>em que ponto do ciclo a onda começa</td>
+<td>graus</td>
+</tr>
+</tbody>
+</table></div>
+<p>O <strong>período</strong> é o tempo de um ciclo: <strong>T = 1/f</strong>. O <strong>comprimento de onda</strong> é a distância que a onda anda em um ciclo: <strong>λ = v/f</strong>.</p>
+<div class="caixa conta"><p class="tit">🧮 Conta · Wi-Fi e tamanho das coisas</p><p>No ar, v ≈ 3 × 10⁸ m/s.</p>
+<ul>
+<li>2,4 GHz: λ = 3 × 10⁸ ÷ 2,4 × 10⁹ = <strong>12,5 cm</strong></li>
+<li>5 GHz: λ = 3 × 10⁸ ÷ 5 × 10⁹ = <strong>6 cm</strong></li>
+</ul>
+<p>A antena costuma ter perto de λ/4 ou λ/2. Por isso antenas de 5 GHz podem ser menores. E, em geral, a frequência mais alta perde mais força ao atravessar paredes.</p></div>
+<div class="caixa conta"><p class="tit">🧮 Conta · Quanto dura um bit?</p><p>A 1 Gb/s, com um bit por símbolo, cada bit dura 1 ÷ 10⁹ = <strong>1 ns</strong>. Nesse tempo, o sinal anda 20 cm no cobre. Num cabo de 100 m cabem 500 bits enfileirados.</p></div>
+<h3>Tempo e frequência: duas fotos da mesma coisa</h3>
+<p>Um sinal pode ser visto de dois jeitos:</p>
+<ul>
+<li>no <strong>domínio do tempo</strong>, você vê a forma da onda;</li>
+<li>no <strong>domínio da frequência</strong>, você vê <strong>quais ondas</strong> estão somadas ali e com que força. É o <strong>espectro</strong>.</li>
+</ul>
+<p>A ideia vem de Fourier: qualquer sinal periódico é uma soma de senoides. A onda quadrada, que parece simples, é a soma da onda fundamental com as harmônicas ímpares:</p>
+<p><strong>x(t) = (4/π) · [ sen(2πft) + (1/3) sen(2π·3ft) + (1/5) sen(2π·5ft) + … ]</strong></p>
+<p>Quanto mais harmônicas, mais retos ficam os cantos. Na animação você soma uma por uma.</p>
+<h3>Largura de banda</h3>
+<p><strong>Largura de banda do sinal</strong> é a faixa de frequências que ele ocupa. <strong>Largura de banda do canal</strong> é a faixa que o meio deixa passar. Se o canal é mais estreito que o sinal, as harmônicas altas somem e o bit chega arredondado.</p>
+<p>Arredondar um pouco não é problema: o receptor só precisa decidir entre 0 e 1. Mas, se o canal corta demais, um bit se espalha sobre o vizinho, e a decisão começa a errar. É a <strong>interferência entre símbolos</strong>.</p>
+<div class="caixa fato"><p class="tit">A palavra tem dois usos</p><p>Para o engenheiro, largura de banda é em <strong>hertz</strong>. No dia a dia de redes, "banda" virou sinônimo de <strong>taxa em bits por segundo</strong>. As duas se ligam: quanto mais hertz, mais bits por segundo cabem. O encontro 7 mostra exatamente quanto.</p></div>
+<div class="caixa aula"><p class="tit">🧪 Em aula</p><ol>
+<li>Na animação, use uma onda quadrada de 1 MHz e só a fundamental. Você decidiria os bits certos?</li>
+<li>Adicione a 3ª e a 5ª harmônicas. O que mudou nos cantos?</li>
+<li>Um canal deixa passar até 4 MHz. Quais harmônicas de uma onda de 1 MHz chegam ao outro lado? E de uma de 2 MHz?</li>
+<li>Complete: "Para mandar bits mais rápido no mesmo canal, o problema é ___."</li>
+</ol></div>
+<div class="caixa seguranca"><p class="tit">🔒 Segurança</p><p>Sinal vaza. O cobre irradia um pouco e pode ser captado de perto. O rádio chega a qualquer antena no alcance, inclusive na calçada. A fibra quase não irradia, mas pode ser dobrada para deixar escapar luz. <strong>O meio nunca garante segredo sozinho:</strong> quem garante é a cifra.</p></div>
+<h3>Teste rápido</h3>
+<div class="quiz"><p class="q">Um canal deixa passar de 0 a 5 MHz. Uma onda quadrada de 1 MHz entra. O que sai?</p><button type="button" data-o="0" data-f="Ela precisaria de harmônicas sem fim.">A onda perfeita</button><button type="button" data-o="1" data-f="A 7ª, em 7 MHz, já fica de fora.">A soma da 1ª, 3ª e 5ª harmônicas: quase quadrada, com cantos arredondados</button><button type="button" data-o="0" data-f="O canal passa as partes que cabem na faixa dele.">Nada, porque a onda é digital</button><p class="fb" role="status"></p></div>
+<div class="quiz"><p class="q">Uma onda tem período de 0,5 µs. Qual é a frequência?</p><button type="button" data-o="0" data-f="f = 1/T, não T.">0,5 MHz</button><button type="button" data-o="1" data-f="1 ÷ 0,5 × 10⁻⁶ = 2 × 10⁶ Hz.">2 MHz</button><button type="button" data-o="0" data-f="Confira a divisão: 1 ÷ 0,5.">5 MHz</button><p class="fb" role="status"></p></div>
+<div class="quiz"><p class="q">Por que um sinal digital aguenta melhor vários repetidores em sequência?</p><button type="button" data-o="0" data-f="Sofre, como qualquer sinal.">Porque não sofre ruído</button><button type="button" data-o="1" data-f="O ruído não se acumula de trecho em trecho.">Porque cada repetidor decide 0 ou 1 e recria o sinal limpo</button><button type="button" data-o="0" data-f="A velocidade depende do meio.">Porque viaja mais rápido</button><p class="fb" role="status"></p></div>
+    <div class="caixa fato"><p class="tit">📚 Para ler</p><p>Tanenbaum, 6ª ed., seção 2.1. Stallings, <em>Comunicações de Dados</em>, capítulo 3.</p></div>
+    <nav class="prox" aria-label="Outros encontros"><a href="e05.html">← E5 · Camadas, encapsulamento e os modelos OSI e TCP/IP</a><a href="e07.html">E7 · Limites do canal: ruído, Nyquist e Shannon →</a></nav>
+    </article>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-container">
+      <p class="footer-brand">Redes de Computadores I · Profª Angelita Rettore de Araujo</p>
+      <p class="footer-pill">IFC Campus Videira</p>
+      <p class="footer-year">© 2027 · Bacharelado em Ciência da Computação</p>
+    </div>
+  </footer>
+  <script src="../js/icones.js"></script>
+  <script src="../js/redes1.js"></script>
+  <script src="../js/glossario.js"></script>
+</body>
+</html>

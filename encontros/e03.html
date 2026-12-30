@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Comutação, topologias e a rede de redes — Redes de Computadores I</title>
+  <meta name="description" content="Vale mais reservar o caminho inteiro para uma conversa ou dividir os enlaces entre todos?">
+  <link rel="icon" href="../index_files/logotipo.png">
+  <link rel="stylesheet" href="../css/basecoat.css">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/animacoes.css">
+  <script src="../js/tema.js"></script>
+  <link rel="stylesheet" href="../css/acessibilidade.css">
+  <link rel="stylesheet" href="../css/redes1.css">
+  <script src="../js/acessibilidade.js" defer></script>
+  <script src="../js/visao.js" defer></script>
+</head>
+<body>
+  <a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
+  <header class="futuristic-header" role="banner">
+    <div class="top-bar-flex">
+      <div class="brand-title"><span>🔀 Comutação, topologias e a rede de redes</span><span class="brand-badge">E3</span></div>
+      <div class="control-group" role="group" aria-label="Controles da página">
+        <a class="btn-icon" href="index.html" aria-label="Voltar para Encontros">← Voltar</a>
+        <button type="button" id="btn-som" class="btn-icon" aria-pressed="true" title="Ativar ou desativar o som"><span id="som-icone">🔊 Som ativo</span></button>
+        <div class="zoom-group" role="group" aria-label="Zoom">
+          <button type="button" id="zoom-menos" class="btn-icon" aria-label="Diminuir o zoom" title="Diminuir">−</button>
+          <button type="button" id="zoom-reset" class="btn-icon">🔍 100%</button>
+          <button type="button" id="zoom-mais" class="btn-icon" aria-label="Aumentar o zoom" title="Aumentar">+</button>
+        </div>
+        <button type="button" id="theme-toggle" class="btn-icon" aria-label="Alternar tema claro e escuro">🌓 Tema</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="anim-main" id="conteudo">
+    <nav class="anim-breadcrumb" aria-label="Você está em"><a href="../index.html">Início</a> › <a href="index.html">Encontros</a> › Comutação, topologias e a rede de redes</nav>
+    <div class="anim-titulo"><h2>Comutação, topologias e a rede de redes</h2><span class="quadradinhos" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></div>
+    <p><span class="selo e">Encontro 3</span><span class="selo">Módulo 0 · A Internet e as camadas</span><span class="selo">Degrau: o mapa inteiro</span></p>
+    <p class="so-simples">🔀 Circuito reserva o caminho. Pacote divide o caminho com todos e usa quando precisa.</p>
+    <article class="aula-corpo">
+    <div class="decisao"><b>Pergunta do encontro</b>Vale mais reservar o caminho inteiro para uma conversa ou dividir os enlaces entre todos?</div>
+    <div class="caixa fato"><p class="tit">Ao final você consegue</p><ul><li>comparar comutação de circuitos e de pacotes com números</li><li>explicar o armazena-e-reenvia</li><li>comparar barramento, estrela, anel e malha quando um enlace falha</li><li>descrever a hierarquia de provedores</li></ul></div>
+<h3>Ver primeiro</h3>
+<a class="ver-anim" href="../animacoes/circuitos-x-pacotes.html"><span class="ic" aria-hidden="true">📞</span><span><b>Circuitos ou pacotes?</b><small>Mude o número de usuários e veja quando dividir vale mais que reservar.</small></span></a>
+<a class="ver-anim" href="../animacoes/topologias.html"><span class="ic" aria-hidden="true">🕸️</span><span><b>Topologias e falhas</b><small>Derrube enlaces em cada topologia e veja quem fica sem rede.</small></span></a>
+<h3>Dois jeitos de dividir uma rede</h3>
+<p><strong>Comutação de circuitos.</strong> Antes de falar, a rede reserva um pedaço de cada enlace do caminho, só para você. É o que a telefonia fixa fazia. A reserva garante a taxa, mas fica parada quando você está em silêncio.</p>
+<p>A reserva pode ser feita de duas formas:</p>
+<ul>
+<li><strong>FDM:</strong> cada conversa ganha uma faixa de frequência, o tempo todo.</li>
+<li><strong>TDM:</strong> cada conversa ganha a banda toda, mas só no seu intervalo de tempo.</li>
+</ul>
+<p><strong>Comutação de pacotes.</strong> Ninguém reserva nada. A mensagem é cortada em pacotes, e cada pacote usa a taxa inteira do enlace quando chega a sua vez. Se chegarem muitos ao mesmo tempo, eles formam fila.</p>
+<div class="tab-rola"><table class="tab">
+<thead>
+<tr>
+<th></th>
+<th>Circuitos</th>
+<th>Pacotes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Antes de enviar</td>
+<td>precisa montar o caminho</td>
+<td>envia direto</td>
+</tr>
+<tr>
+<td>Recurso parado</td>
+<td>desperdiçado</td>
+<td>usado por outro</td>
+</tr>
+<tr>
+<td>Muita gente ao mesmo tempo</td>
+<td>o próximo recebe "ocupado"</td>
+<td>todos ficam mais lentos</td>
+</tr>
+<tr>
+<td>Garantia de taxa</td>
+<td>sim</td>
+<td>não, salvo com mecanismos extras</td>
+</tr>
+</tbody>
+</table></div>
+<p>A Internet usa pacotes porque o tráfego de computador vem em <strong>rajadas</strong>: você baixa uma página em 1 segundo e lê por 1 minuto.</p>
+<div class="caixa conta"><p class="tit">🧮 Conta · Quantos usuários cabem?</p><p>Um enlace de <strong>10 Mb/s</strong>. Cada pessoa usa <strong>1 Mb/s</strong> quando está ativa, e fica ativa <strong>10% do tempo</strong>.</p>
+<ul>
+<li>Com circuitos: 10 ÷ 1 = <strong>10 pessoas</strong>, e acabou.</li>
+<li>Com pacotes: com <strong>35 pessoas</strong>, a chance de mais de 10 estarem ativas juntas é de cerca de <strong>0,0004</strong> (4 em 10 mil).</li>
+</ul>
+<p>Mais de três vezes a quantidade de gente, com risco quase nulo de fila longa. Isso se chama <strong>multiplexação estatística</strong>. Mude os números na animação e veja quando a conta deixa de valer.</p></div>
+<h3>Armazena e reenvia</h3>
+<p>Um comutador de pacotes precisa receber o pacote <strong>inteiro</strong> antes de começar a enviá-lo no próximo enlace. Isso tem um preço: um pacote de L bits, em N enlaces de taxa R, leva pelo menos <strong>N × L/R</strong> só de transmissão.</p>
+<div class="caixa conta"><p class="tit">🧮 Conta · Pacote grande ou pequeno?</p><p>Uma mensagem de 1,2 Mb atravessa 3 enlaces de 10 Mb/s.</p>
+<ul>
+<li><strong>Um pacote só:</strong> 3 × (1,2 ÷ 10) = <strong>360 ms</strong>.</li>
+<li><strong>100 pacotes de 12 kb:</strong> o primeiro leva 3 × 1,2 ms = 3,6 ms; os outros 99 chegam um a cada 1,2 ms. Total: 3,6 + 99 × 1,2 = <strong>122,4 ms</strong>.</li>
+</ul>
+<p>Com pacotes pequenos, os três enlaces trabalham ao mesmo tempo. (Sem contar os cabeçalhos, que aumentam quando há mais pacotes.)</p></div>
+<h3>Topologias</h3>
+<p><strong>Topologia</strong> é o desenho das ligações. A física mostra por onde os cabos passam; a lógica mostra por onde os dados passam. Elas podem ser diferentes: uma sala com hub é uma estrela nos cabos e um barramento no comportamento.</p>
+<div class="tab-rola"><table class="tab">
+<thead>
+<tr>
+<th>Topologia</th>
+<th>Enlaces para n equipamentos</th>
+<th>Se um enlace cai</th>
+<th>Onde aparece hoje</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Barramento</td>
+<td>1 meio compartilhado</td>
+<td>todos param, ou a rede se divide</td>
+<td>Ethernet antiga, redes de carros (CAN)</td>
+</tr>
+<tr>
+<td>Estrela</td>
+<td>n (um por equipamento)</td>
+<td>só aquele equipamento para</td>
+<td>LANs com switch</td>
+</tr>
+<tr>
+<td>Anel</td>
+<td>n</td>
+<td>o tráfego dá a volta pelo outro lado</td>
+<td>redes metropolitanas de fibra</td>
+</tr>
+<tr>
+<td>Malha completa</td>
+<td>n(n − 1)/2</td>
+<td>quase nada muda</td>
+<td>núcleo de provedores e data centers (parcial)</td>
+</tr>
+</tbody>
+</table></div>
+<p>A malha completa cresce rápido: 10 equipamentos já pedem 45 enlaces. Por isso as redes reais usam <strong>malha parcial</strong>: caminho extra só onde a queda sai cara.</p>
+<h3>Uma rede de redes</h3>
+<p>Ligar cada provedor a todos os outros seria uma malha impossível. A Internet se organizou em níveis:</p>
+<ul>
+<li><strong>Tier 1:</strong> poucas redes enormes, que trocam tráfego entre si sem pagar.</li>
+<li><strong>Provedores regionais e nacionais:</strong> compram trânsito de cima e vendem para baixo.</li>
+<li><strong>Provedores locais:</strong> levam a fibra até a sua casa.</li>
+<li><strong>IX (pontos de troca):</strong> locais neutros onde redes se ligam direto, sem intermediário.</li>
+<li><strong>Redes de conteúdo:</strong> grandes empresas com rede própria que chegam até perto do usuário.</li>
+</ul>
+<p>Quem paga a quem decide por onde os pacotes passam. Isso volta com força no BGP, no encontro 30.</p>
+<div class="caixa aula"><p class="tit">🧪 Em aula</p><p>Com o NS2 e o NAM, rode os roteiros de barramento, estrela, anel e malha. Em cada um:</p>
+<ol>
+<li>Conte os saltos entre as duas pontas mais distantes.</li>
+<li>Derrube um enlace (<code>$ns rtmodel-at 1.0 down $n0 $n1</code>) e veja o que acontece com os pacotes.</li>
+<li>Complete: "Eu usaria esta topologia quando ___, porque ___."</li>
+</ol></div>
+<div class="caixa decidir"><p class="tit">🏢 Decidir na AngelCorp</p><p>A AngelCorp tem 4 prédios. A malha completa pede 6 fibras; o anel, 4; a estrela, 3. Escolha uma e diga <strong>qual falha</strong> você aceitou correr o risco de ter.</p></div>
+<h3>Teste rápido</h3>
+<div class="quiz"><p class="q">Numa rede de pacotes, 40 pessoas dividem um enlace e todas começam a baixar um arquivo ao mesmo tempo. O que acontece?</p><button type="button" data-o="0" data-f="Isso é de circuitos. Aqui ninguém reserva.">As últimas recebem sinal de ocupado</button><button type="button" data-o="1" data-f="A taxa do enlace é repartida, e o excesso espera na fila ou é descartado.">Todas são atendidas, mais devagar, com fila no comutador</button><button type="button" data-o="0" data-f="A taxa do enlace é física, não muda com a demanda.">A rede aumenta a taxa do enlace</button><p class="fb" role="status"></p></div>
+<div class="quiz"><p class="q">Quantos enlaces tem uma malha completa de 6 roteadores?</p><button type="button" data-o="0" data-f="Esse é o anel.">6</button><button type="button" data-o="1" data-f="6 × 5 ÷ 2 = 15.">15</button><button type="button" data-o="0" data-f="Você contou cada enlace duas vezes, uma por ponta.">30</button><p class="fb" role="status"></p></div>
+<div class="quiz"><p class="q">Por que o TDM desperdiça capacidade com tráfego de navegação?</p><button type="button" data-o="0" data-f="Esse é o FDM.">Porque o TDM usa frequências diferentes</button><button type="button" data-o="1" data-f="A reserva não pode ser emprestada a quem precisa naquele instante.">Porque o intervalo reservado passa vazio enquanto a pessoa lê a página</button><button type="button" data-o="0" data-f="Funciona; o problema é a reserva parada.">Porque o TDM não funciona em fibra</button><p class="fb" role="status"></p></div>
+    <div class="caixa fato"><p class="tit">📚 Para ler</p><p>Kurose e Ross, 8ª ed., seção 1.3.</p></div>
+    <nav class="prox" aria-label="Outros encontros"><a href="e02.html">← E2 · A Internet por dentro: borda, acesso e núcleo</a><a href="e04.html">E4 · Atraso, perda e vazão →</a></nav>
+    </article>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-container">
+      <p class="footer-brand">Redes de Computadores I · Profª Angelita Rettore de Araujo</p>
+      <p class="footer-pill">IFC Campus Videira</p>
+      <p class="footer-year">© 2027 · Bacharelado em Ciência da Computação</p>
+    </div>
+  </footer>
+  <script src="../js/icones.js"></script>
+  <script src="../js/redes1.js"></script>
+  <script src="../js/glossario.js"></script>
+</body>
+</html>

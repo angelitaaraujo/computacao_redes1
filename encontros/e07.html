@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Limites do canal: ruído, Nyquist e Shannon — Redes de Computadores I</title>
+  <meta name="description" content="Para passar mais bits, vale mais alargar o canal ou melhorar o sinal?">
+  <link rel="icon" href="../index_files/logotipo.png">
+  <link rel="stylesheet" href="../css/basecoat.css">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/animacoes.css">
+  <script src="../js/tema.js"></script>
+  <link rel="stylesheet" href="../css/acessibilidade.css">
+  <link rel="stylesheet" href="../css/redes1.css">
+  <script src="../js/acessibilidade.js" defer></script>
+  <script src="../js/visao.js" defer></script>
+</head>
+<body>
+  <a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
+  <header class="futuristic-header" role="banner">
+    <div class="top-bar-flex">
+      <div class="brand-title"><span>📏 Limites do canal: ruído, Nyquist e Shannon</span><span class="brand-badge">E7</span></div>
+      <div class="control-group" role="group" aria-label="Controles da página">
+        <a class="btn-icon" href="index.html" aria-label="Voltar para Encontros">← Voltar</a>
+        <button type="button" id="btn-som" class="btn-icon" aria-pressed="true" title="Ativar ou desativar o som"><span id="som-icone">🔊 Som ativo</span></button>
+        <div class="zoom-group" role="group" aria-label="Zoom">
+          <button type="button" id="zoom-menos" class="btn-icon" aria-label="Diminuir o zoom" title="Diminuir">−</button>
+          <button type="button" id="zoom-reset" class="btn-icon">🔍 100%</button>
+          <button type="button" id="zoom-mais" class="btn-icon" aria-label="Aumentar o zoom" title="Aumentar">+</button>
+        </div>
+        <button type="button" id="theme-toggle" class="btn-icon" aria-label="Alternar tema claro e escuro">🌓 Tema</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="anim-main" id="conteudo">
+    <nav class="anim-breadcrumb" aria-label="Você está em"><a href="../index.html">Início</a> › <a href="index.html">Encontros</a> › Limites do canal: ruído, Nyquist e Shannon</nav>
+    <div class="anim-titulo"><h2>Limites do canal: ruído, Nyquist e Shannon</h2><span class="quadradinhos" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></div>
+    <p><span class="selo e">Encontro 7</span><span class="selo">Módulo 1 · Transmissão de dados e camada física</span><span class="selo">Degrau: 1 Casa</span></p>
+    <p class="so-simples">📏 Todo canal tem um limite de bits por segundo. O ruído decide qual é.</p>
+    <article class="aula-corpo">
+    <div class="decisao"><b>Pergunta do encontro</b>Para passar mais bits, vale mais alargar o canal ou melhorar o sinal?</div>
+    <div class="caixa fato"><p class="tit">Ao final você consegue</p><ul><li>usar decibéis para somar perdas e ganhos</li><li>calcular a relação sinal-ruído</li><li>aplicar Nyquist e Shannon e saber quando cada um vale</li><li>decidir entre mais banda e mais potência</li></ul></div>
+<h3>Ver primeiro</h3>
+<a class="ver-anim" href="../animacoes/shannon.html"><span class="ic" aria-hidden="true">📏</span><span><b>Decibéis, Nyquist e Shannon</b><small>Some perdas em dB e descubra o teto de bits de um canal.</small></span></a>
+<h3>O que estraga um sinal</h3>
+<ul>
+<li><strong>Atenuação:</strong> o sinal perde força com a distância. Em geral, frequências altas perdem mais.</li>
+<li><strong>Distorção de atraso:</strong> frequências diferentes viajam em velocidades um pouco diferentes, e o sinal se espalha.</li>
+<li><strong>Ruído térmico:</strong> agitação dos elétrons. Existe sempre, em qualquer meio acima do zero absoluto.</li>
+<li><strong>Diafonia:</strong> o sinal de um par de fios passa para o par vizinho.</li>
+<li><strong>Ruído impulsivo:</strong> estalos curtos e fortes, como motor ligando ou raio. Estraga muitos bits seguidos.</li>
+</ul>
+<h3>Decibel: a régua das perdas</h3>
+<p>O <strong>decibel</strong> compara duas potências:</p>
+<p><strong>dB = 10 · log₁₀(P₂ / P₁)</strong></p>
+<div class="tab-rola"><table class="tab">
+<thead>
+<tr>
+<th>Mudança na potência</th>
+<th>dB</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>dobra</td>
+<td>+3</td>
+</tr>
+<tr>
+<td>10 vezes maior</td>
+<td>+10</td>
+</tr>
+<tr>
+<td>100 vezes maior</td>
+<td>+20</td>
+</tr>
+<tr>
+<td>cai pela metade</td>
+<td>−3</td>
+</tr>
+<tr>
+<td>cai para um décimo</td>
+<td>−10</td>
+</tr>
+</tbody>
+</table></div>
+<p>A vantagem: perdas em sequência se <strong>somam</strong> em dB, em vez de multiplicar.</p>
+<div class="caixa conta"><p class="tit">🧮 Conta · Quanto chega ao fim da fibra?</p><p>O laser transmite a +2 dBm (dBm é dB em relação a 1 mW). São 20 km de fibra com 0,35 dB/km e dois conectores de 0,5 dB cada.</p>
+<ul>
+<li>Fibra: 20 × 0,35 = 7 dB</li>
+<li>Conectores: 1 dB</li>
+<li>Chega: 2 − 7 − 1 = <strong>−6 dBm</strong></li>
+</ul>
+<p>Se o receptor precisa de pelo menos −14 dBm, sobram 8 dB de margem para sujeira, emendas e envelhecimento.</p></div>
+<h3>Relação sinal-ruído</h3>
+<p>O que importa não é a força do sinal, e sim <strong>quantas vezes ele é maior que o ruído</strong>. Essa razão é a <strong>SNR</strong>, quase sempre dada em dB:</p>
+<p><strong>SNR(dB) = 10 · log₁₀(S/N)</strong>, então <strong>S/N = 10^(SNR(dB)/10)</strong></p>
+<p>20 dB quer dizer 100 vezes; 30 dB, 1.000 vezes.</p>
+<h3>Nyquist: o limite sem ruído</h3>
+<p>Num canal de B hertz, dá para enviar no máximo 2B símbolos por segundo sem que um atrapalhe o outro. Se cada símbolo pode ter M níveis:</p>
+<p><strong>C = 2B · log₂(M)</strong></p>
+<p>Parece que basta aumentar M à vontade. Não basta, porque com muitos níveis eles ficam tão próximos que o ruído os confunde.</p>
+<h3>Shannon: o limite com ruído</h3>
+<p>Em 1948, Claude Shannon mostrou o teto de qualquer canal com ruído:</p>
+<p><strong>C = B · log₂(1 + S/N)</strong></p>
+<ul>
+<li>B em hertz, S/N <strong>em vezes, não em dB</strong>, C em bits por segundo.</li>
+<li>Nenhuma técnica passa desse valor sem erros. As melhores chegam bem perto.</li>
+</ul>
+<div class="caixa conta"><p class="tit">🧮 Conta · Dois canais de verdade</p><p><strong>Linha telefônica:</strong> B = 3.100 Hz, SNR = 30 dB (1.000 vezes).
+C = 3.100 × log₂(1.001) ≈ 3.100 × 9,97 ≈ <strong>31 kb/s</strong>.</p>
+<p><strong>Wi-Fi com canal de 20 MHz:</strong> SNR = 25 dB (316 vezes).
+C = 20 × 10⁶ × log₂(317) ≈ 20 × 10⁶ × 8,31 ≈ <strong>166 Mb/s</strong> por fluxo de antena.</p></div>
+<h3>Banda ou potência?</h3>
+<p>Olhe a fórmula. <strong>B multiplica por fora</strong>; a <strong>SNR está dentro do logaritmo</strong>.</p>
+<ul>
+<li>Dobrar a banda quase dobra a capacidade (quase, porque um canal mais largo também recolhe mais ruído).</li>
+<li>Dobrar a potência soma só cerca de <strong>1 bit por segundo por hertz</strong> quando a SNR já é boa.</li>
+</ul>
+<p>Por isso o Wi-Fi e o 5G buscam canais cada vez mais largos (20, 40, 80, 160 MHz) e várias antenas, em vez de transmitir mais forte. A potência também tem limite legal, gasta bateria e atrapalha o vizinho.</p>
+<div class="caixa aula"><p class="tit">🧪 Em aula</p><ol>
+<li>Na calculadora, reproduza a conta do Wi-Fi: 20 MHz e 25 dB.</li>
+<li>Mantenha 25 dB e vá para 40, 80 e 160 MHz. Anote a capacidade.</li>
+<li>Volte a 20 MHz e suba a SNR até igualar a capacidade do canal de 40 MHz. Quantos dB foram precisos? Quantas vezes mais potência é isso?</li>
+<li>Descubra o menor M de Nyquist que alcança o teto de Shannon do item 1.</li>
+</ol></div>
+<div class="caixa decidir"><p class="tit">🏢 Decidir na AngelCorp</p><p>O enlace de rádio entre os dois prédios da AngelCorp tem 20 MHz e SNR de 15 dB, e precisa de 150 Mb/s. Opções: antena mais direcional (+10 dB de sinal) ou canal de 40 MHz (a SNR cai 3 dB). Faça as duas contas e escolha. O que você perguntaria aos vizinhos antes de usar 40 MHz?</p></div>
+<h3>Teste rápido</h3>
+<div class="quiz"><p class="q">A SNR passou de 20 dB para 23 dB. O que aconteceu com a potência do sinal, com o mesmo ruído?</p><button type="button" data-o="0" data-f="dB não é porcentagem.">Subiu 3%</button><button type="button" data-o="1" data-f="+3 dB é o dobro.">Dobrou</button><button type="button" data-o="0" data-f="+3 dB é ×2; o triplo daria cerca de +4,8 dB.">Triplicou</button><p class="fb" role="status"></p></div>
+<div class="quiz"><p class="q">Num canal com SNR de 0 dB (sinal igual ao ruído), a capacidade de Shannon é…</p><button type="button" data-o="0" data-f="S/N = 1, e log₂(1 + 1) não é zero.">zero</button><button type="button" data-o="1" data-f="log₂(2) = 1, então C = B. Dá para comunicar mesmo com sinal igual ao ruído.">B bits por segundo</button><button type="button" data-o="0" data-f="O ruído limita sempre.">infinita</button><p class="fb" role="status"></p></div>
+<div class="quiz"><p class="q">Alguém usou SNR = 30 direto na fórmula de Shannon, sem converter de dB. A capacidade calculada ficou…</p><button type="button" data-o="1" data-f="log₂(31) ≈ 5, mas 30 dB são 1.000 vezes, e log₂(1.001) ≈ 10. Deu a metade.">menor que a real</button><button type="button" data-o="0" data-f="30 é menor que 1.000, então o logaritmo ficou menor.">maior que a real</button><button type="button" data-o="0" data-f="O log não faz a conversão sozinho.">igual, porque o log corrige</button><p class="fb" role="status"></p></div>
+    <div class="caixa fato"><p class="tit">📚 Para ler</p><p>Tanenbaum, 6ª ed., seção 2.1. Stallings, capítulo 3.</p></div>
+    <nav class="prox" aria-label="Outros encontros"><a href="e06.html">← E6 · Sinais, frequência e espectro</a><a href="e08.html">E8 · Codificação de linha, modulação e multiplexação →</a></nav>
+    </article>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-container">
+      <p class="footer-brand">Redes de Computadores I · Profª Angelita Rettore de Araujo</p>
+      <p class="footer-pill">IFC Campus Videira</p>
+      <p class="footer-year">© 2027 · Bacharelado em Ciência da Computação</p>
+    </div>
+  </footer>
+  <script src="../js/icones.js"></script>
+  <script src="../js/redes1.js"></script>
+  <script src="../js/glossario.js"></script>
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Laboratório da camada física — Redes de Computadores I</title>
+  <meta name="description" content="A conta que você fez no papel aparece na simulação?">
+  <link rel="icon" href="../index_files/logotipo.png">
+  <link rel="stylesheet" href="../css/basecoat.css">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/animacoes.css">
+  <script src="../js/tema.js"></script>
+  <link rel="stylesheet" href="../css/acessibilidade.css">
+  <link rel="stylesheet" href="../css/redes1.css">
+  <script src="../js/acessibilidade.js" defer></script>
+  <script src="../js/visao.js" defer></script>
+</head>
+<body>
+  <a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
+  <header class="futuristic-header" role="banner">
+    <div class="top-bar-flex">
+      <div class="brand-title"><span>🧪 Laboratório da camada física</span><span class="brand-badge">E10</span></div>
+      <div class="control-group" role="group" aria-label="Controles da página">
+        <a class="btn-icon" href="index.html" aria-label="Voltar para Encontros">← Voltar</a>
+        <button type="button" id="btn-som" class="btn-icon" aria-pressed="true" title="Ativar ou desativar o som"><span id="som-icone">🔊 Som ativo</span></button>
+        <div class="zoom-group" role="group" aria-label="Zoom">
+          <button type="button" id="zoom-menos" class="btn-icon" aria-label="Diminuir o zoom" title="Diminuir">−</button>
+          <button type="button" id="zoom-reset" class="btn-icon">🔍 100%</button>
+          <button type="button" id="zoom-mais" class="btn-icon" aria-label="Aumentar o zoom" title="Aumentar">+</button>
+        </div>
+        <button type="button" id="theme-toggle" class="btn-icon" aria-label="Alternar tema claro e escuro">🌓 Tema</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="anim-main" id="conteudo">
+    <nav class="anim-breadcrumb" aria-label="Você está em"><a href="../index.html">Início</a> › <a href="index.html">Encontros</a> › Laboratório da camada física</nav>
+    <div class="anim-titulo"><h2>Laboratório da camada física</h2><span class="quadradinhos" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></div>
+    <p><span class="selo e">Encontro 10</span><span class="selo">Módulo 1 · Transmissão de dados e camada física</span><span class="selo">Degrau: 1 Casa</span></p>
+    <p class="so-simples">🧪 Hoje você calcula, simula e compara os dois números.</p>
+    <article class="aula-corpo">
+    <div class="decisao"><b>Pergunta do encontro</b>A conta que você fez no papel aparece na simulação?</div>
+    <div class="caixa fato"><p class="tit">Ao final você consegue</p><ul><li>prever atraso e vazão de um enlace antes de simular</li><li>ler um arquivo de trace do NS2</li><li>explicar a diferença entre o previsto e o medido</li><li>escolher o parâmetro certo para cumprir um prazo</li></ul></div>
+<h3>A atividade</h3>
+<a class="ver-anim" href="../praticas/a1.html"><span class="ic" aria-hidden="true">🧪</span><span><b>A1 · Prever e medir um enlace</b><small>Calcule o atraso do seu enlace, simule no NS2 e compare. Depois cumpra um prazo.</small></span></a>
+<h3>Antes de começar: reveja estas duas</h3>
+<a class="ver-anim" href="../animacoes/atraso-nodal.html"><span class="ic" aria-hidden="true">⏱️</span><span><b>Transmissão e propagação</b><small>Mude tamanho, taxa e distância e veja o pacote entrar e viajar no enlace.</small></span></a>
+<a class="ver-anim" href="../animacoes/fila-e-perda.html"><span class="ic" aria-hidden="true">🚦</span><span><b>Fila e perda de pacotes</b><small>Ajuste a chegada, a taxa e o tamanho da fila. Veja a fila encher e perder pacotes.</small></span></a>
+<h3>O NS2 em cinco minutos</h3>
+<p>O <strong>NS2</strong> é um simulador de <strong>eventos discretos</strong>: ele não faz o tempo correr, ele pula de um evento para o próximo. Você descreve a rede num roteiro em Tcl, ele calcula tudo e grava dois arquivos:</p>
+<ul>
+<li><code>.nam</code>: a animação, aberta no programa NAM;</li>
+<li><code>.tr</code>: o <strong>trace</strong>, uma linha por evento.</li>
+</ul>
+<div class="tab-rola"><table class="tab">
+<thead>
+<tr>
+<th>Linha do roteiro</th>
+<th>O que faz</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>set n0 [$ns node]</code></td>
+<td>cria um nó</td>
+</tr>
+<tr>
+<td><code>$ns duplex-link $n0 $n1 10Mb 5ms DropTail</code></td>
+<td>cria um enlace: taxa, atraso de propagação, tipo de fila</td>
+</tr>
+<tr>
+<td><code>$ns queue-limit $n0 $n1 50</code></td>
+<td>espaço da fila, em pacotes</td>
+</tr>
+<tr>
+<td><code>$ns at 0.5 "$cbr start"</code></td>
+<td>agenda um evento</td>
+</tr>
+</tbody>
+</table></div>
+<p>O atraso que você escreve no enlace é só o de <strong>propagação</strong>. O de transmissão o simulador calcula pelo tamanho do pacote.</p>
+<h3>Ler o trace</h3>
+<pre tabindex="0"><code>+ 0.5      0 1 cbr 1500 ------- 1 0.0 1.0 0 0
+- 0.5      0 1 cbr 1500 ------- 1 0.0 1.0 0 0
+- 0.5012   0 1 cbr 1500 ------- 1 0.0 1.0 1 1
+r 0.5062   0 1 cbr 1500 ------- 1 0.0 1.0 0 0
+</code></pre>
+<div class="tab-rola"><table class="tab">
+<thead>
+<tr>
+<th>Coluna</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>evento: <code>+</code> entrou na fila, <code>-</code> começou a ser transmitido, <code>r</code> recebido, <code>d</code> descartado</td>
+</tr>
+<tr>
+<td>2</td>
+<td>instante, em segundos</td>
+</tr>
+<tr>
+<td>3 e 4</td>
+<td>de qual nó, para qual nó</td>
+</tr>
+<tr>
+<td>5 e 6</td>
+<td>tipo e tamanho em bytes</td>
+</tr>
+<tr>
+<td>11 e 12</td>
+<td>número de sequência e identificador do pacote</td>
+</tr>
+</tbody>
+</table></div>
+<div class="caixa conta"><p class="tit">🧮 Conta · Tirando os atrasos do trace</p><p>No exemplo acima, com 1.500 bytes:</p>
+<ul>
+<li><strong>Transmissão:</strong> o segundo pacote só começa a sair quando o primeiro terminou. 0,5012 − 0,5 = <strong>1,2 ms</strong>. Logo R = 12.000 ÷ 0,0012 = 10 Mb/s.</li>
+<li><strong>Total:</strong> do <code>-</code> ao <code>r</code> do mesmo pacote. 0,5062 − 0,5 = <strong>6,2 ms</strong>.</li>
+<li><strong>Propagação:</strong> o que sobra. 6,2 − 1,2 = <strong>5 ms</strong>. Logo d = 0,005 × 2 × 10⁸ = 1.000 km.</li>
+</ul></div>
+<h3>Previsto e medido não batem?</h3>
+<p>Confira nesta ordem:</p>
+<ol>
+<li>bits e bytes trocados;</li>
+<li>km e m, Mb e kb;</li>
+<li>duas linhas de pacotes diferentes (compare a última coluna);</li>
+<li>tempo na fila somado sem querer: use o primeiro pacote, que não espera.</li>
+</ol>
+<p>Se depois disso ainda sobrar diferença, ela costuma ser de arredondamento do trace.</p>
+<div class="caixa seguranca"><p class="tit">🔒 Segurança</p><p>O trace mostra quem falou com quem, quando e quanto, mesmo sem mostrar o conteúdo. Isso são <strong>metadados</strong>. Numa rede real, cifrar o conteúdo não esconde os metadados.</p></div>
+<h3>Teste rápido</h3>
+<div class="quiz"><p class="q">No trace, um pacote tem <code>+</code> em 0,80, <code>-</code> em 0,83 e <code>r</code> em 0,85. Quanto tempo ele esperou na fila?</p><button type="button" data-o="0" data-f="Esse é o tempo total no enlace, da chegada à fila até a recepção.">50 ms</button><button type="button" data-o="1" data-f="Do + ao -: 0,83 − 0,80.">30 ms</button><button type="button" data-o="0" data-f="Do - ao r é transmissão mais propagação.">20 ms</button><p class="fb" role="status"></p></div>
+<div class="quiz"><p class="q">Para entregar um arquivo grande em menos tempo por um enlace de 200 km, o que muda mais o resultado?</p><button type="button" data-o="1" data-f="Com arquivo grande, a transmissão domina.">Aumentar a taxa do enlace</button><button type="button" data-o="0" data-f="Economiza 0,1 ms.">Encurtar o caminho em 20 km</button><button type="button" data-o="0" data-f="Aumenta a soma dos cabeçalhos e não ajuda num salto só.">Usar pacotes menores num único enlace</button><p class="fb" role="status"></p></div>
+    <div class="caixa fato"><p class="tit">📚 Para ler</p><p>Kurose e Ross, 8ª ed., seção 1.4. Documentação do NS2, capítulos sobre enlaces e trace.</p></div>
+    <nav class="prox" aria-label="Outros encontros"><a href="e09.html">← E9 · Meios físicos e tecnologias de acesso</a><span></span></nav>
+    </article>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-container">
+      <p class="footer-brand">Redes de Computadores I · Profª Angelita Rettore de Araujo</p>
+      <p class="footer-pill">IFC Campus Videira</p>
+      <p class="footer-year">© 2027 · Bacharelado em Ciência da Computação</p>
+    </div>
+  </footer>
+  <script src="../js/icones.js"></script>
+  <script src="../js/redes1.js"></script>
+  <script src="../js/glossario.js"></script>
+</body>
+</html>

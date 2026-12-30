@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Codificação de linha, modulação e multiplexação — Redes de Computadores I</title>
+  <meta name="description" content="Se a taxa de símbolos é limitada, como cada tecnologia coloca mais bits no mesmo canal?">
+  <link rel="icon" href="../index_files/logotipo.png">
+  <link rel="stylesheet" href="../css/basecoat.css">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/animacoes.css">
+  <script src="../js/tema.js"></script>
+  <link rel="stylesheet" href="../css/acessibilidade.css">
+  <link rel="stylesheet" href="../css/redes1.css">
+  <script src="../js/acessibilidade.js" defer></script>
+  <script src="../js/visao.js" defer></script>
+</head>
+<body>
+  <a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
+  <header class="futuristic-header" role="banner">
+    <div class="top-bar-flex">
+      <div class="brand-title"><span>🎚️ Codificação de linha, modulação e multiplexação</span><span class="brand-badge">E8</span></div>
+      <div class="control-group" role="group" aria-label="Controles da página">
+        <a class="btn-icon" href="index.html" aria-label="Voltar para Encontros">← Voltar</a>
+        <button type="button" id="btn-som" class="btn-icon" aria-pressed="true" title="Ativar ou desativar o som"><span id="som-icone">🔊 Som ativo</span></button>
+        <div class="zoom-group" role="group" aria-label="Zoom">
+          <button type="button" id="zoom-menos" class="btn-icon" aria-label="Diminuir o zoom" title="Diminuir">−</button>
+          <button type="button" id="zoom-reset" class="btn-icon">🔍 100%</button>
+          <button type="button" id="zoom-mais" class="btn-icon" aria-label="Aumentar o zoom" title="Aumentar">+</button>
+        </div>
+        <button type="button" id="theme-toggle" class="btn-icon" aria-label="Alternar tema claro e escuro">🌓 Tema</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="anim-main" id="conteudo">
+    <nav class="anim-breadcrumb" aria-label="Você está em"><a href="../index.html">Início</a> › <a href="index.html">Encontros</a> › Codificação de linha, modulação e multiplexação</nav>
+    <div class="anim-titulo"><h2>Codificação de linha, modulação e multiplexação</h2><span class="quadradinhos" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></div>
+    <p><span class="selo e">Encontro 8</span><span class="selo">Módulo 1 · Transmissão de dados e camada física</span><span class="selo">Degrau: 1 Casa</span></p>
+    <p class="so-simples">🎚️ Codificar é escolher a forma do sinal. Modular é colocar os bits numa onda.</p>
+    <article class="aula-corpo">
+    <div class="decisao"><b>Pergunta do encontro</b>Se a taxa de símbolos é limitada, como cada tecnologia coloca mais bits no mesmo canal?</div>
+    <div class="caixa fato"><p class="tit">Ao final você consegue</p><ul><li>desenhar o sinal de uma sequência de bits em NRZ, NRZI, Manchester e AMI</li><li>explicar o problema do sincronismo</li><li>calcular a taxa a partir de símbolos e bits por símbolo</li><li>diferenciar FDM, TDM, WDM e OFDM</li></ul></div>
+<h3>Ver primeiro</h3>
+<a class="ver-anim" href="../animacoes/codificacao-linha.html"><span class="ic" aria-hidden="true">🎚️</span><span><b>Codificação de linha</b><small>Digite bits e compare NRZ-L, NRZI, Manchester e AMI lado a lado.</small></span></a>
+<a class="ver-anim" href="../animacoes/constelacao-qam.html"><span class="ic" aria-hidden="true">✨</span><span><b>Constelação QAM com ruído</b><small>Aumente os pontos e o ruído e veja quando o receptor começa a errar.</small></span></a>
+<h3>Codificação de linha</h3>
+<p>É a regra que transforma bits em níveis no fio. Parece trivial: 1 é alto, 0 é baixo. Dois problemas estragam essa ideia.</p>
+<p><strong>Sincronismo.</strong> O receptor precisa saber quando cada bit começa. Ele acerta o relógio nas <strong>transições</strong> do sinal. Uma sequência longa de zeros iguais não tem transição, e o relógio escorrega.</p>
+<p><strong>Componente contínua (DC).</strong> Se o sinal fica mais tempo positivo que negativo, sobra uma tensão média, que não passa pelos transformadores das placas de rede.</p>
+<div class="tab-rola"><table class="tab">
+<thead>
+<tr>
+<th>Código</th>
+<th>Regra</th>
+<th>Transições garantidas?</th>
+<th>Custo</th>
+<th>Uso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NRZ-L</td>
+<td>um nível para 0, outro para 1</td>
+<td>não</td>
+<td>nenhum</td>
+<td>dentro de circuitos</td>
+</tr>
+<tr>
+<td>NRZI</td>
+<td>muda de nível no 1, mantém no 0</td>
+<td>não, em zeros longos</td>
+<td>nenhum</td>
+<td>base de outros códigos</td>
+</tr>
+<tr>
+<td>Manchester</td>
+<td>sempre muda no meio do bit</td>
+<td>sim, uma por bit</td>
+<td>dobro da banda</td>
+<td>Ethernet 10 Mb/s</td>
+</tr>
+<tr>
+<td>AMI</td>
+<td>0 é zero volt; os 1 alternam + e −</td>
+<td>não, em zeros longos</td>
+<td>três níveis</td>
+<td>linhas de telefonia</td>
+</tr>
+</tbody>
+</table></div>
+<p>No Manchester da Ethernet (IEEE 802.3), o 1 sobe no meio do bit e o 0 desce.</p>
+<h3>Códigos de bloco</h3>
+<p>O Manchester gasta o dobro da banda. A saída foi trocar grupos de bits por grupos um pouco maiores, escolhidos para nunca ter muitos bits iguais seguidos:</p>
+<ul>
+<li><strong>4B/5B</strong> (Ethernet 100 Mb/s): 4 bits viram 5. Custo de 25%.</li>
+<li><strong>8B/10B</strong> (Gigabit em fibra): mesmo custo, com equilíbrio entre zeros e uns.</li>
+<li><strong>64B/66B</strong> (10 Gb/s em diante): custo de só 3%.</li>
+</ul>
+<div class="caixa conta"><p class="tit">🧮 Conta</p><p>A Ethernet de 100 Mb/s com 4B/5B precisa sinalizar 100 × 5/4 = <strong>125 Mbaud</strong> no cabo. A de 10 Gb/s com 64B/66B: 10 × 66/64 = <strong>10,3125 Gbaud</strong>.</p></div>
+<h3>Modulação</h3>
+<p>No rádio e na TV a cabo não dá para mandar níveis diretos. O dado muda uma <strong>onda portadora</strong>:</p>
+<ul>
+<li><strong>ASK</strong> muda a amplitude.</li>
+<li><strong>FSK</strong> muda a frequência.</li>
+<li><strong>PSK</strong> muda a fase.</li>
+<li><strong>QAM</strong> muda amplitude e fase juntas.</li>
+</ul>
+<p>O desenho dos símbolos possíveis se chama <strong>constelação</strong>. Cada ponto é um símbolo, e com M pontos cada símbolo carrega <strong>log₂(M)</strong> bits.</p>
+<div class="tab-rola"><table class="tab">
+<thead>
+<tr>
+<th>Modulação</th>
+<th>Pontos</th>
+<th>Bits por símbolo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>QPSK</td>
+<td>4</td>
+<td>2</td>
+</tr>
+<tr>
+<td>16-QAM</td>
+<td>16</td>
+<td>4</td>
+</tr>
+<tr>
+<td>64-QAM</td>
+<td>64</td>
+<td>6</td>
+</tr>
+<tr>
+<td>256-QAM</td>
+<td>256</td>
+<td>8</td>
+</tr>
+<tr>
+<td>1024-QAM (Wi-Fi 6)</td>
+<td>1.024</td>
+<td>10</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Taxa de bits = símbolos por segundo × bits por símbolo.</strong> A taxa de símbolos se mede em <strong>baud</strong>.</p>
+<p>Repare no preço. De 64 para 256-QAM você ganha 2 bits (33%), mas os pontos ficam com metade da distância e o ruído tolerado cai uns 6 dB. É Shannon visto por dentro. Por isso o Wi-Fi <strong>troca de modulação sozinho</strong>: perto do ponto de acesso usa 1024-QAM; no fim do corredor cai para QPSK.</p>
+<h3>Multiplexação</h3>
+<p><strong>Multiplexar</strong> é colocar várias conversas no mesmo meio.</p>
+<ul>
+<li><strong>FDM:</strong> cada uma numa faixa de frequência. Exemplo: canais do Wi-Fi, rádio FM.</li>
+<li><strong>TDM:</strong> cada uma num intervalo de tempo. Exemplo: a subida do GPON.</li>
+<li><strong>WDM:</strong> cada uma numa cor de luz, na mesma fibra. É FDM com luz. Um par de fibras com 80 cores de 100 Gb/s leva 8 Tb/s.</li>
+<li><strong>OFDM:</strong> uma conversa dividida em centenas de subportadoras estreitas, que se encostam sem interferir. Se uma parte da faixa está ruim, só aquelas subportadoras sofrem. Usada em Wi-Fi, 4G e 5G.</li>
+</ul>
+<p>No <strong>OFDMA</strong> (Wi-Fi 6 e celular), grupos de subportadoras vão para aparelhos diferentes ao mesmo tempo.</p>
+<div class="caixa aula"><p class="tit">🧪 Em aula</p><ol>
+<li>Desenhe no papel o sinal de <code>1 0 1 1 0 0 0 1</code> em NRZ-L, NRZI, Manchester e AMI. Confira na animação.</li>
+<li>Troque por <code>0 0 0 0 0 0 0 0</code>. Quais códigos ficam sem transição?</li>
+<li>Na constelação, use 16-QAM e aumente o ruído até aparecerem erros. Repita com 64-QAM. Qual errou primeiro?</li>
+<li>Um rádio envia 5 milhões de símbolos por segundo em 64-QAM. Qual é a taxa?</li>
+</ol></div>
+<div class="caixa seguranca"><p class="tit">🔒 Segurança</p><p>Modulação e codificação <strong>não são cifra</strong>. As regras são públicas, e qualquer receptor compatível decodifica. Um sinal "difícil de entender" para uma pessoa é trivial para um rádio de 100 reais.</p></div>
+<h3>Teste rápido</h3>
+<div class="quiz"><p class="q">Um enlace envia 10 Mbaud em 16-QAM. Qual é a taxa de bits?</p><button type="button" data-o="0" data-f="Cada símbolo carrega mais de um bit.">10 Mb/s</button><button type="button" data-o="1" data-f="log₂(16) = 4 bits por símbolo.">40 Mb/s</button><button type="button" data-o="0" data-f="Multiplique por log₂(16), não por 16.">160 Mb/s</button><p class="fb" role="status"></p></div>
+<div class="quiz"><p class="q">Qual código garante uma transição em todo bit, mesmo com zeros seguidos?</p><button type="button" data-o="0" data-f="Zeros seguidos ficam num nível só.">NRZ-L</button><button type="button" data-o="1" data-f="A mudança no meio do bit faz parte da regra.">Manchester</button><button type="button" data-o="0" data-f="O zero é ausência de sinal.">AMI</button><p class="fb" role="status"></p></div>
+<div class="quiz"><p class="q">Seu notebook se afasta do ponto de acesso e o Wi-Fi fica mais lento, mas não cai. Por quê?</p><button type="button" data-o="0" data-f="A velocidade da onda é a mesma.">O rádio passou a viajar mais devagar</button><button type="button" data-o="1" data-f="Menos pontos, mais afastados, resistem melhor ao ruído.">A SNR caiu, e os aparelhos escolheram uma modulação com menos bits por símbolo</button><button type="button" data-o="0" data-f="O trecho que mudou foi o rádio.">O provedor reduziu a banda</button><p class="fb" role="status"></p></div>
+    <div class="caixa fato"><p class="tit">📚 Para ler</p><p>Tanenbaum, 6ª ed., seção 2.5. Stallings, capítulos 5 e 8.</p></div>
+    <nav class="prox" aria-label="Outros encontros"><a href="e07.html">← E7 · Limites do canal: ruído, Nyquist e Shannon</a><a href="e09.html">E9 · Meios físicos e tecnologias de acesso →</a></nav>
+    </article>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-container">
+      <p class="footer-brand">Redes de Computadores I · Profª Angelita Rettore de Araujo</p>
+      <p class="footer-pill">IFC Campus Videira</p>
+      <p class="footer-year">© 2027 · Bacharelado em Ciência da Computação</p>
+    </div>
+  </footer>
+  <script src="../js/icones.js"></script>
+  <script src="../js/redes1.js"></script>
+  <script src="../js/glossario.js"></script>
+</body>
+</html>

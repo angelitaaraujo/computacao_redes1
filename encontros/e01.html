@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>O que é uma rede de computadores — Redes de Computadores I</title>
+  <meta name="description" content="O que precisa existir para dois computadores trocarem uma mensagem?">
+  <link rel="icon" href="../index_files/logotipo.png">
+  <link rel="stylesheet" href="../css/basecoat.css">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/animacoes.css">
+  <script src="../js/tema.js"></script>
+  <link rel="stylesheet" href="../css/acessibilidade.css">
+  <link rel="stylesheet" href="../css/redes1.css">
+  <script src="../js/acessibilidade.js" defer></script>
+  <script src="../js/visao.js" defer></script>
+</head>
+<body>
+  <a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
+  <header class="futuristic-header" role="banner">
+    <div class="top-bar-flex">
+      <div class="brand-title"><span>🌐 O que é uma rede de computadores</span><span class="brand-badge">E1</span></div>
+      <div class="control-group" role="group" aria-label="Controles da página">
+        <a class="btn-icon" href="index.html" aria-label="Voltar para Encontros">← Voltar</a>
+        <button type="button" id="btn-som" class="btn-icon" aria-pressed="true" title="Ativar ou desativar o som"><span id="som-icone">🔊 Som ativo</span></button>
+        <div class="zoom-group" role="group" aria-label="Zoom">
+          <button type="button" id="zoom-menos" class="btn-icon" aria-label="Diminuir o zoom" title="Diminuir">−</button>
+          <button type="button" id="zoom-reset" class="btn-icon">🔍 100%</button>
+          <button type="button" id="zoom-mais" class="btn-icon" aria-label="Aumentar o zoom" title="Aumentar">+</button>
+        </div>
+        <button type="button" id="theme-toggle" class="btn-icon" aria-label="Alternar tema claro e escuro">🌓 Tema</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="anim-main" id="conteudo">
+    <nav class="anim-breadcrumb" aria-label="Você está em"><a href="../index.html">Início</a> › <a href="index.html">Encontros</a> › O que é uma rede de computadores</nav>
+    <div class="anim-titulo"><h2>O que é uma rede de computadores</h2><span class="quadradinhos" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></div>
+    <p><span class="selo e">Encontro 1</span><span class="selo">Módulo 0 · A Internet e as camadas</span><span class="selo">Degrau: o mapa inteiro</span></p>
+    <p class="so-simples">🌐 Uma rede liga aparelhos para eles trocarem mensagens. Precisa de caminho, regras e endereço.</p>
+    <article class="aula-corpo">
+    <div class="decisao"><b>Pergunta do encontro</b>O que precisa existir para dois computadores trocarem uma mensagem?</div>
+    <div class="caixa fato"><p class="tit">Ao final você consegue</p><ul><li>dizer o que é uma rede e do que ela é feita</li><li>diferenciar PAN, LAN, MAN e WAN pelo alcance e por quem administra</li><li>explicar por que bits e bytes não são a mesma coisa</li><li>situar cada parte da disciplina no caminho casa → Internet</li></ul></div>
+<h3>A ideia em uma frase</h3>
+<p>Uma <strong>rede de computadores</strong> é um conjunto de equipamentos independentes que conseguem trocar dados porque estão ligados e seguem as mesmas regras.</p>
+<p>Repare nas três partes da frase:</p>
+<ul>
+<li><strong>Equipamentos independentes.</strong> Cada um funciona sozinho. Um teclado ligado ao computador não forma uma rede; dois computadores ligados formam.</li>
+<li><strong>Ligados.</strong> Existe um caminho físico entre eles: cabo, fibra ou rádio.</li>
+<li><strong>Seguem as mesmas regras.</strong> As regras se chamam protocolos. Sem elas, o sinal chega, mas ninguém entende.</li>
+</ul>
+<h3>As peças de qualquer rede</h3>
+<div class="tab-rola"><table class="tab">
+<thead>
+<tr>
+<th>Peça</th>
+<th>O que faz</th>
+<th>Exemplos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sistema final (host)</td>
+<td>Fica na ponta, cria e consome os dados</td>
+<td>celular, notebook, servidor, câmera</td>
+</tr>
+<tr>
+<td>Enlace</td>
+<td>Leva o sinal de um equipamento ao vizinho</td>
+<td>par trançado, fibra, canal de rádio</td>
+</tr>
+<tr>
+<td>Comutador</td>
+<td>Recebe de um enlace e repassa em outro</td>
+<td>switch, roteador</td>
+</tr>
+<tr>
+<td>Protocolo</td>
+<td>Define formato, ordem e reação às mensagens</td>
+<td>Ethernet, IP, TCP, HTTP</td>
+</tr>
+</tbody>
+</table></div>
+<p>Quase tudo nesta disciplina é responder a duas perguntas sobre essas peças: <strong>como o dado atravessa um enlace</strong> (módulos 1 e 2) e <strong>como ele escolhe a sequência de enlaces</strong> (módulos 3 e 4).</p>
+<h3>Tipos de rede</h3>
+<p>O nome do tipo costuma vir do alcance. Mas o alcance não é o critério mais útil. Pergunte também <strong>quem administra</strong>.</p>
+<div class="tab-rola"><table class="tab">
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Alcance típico</th>
+<th>Quem administra</th>
+<th>Exemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PAN</td>
+<td>alguns metros</td>
+<td>uma pessoa</td>
+<td>fone Bluetooth e celular</td>
+</tr>
+<tr>
+<td>LAN</td>
+<td>uma sala, um prédio, um campus</td>
+<td>a própria organização</td>
+<td>rede do IFC Videira</td>
+</tr>
+<tr>
+<td>MAN</td>
+<td>uma cidade</td>
+<td>um provedor ou a prefeitura</td>
+<td>anel de fibra de um provedor regional</td>
+</tr>
+<tr>
+<td>WAN</td>
+<td>estados, países, o planeta</td>
+<td>operadoras</td>
+<td>ligação entre as filiais da AngelCorp</td>
+</tr>
+</tbody>
+</table></div>
+<p>Numa LAN você escolhe o cabo, o switch e o endereço. Numa WAN você <strong>contrata</strong> um serviço e recebe um contrato com velocidade e disponibilidade. Essa diferença muda as decisões que você pode tomar.</p>
+<div class="caixa fato"><p>A Internet não é um tipo de rede da tabela. Ela é uma <strong>rede de redes</strong>: milhares de LANs, MANs e WANs de donos diferentes que aceitaram usar o mesmo protocolo, o IP.</p></div>
+<h3>Unidades: onde quase todo mundo erra</h3>
+<ul>
+<li>Velocidade de rede é medida em <strong>bits por segundo</strong> (b/s).</li>
+<li>Tamanho de arquivo é medido em <strong>bytes</strong> (B). Um byte tem 8 bits.</li>
+<li>Na rede, os prefixos são potências de 10: 1 kb/s = 1.000 b/s, 1 Mb/s = 1.000.000 b/s, 1 Gb/s = 1.000.000.000 b/s.</li>
+</ul>
+<div class="caixa conta"><p class="tit">🧮 Conta · Quanto tempo leva o download?</p><p>Um arquivo de <strong>500 MB</strong> numa conexão de <strong>100 Mb/s</strong>.</p>
+<ol>
+<li>Passe para bits: 500 × 10⁶ × 8 = 4 × 10⁹ bits.</li>
+<li>Divida pela taxa: 4 × 10⁹ ÷ 100 × 10⁶ = <strong>40 segundos</strong>.</li>
+</ol>
+<p>Quem esquece o 8 responde 5 segundos. Na prática leva um pouco mais de 40 s, porque os cabeçalhos também ocupam espaço.</p></div>
+<h3>Medir uma rede</h3>
+<p>Três números descrevem o serviço que uma rede entrega. Eles voltam no encontro 4 com as contas completas.</p>
+<ul>
+<li><strong>Vazão:</strong> quantos bits por segundo chegam de verdade.</li>
+<li><strong>Atraso (latência):</strong> quanto tempo um pacote leva para chegar.</li>
+<li><strong>Perda:</strong> que fração dos pacotes não chega.</li>
+</ul>
+<p>Aplicações diferentes sofrem com números diferentes. Um backup noturno quer vazão e não liga para o atraso. Uma chamada de voz usa pouca vazão, mas fica ruim com mais de uns 150 ms de atraso em um sentido.</p>
+<h3>O mapa da disciplina</h3>
+<p>A disciplina sobe cinco degraus, de baixo para cima. O caso que nos acompanha é a <strong>AngelCorp</strong>, uma empresa que começa pequena e cresce até ter filiais e dois provedores.</p>
+<ol>
+<li><strong>Casa:</strong> o sinal no cabo, na fibra e no ar.</li>
+<li><strong>Empresa:</strong> switches, VLANs e Wi-Fi.</li>
+<li><strong>Acesso:</strong> IP, sub-redes, NAT e a fibra do provedor.</li>
+<li><strong>Provedor e WAN:</strong> roteamento e ligação entre filiais.</li>
+<li><strong>Internet:</strong> BGP entre provedores e redes programáveis (SDN).</li>
+</ol>
+<p>Transporte (TCP e UDP) e aplicação (HTTP, DNS) são estudados em Redes II, pelo mesmo mapa.</p>
+<div class="caixa seguranca"><p class="tit">🔒 Segurança</p><p>Uma rede liga você a quem você quer e também a quem você não quer. Em cada módulo há um ponto como este: o que alguém mal-intencionado consegue fazer <strong>naquela camada</strong>, e qual é a defesa.</p></div>
+<h3>Teste rápido</h3>
+<div class="quiz"><p class="q">Um plano de 400 Mb/s baixa, no melhor caso, quantos megabytes por segundo?</p><button type="button" data-o="0" data-f="Você usou bits como se fossem bytes. Divida por 8.">400 MB/s</button><button type="button" data-o="1" data-f="400 ÷ 8 = 50. A velocidade contratada é em bits; o gerenciador de download costuma mostrar bytes.">50 MB/s</button><button type="button" data-o="0" data-f="Você multiplicou por 8. De bits para bytes, divide.">3.200 MB/s</button><p class="fb" role="status"></p></div>
+<div class="quiz"><p class="q">A ligação de fibra que a AngelCorp aluga de uma operadora entre Videira e Florianópolis é melhor descrita como…</p><button type="button" data-o="0" data-f="As LANs das pontas são da empresa, mas o caminho no meio é da operadora.">LAN, porque as duas pontas são da mesma empresa</button><button type="button" data-o="1" data-f="Alcance e administração apontam para WAN: a empresa contrata o serviço, não escolhe o caminho.">WAN, porque cruza longa distância e é operada por terceiros</button><button type="button" data-o="0" data-f="PAN é a rede de uma pessoa, com alcance de poucos metros.">PAN, porque é particular</button><p class="fb" role="status"></p></div>
+<div class="quiz"><p class="q">Qual destas situações <strong>não</strong> forma uma rede de computadores?</p><button type="button" data-o="0" data-f="São dois sistemas independentes, ligados e com protocolos: é uma rede.">Dois notebooks ligados por um cabo</button><button type="button" data-o="0" data-f="É uma PAN.">Um celular que manda arquivo por Bluetooth para um notebook</button><button type="button" data-o="1" data-f="O monitor é um periférico: só mostra o que o computador manda. Não há dois sistemas independentes trocando mensagens.">Um monitor ligado ao computador por HDMI</button><p class="fb" role="status"></p></div>
+    <div class="caixa fato"><p class="tit">📚 Para ler</p><p>Kurose e Ross, <em>Redes de Computadores e a Internet</em>, 8ª ed., seção 1.1. Tanenbaum, 6ª ed., capítulo 1.</p></div>
+    <nav class="prox" aria-label="Outros encontros"><span></span><a href="e02.html">E2 · A Internet por dentro: borda, acesso e núcleo →</a></nav>
+    </article>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-container">
+      <p class="footer-brand">Redes de Computadores I · Profª Angelita Rettore de Araujo</p>
+      <p class="footer-pill">IFC Campus Videira</p>
+      <p class="footer-year">© 2027 · Bacharelado em Ciência da Computação</p>
+    </div>
+  </footer>
+  <script src="../js/icones.js"></script>
+  <script src="../js/redes1.js"></script>
+  <script src="../js/glossario.js"></script>
+</body>
+</html>

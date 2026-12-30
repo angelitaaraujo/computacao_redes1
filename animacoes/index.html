@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Animações — Redes de Computadores I</title>
+  <meta name="description" content="Cada animação avança só quando você pedir, funciona pelo teclado (setas) e tem as opções “sem movimento”, zoom e som.">
+  <link rel="icon" href="../index_files/logotipo.png">
+  <link rel="stylesheet" href="../css/basecoat.css">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/animacoes.css">
+  <script src="../js/tema.js"></script>
+  <link rel="stylesheet" href="../css/acessibilidade.css">
+  <link rel="stylesheet" href="../css/redes1.css">
+  <script src="../js/acessibilidade.js" defer></script>
+  <script src="../js/visao.js" defer></script>
+</head>
+<body>
+  <a href="#conteudo-principal" class="skip-link">Pular para o conteúdo</a>
+  <header class="site-header" role="banner">
+    <div class="header-inner">
+      <a class="branding" href="../index.html" aria-label="Página inicial de Redes de Computadores I">
+        <img id="prof-logo" src="../index_files/logotipo.png" alt="Logotipo da Professora Angelita Rettore" class="brand-logo-img" onerror="handleLogoError(this)">
+        <div id="prof-logo-fallback" class="brand-logo-fallback" aria-hidden="true">AR</div>
+        <div class="brand-text"><h1>Redes de Computadores I</h1><p>Animações · Ciência da Computação</p></div>
+      </a>
+      <button type="button" id="theme-toggle" class="theme-toggle-btn" aria-label="Ativar tema escuro" title="Ativar tema escuro"><span id="theme-icon" aria-hidden="true">🌙</span> <span id="theme-label">Escuro</span></button>
+    </div>
+  </header>
+
+  <main id="conteudo-principal">
+    <section class="hero-section" aria-labelledby="hero-heading">
+      <div class="hero-container">
+        <span class="hero-tag">Ver para entender</span>
+        <h2 id="hero-heading" class="hero-title">Animações e simuladores</h2>
+        <p class="hero-desc">Cada animação avança só quando você pedir, funciona pelo teclado (setas) e tem as opções “sem movimento”, zoom e som.</p>
+      </div>
+    </section>
+    <div class="main-content">
+      <section id="m0" class="modulo-t" aria-labelledby="m0-h">
+        <div class="section-header"><h2 id="m0-h" class="section-title"><span aria-hidden="true">🌐</span> <span>Módulo 0: A Internet e as camadas</span></h2><p class="section-subtitle">Onde está o gargalo desta conexão?</p></div>
+        <div class="cards-grid" role="list">
+          <a href="caminho-casa-internet.html" class="material-card" role="listitem">
+            <div><div class="card-top"><span class="card-icon" aria-hidden="true">🗺️</span>
+              <div class="card-title-group"><h3 class="card-title">O caminho da casa até o site</h3><p class="card-desc">E2. Siga um pacote do notebook até o servidor e veja quem é o dono de cada trecho.</p></div></div></div>
+            <div class="card-footer" aria-hidden="true"><span>Abrir</span> →</div>
+          </a>
+          <a href="circuitos-x-pacotes.html" class="material-card" role="listitem">
+            <div><div class="card-top"><span class="card-icon" aria-hidden="true">📞</span>
+              <div class="card-title-group"><h3 class="card-title">Circuitos ou pacotes?</h3><p class="card-desc">E3. Mude o número de usuários e veja quando dividir vale mais que reservar.</p></div></div></div>
+            <div class="card-footer" aria-hidden="true"><span>Abrir</span> →</div>
+          </a>
+          <a href="topologias.html" class="material-card" role="listitem">
+            <div><div class="card-top"><span class="card-icon" aria-hidden="true">🕸️</span>
+              <div class="card-title-group"><h3 class="card-title">Topologias e falhas</h3><p class="card-desc">E3. Derrube enlaces em cada topologia e veja quem fica sem rede.</p></div></div></div>
+            <div class="card-footer" aria-hidden="true"><span>Abrir</span> →</div>
+          </a>
+          <a href="atraso-nodal.html" class="material-card" role="listitem">
+            <div><div class="card-top"><span class="card-icon" aria-hidden="true">⏱️</span>
+              <div class="card-title-group"><h3 class="card-title">Transmissão e propagação</h3><p class="card-desc">E4 e E10. Mude tamanho, taxa e distância e veja o pacote entrar e viajar no enlace.</p></div></div></div>
+            <div class="card-footer" aria-hidden="true"><span>Abrir</span> →</div>
+          </a>
+          <a href="fila-e-perda.html" class="material-card" role="listitem">
+            <div><div class="card-top"><span class="card-icon" aria-hidden="true">🚦</span>
+              <div class="card-title-group"><h3 class="card-title">Fila e perda de pacotes</h3><p class="card-desc">E4 e E10. Ajuste a chegada, a taxa e o tamanho da fila. Veja a fila encher e perder pacotes.</p></div></div></div>
+            <div class="card-footer" aria-hidden="true"><span>Abrir</span> →</div>
+          </a>
+          <a href="gargalo.html" class="material-card" role="listitem">
+            <div><div class="card-top"><span class="card-icon" aria-hidden="true">🍾</span>
+              <div class="card-title-group"><h3 class="card-title">Quem é o gargalo?</h3><p class="card-desc">E4 e E10. Monte o caminho do servidor até o quarto e descubra qual trecho limita a vazão.</p></div></div></div>
+            <div class="card-footer" aria-hidden="true"><span>Abrir</span> →</div>
+          </a>
+          <a href="encapsulamento.html" class="material-card" role="listitem">
+            <div><div class="card-top"><span class="card-icon" aria-hidden="true">🧅</span>
+              <div class="card-title-group"><h3 class="card-title">Encapsulamento passo a passo</h3><p class="card-desc">E5. Veja cada camada colocar o seu cabeçalho e o roteador trocar só o envelope do enlace.</p></div></div></div>
+            <div class="card-footer" aria-hidden="true"><span>Abrir</span> →</div>
+          </a>
+        </div>
+      </section>
+      <section id="m1" class="modulo-t" aria-labelledby="m1-h">
+        <div class="section-header"><h2 id="m1-h" class="section-title"><span aria-hidden="true">📡</span> <span>Módulo 1: Transmissão de dados e camada física</span></h2><p class="section-subtitle">Qual meio e qual tecnologia de acesso para este enlace?</p></div>
+        <div class="cards-grid" role="list">
+          <a href="onda-quadrada.html" class="material-card" role="listitem">
+            <div><div class="card-top"><span class="card-icon" aria-hidden="true">〰️</span>
+              <div class="card-title-group"><h3 class="card-title">Onda quadrada por harmônicas</h3><p class="card-desc">E6. Some senoides uma a uma e veja o bit ganhar cantos retos.</p></div></div></div>
+            <div class="card-footer" aria-hidden="true"><span>Abrir</span> →</div>
+          </a>
+          <a href="shannon.html" class="material-card" role="listitem">
+            <div><div class="card-top"><span class="card-icon" aria-hidden="true">📏</span>
+              <div class="card-title-group"><h3 class="card-title">Decibéis, Nyquist e Shannon</h3><p class="card-desc">E7. Some perdas em dB e descubra o teto de bits de um canal.</p></div></div></div>
+            <div class="card-footer" aria-hidden="true"><span>Abrir</span> →</div>
+          </a>
+          <a href="codificacao-linha.html" class="material-card" role="listitem">
+            <div><div class="card-top"><span class="card-icon" aria-hidden="true">🎚️</span>
+              <div class="card-title-group"><h3 class="card-title">Codificação de linha</h3><p class="card-desc">E8. Digite bits e compare NRZ-L, NRZI, Manchester e AMI lado a lado.</p></div></div></div>
+            <div class="card-footer" aria-hidden="true"><span>Abrir</span> →</div>
+          </a>
+          <a href="constelacao-qam.html" class="material-card" role="listitem">
+            <div><div class="card-top"><span class="card-icon" aria-hidden="true">✨</span>
+              <div class="card-title-group"><h3 class="card-title">Constelação QAM com ruído</h3><p class="card-desc">E8. Aumente os pontos e o ruído e veja quando o receptor começa a errar.</p></div></div></div>
+            <div class="card-footer" aria-hidden="true"><span>Abrir</span> →</div>
+          </a>
+          <a href="meios-acesso.html" class="material-card" role="listitem">
+            <div><div class="card-top"><span class="card-icon" aria-hidden="true">🛰️</span>
+              <div class="card-title-group"><h3 class="card-title">Comparador de meios e acessos</h3><p class="card-desc">E9. Compare fibra, rádio e satélite em atraso e tempo de envio, com a sua necessidade.</p></div></div></div>
+            <div class="card-footer" aria-hidden="true"><span>Abrir</span> →</div>
+          </a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-container">
+      <p class="footer-brand">Redes de Computadores I · Profª Angelita Rettore de Araujo</p>
+      <p class="footer-pill">IFC Campus Videira</p>
+      <p class="footer-year">© 2027 · Bacharelado em Ciência da Computação</p>
+    </div>
+  </footer>
+</body>
+</html>

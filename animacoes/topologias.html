@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Topologias e falhas — Redes de Computadores I</title>
+  <meta name="description" content="Derrube enlaces em cada topologia e veja quem fica sem rede.">
+  <link rel="icon" href="../index_files/logotipo.png">
+  <link rel="stylesheet" href="../css/basecoat.css">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/animacoes.css">
+  <script src="../js/tema.js"></script>
+  <link rel="stylesheet" href="../css/acessibilidade.css">
+  <link rel="stylesheet" href="../css/redes1.css">
+  <script src="../js/acessibilidade.js" defer></script>
+  <script src="../js/visao.js" defer></script>
+</head>
+<body>
+  <a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
+  <header class="futuristic-header" role="banner">
+    <div class="top-bar-flex">
+      <div class="brand-title"><span>🕸️ Topologias e falhas</span><span class="brand-badge">E3</span></div>
+      <div class="control-group" role="group" aria-label="Controles da página">
+        <a class="btn-icon" href="index.html" aria-label="Voltar para Animações">← Voltar</a>
+        <button type="button" id="btn-som" class="btn-icon" aria-pressed="true" title="Ativar ou desativar o som"><span id="som-icone">🔊 Som ativo</span></button>
+        <div class="zoom-group" role="group" aria-label="Zoom">
+          <button type="button" id="zoom-menos" class="btn-icon" aria-label="Diminuir o zoom" title="Diminuir">−</button>
+          <button type="button" id="zoom-reset" class="btn-icon">🔍 100%</button>
+          <button type="button" id="zoom-mais" class="btn-icon" aria-label="Aumentar o zoom" title="Aumentar">+</button>
+        </div>
+        <button type="button" id="theme-toggle" class="btn-icon" aria-label="Alternar tema claro e escuro">🌓 Tema</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="anim-main" id="conteudo">
+    <nav class="anim-breadcrumb" aria-label="Você está em"><a href="../index.html">Início</a> › <a href="index.html">Animações</a> › Topologias e falhas</nav>
+    <div class="anim-titulo"><h2>Topologias e falhas</h2><span class="quadradinhos" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></div>
+    <p class="anim-sub">Escolha a topologia e o número de equipamentos. Depois clique num enlace para cortar. O simulador recalcula quem ainda fala com quem.</p>
+    <p class="so-simples">🕸️ Clique numa linha para cortar o cabo. Veja quem fica isolado.</p>
+    <div class="pref-bar" role="group" aria-label="Preferências de leitura"><button type="button" class="pref-btn" id="pref-movimento" aria-pressed="false">✋ Sem movimento</button></div>
+    <details class="theory-details">
+      <summary class="theory-summary"><span>📖 Teoria em resumo</span><span class="seta" aria-hidden="true">▼</span></summary>
+      <div class="theory-grid">
+        <div class="theory-card"><strong>Barramento</strong>Um meio só, de todos. Um corte divide a rede ou para tudo.</div>
+        <div class="theory-card"><strong>Estrela</strong>Um cabo por equipamento até o centro. O centro é o ponto único de falha.</div>
+        <div class="theory-card"><strong>Anel</strong>Cada um ligado a dois vizinhos. Suporta um corte.</div>
+        <div class="theory-card"><strong>Malha</strong>Vários caminhos. Cara, mas tolera falhas.</div>
+      </div>
+    </details>
+<section class="ac-card">
+<div class="ajustes"><label>Topologia<select id="t"><option value="estrela">Estrela</option><option value="anel">Anel</option><option value="barramento">Barramento</option><option value="malha">Malha completa</option><option value="parcial">Malha parcial</option></select></label>
+<label>Equipamentos<select id="n"><option>4</option><option selected>6</option><option>8</option></select></label>
+<label>Cortar enlace (pelo teclado)<select id="c"></select></label><button type="button" class="ac-btn" id="rec">↺ Refazer todos</button></div>
+<div class="rola cena" id="q"></div><div id="nums"></div><p class="ac-explica" id="ex" aria-live="polite" style="min-height:4rem"></p>
+</section>
+    <nav class="prox" aria-label="Voltar ao texto"><a href="../encontros/e03.html">Texto do encontro 3</a></nav>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-container">
+      <p class="footer-brand">Redes de Computadores I · Profª Angelita Rettore de Araujo</p>
+      <p class="footer-pill">IFC Campus Videira</p>
+      <p class="footer-year">© 2027 · Bacharelado em Ciência da Computação</p>
+    </div>
+  </footer>
+  <script src="../js/icones.js"></script>
+  <script src="../js/redes1.js"></script>
+  <script>
+(function () {
+'use strict';
+var $ = R1.$, nos, elos, cort;
+function monta() {
+  var t = $('#t').value, n = +$('#n').value, i, j; nos = []; elos = []; cort = {};
+  if (t === 'barramento') { for (i = 0; i < n; i++) nos.push({ x: 70 + i * (760 / (n - 1)), y: 90, r: 'PC ' + (i + 1), i: 'pc' }); for (i = 0; i < n - 1; i++) elos.push([i, i + 1]); }
+  else { for (i = 0; i < n; i++) { var a = -Math.PI / 2 + i * 2 * Math.PI / n; nos.push({ x: 450 + 300 * Math.cos(a), y: 190 + 135 * Math.sin(a), r: 'PC ' + (i + 1), i: 'pc' }); }
+    if (t === 'estrela') { nos.push({ x: 450, y: 190, r: 'Switch', i: 'switch' }); for (i = 0; i < n; i++) elos.push([i, n]); }
+    if (t === 'anel' || t === 'parcial') for (i = 0; i < n; i++) elos.push([i, (i + 1) % n]);
+    if (t === 'parcial') for (i = 0; i < n / 2; i += 1) if (n > 4 ? i % 2 === 0 : i === 0) elos.push([i, i + n / 2]);
+    if (t === 'malha') for (i = 0; i < n; i++) for (j = i + 1; j < n; j++) elos.push([i, j]); }
+  $('#c').innerHTML = '<option value="">escolha…</option>' + elos.map(function (e, k) { return '<option value="' + k + '">' + nos[e[0]].r + ' – ' + nos[e[1]].r + '</option>'; }).join(''); des();
+}
+function grupos() { var g = nos.map(function (_, i) { return i; }); function f(i) { return g[i] === i ? i : f(g[i]); } elos.forEach(function (e, k) { if (!cort[k]) g[f(e[0])] = f(e[1]); }); return nos.map(function (_, i) { return f(i); }); }
+function corta(k) { cort[k] = !cort[k]; R1.som(cort[k] ? 'errado' : 'certo'); des(); }
+function des() {
+  var bar = $('#t').value === 'barramento', s = R1.quadro('#q', 900, bar ? 220 : 390, 'Topologia ' + $('#t').value), g = grupos();
+  s.setAttribute('role', 'group');
+  if (bar) nos.forEach(function (n) { s.appendChild(R1.el('line', { x1: n.x, x2: n.x, y1: n.y, y2: 170, class: 'elo' })); });
+  elos.forEach(function (e, k) { var a = nos[e[0]], b = nos[e[1]], y1 = bar ? 170 : a.y, y2 = bar ? 170 : b.y; s.appendChild(R1.el('line', { x1: a.x, y1: y1, x2: b.x, y2: y2, class: 'elo' + (cort[k] ? ' caiu' : '') })); var h = R1.el('line', { x1: a.x, y1: y1, x2: b.x, y2: y2, stroke: 'transparent', 'stroke-width': 22, style: 'cursor:pointer' }); h.onclick = function () { corta(k); }; s.appendChild(h); if (cort[k]) s.appendChild(R1.el('text', { x: (a.x + b.x) / 2, y: (y1 + y2) / 2 + 9, 'text-anchor': 'middle', 'font-size': 26, 'font-weight': 700, style: 'fill:var(--r1-b)' }, '✕')); });
+  var pcs = nos.filter(function (n) { return n.i === 'pc'; }).length, cont = {}, nomes = {}, L = 'ABCDEFGH', q = 0;
+  nos.forEach(function (n, i) { if (n.i === 'pc') cont[g[i]] = (cont[g[i]] || 0) + 1; }); nos.forEach(function (n, i) { if (nomes[g[i]] === undefined && cont[g[i]]) nomes[g[i]] = L[q++]; });
+  nos.forEach(function (n, i) { var z = R1.el('g', { transform: 'translate(' + n.x + ' ' + n.y + ')', class: 'no' }); z.appendChild(R1.el('circle', { r: 30, class: 'no-base' })); var d = R1.el('g', { transform: 'translate(-20 -20) scale(.83)' }); d.innerHTML = BC.icones.corpo[n.i]; z.appendChild(d); z.appendChild(R1.el('text', { y: bar ? -38 : 45, 'text-anchor': 'middle' }, n.r + (q > 1 && nomes[g[i]] ? ' · grupo ' + nomes[g[i]] : ''))); s.appendChild(z); });
+  var pares = 0, tot = pcs * (pcs - 1) / 2; Object.keys(cont).forEach(function (k) { pares += cont[k] * (cont[k] - 1) / 2; }); var nc = Object.keys(cort).filter(function (k) { return cort[k]; }).length;
+  if (bar && nc) pares = 0;
+  R1.nums('#nums', [['Enlaces na topologia', elos.length], ['Enlaces cortados', nc], ['Pares que ainda se falam', pares + ' de ' + tot, 1]]);
+  $('#ex').textContent = !nc ? 'Tudo ligado. Corte um enlace clicando nele.' : bar ? 'No barramento de cabo coaxial, o corte tira o terminador: o sinal reflete na ponta aberta e a rede inteira para.' : pares === tot ? 'Todos continuam se falando: havia outro caminho.' : 'A rede se dividiu em ' + q + ' grupos. ' + ($('#t').value === 'estrela' ? 'Na estrela, cada corte isola só um equipamento.' : 'Faltou caminho alternativo.');
+}
+$('#t').onchange = $('#n').onchange = monta; $('#rec').onclick = monta; $('#c').onchange = function () { if (this.value !== '') corta(+this.value); this.value = ''; }; monta();
+})();
+  </script>
+</body>
+</html>

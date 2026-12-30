@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Atraso, perda e vazão — Redes de Computadores I</title>
+  <meta name="description" content="A conexão está lenta. É distância, taxa baixa, fila ou gargalo em outro lugar?">
+  <link rel="icon" href="../index_files/logotipo.png">
+  <link rel="stylesheet" href="../css/basecoat.css">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/animacoes.css">
+  <script src="../js/tema.js"></script>
+  <link rel="stylesheet" href="../css/acessibilidade.css">
+  <link rel="stylesheet" href="../css/redes1.css">
+  <script src="../js/acessibilidade.js" defer></script>
+  <script src="../js/visao.js" defer></script>
+</head>
+<body>
+  <a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
+  <header class="futuristic-header" role="banner">
+    <div class="top-bar-flex">
+      <div class="brand-title"><span>⏱️ Atraso, perda e vazão</span><span class="brand-badge">E4</span></div>
+      <div class="control-group" role="group" aria-label="Controles da página">
+        <a class="btn-icon" href="index.html" aria-label="Voltar para Encontros">← Voltar</a>
+        <button type="button" id="btn-som" class="btn-icon" aria-pressed="true" title="Ativar ou desativar o som"><span id="som-icone">🔊 Som ativo</span></button>
+        <div class="zoom-group" role="group" aria-label="Zoom">
+          <button type="button" id="zoom-menos" class="btn-icon" aria-label="Diminuir o zoom" title="Diminuir">−</button>
+          <button type="button" id="zoom-reset" class="btn-icon">🔍 100%</button>
+          <button type="button" id="zoom-mais" class="btn-icon" aria-label="Aumentar o zoom" title="Aumentar">+</button>
+        </div>
+        <button type="button" id="theme-toggle" class="btn-icon" aria-label="Alternar tema claro e escuro">🌓 Tema</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="anim-main" id="conteudo">
+    <nav class="anim-breadcrumb" aria-label="Você está em"><a href="../index.html">Início</a> › <a href="index.html">Encontros</a> › Atraso, perda e vazão</nav>
+    <div class="anim-titulo"><h2>Atraso, perda e vazão</h2><span class="quadradinhos" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></div>
+    <p><span class="selo e">Encontro 4</span><span class="selo">Módulo 0 · A Internet e as camadas</span><span class="selo">Degrau: o mapa inteiro</span></p>
+    <p class="so-simples">⏱️ O atraso tem quatro partes. Cada parte tem um remédio diferente.</p>
+    <article class="aula-corpo">
+    <div class="decisao"><b>Pergunta do encontro</b>A conexão está lenta. É distância, taxa baixa, fila ou gargalo em outro lugar?</div>
+    <div class="caixa fato"><p class="tit">Ao final você consegue</p><ul><li>calcular os quatro atrasos de um nó</li><li>separar transmissão de propagação sem confundir</li><li>prever quando uma fila cresce e quando ela perde pacotes</li><li>achar o gargalo de um caminho</li></ul></div>
+<h3>Ver primeiro</h3>
+<a class="ver-anim" href="../animacoes/atraso-nodal.html"><span class="ic" aria-hidden="true">⏱️</span><span><b>Transmissão e propagação</b><small>Mude tamanho, taxa e distância e veja o pacote entrar e viajar no enlace.</small></span></a>
+<a class="ver-anim" href="../animacoes/fila-e-perda.html"><span class="ic" aria-hidden="true">🚦</span><span><b>Fila e perda de pacotes</b><small>Ajuste a chegada, a taxa e o tamanho da fila. Veja a fila encher e perder pacotes.</small></span></a>
+<a class="ver-anim" href="../animacoes/gargalo.html"><span class="ic" aria-hidden="true">🍾</span><span><b>Quem é o gargalo?</b><small>Monte o caminho do servidor até o quarto e descubra qual trecho limita a vazão.</small></span></a>
+<h3>Os quatro atrasos</h3>
+<p>Em cada roteador, um pacote sofre quatro atrasos:</p>
+<p><strong>d<sub>nó</sub> = d<sub>proc</sub> + d<sub>fila</sub> + d<sub>trans</sub> + d<sub>prop</sub></strong></p>
+<div class="tab-rola"><table class="tab">
+<thead>
+<tr>
+<th>Atraso</th>
+<th>O que é</th>
+<th>Fórmula</th>
+<th>Depende de</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Processamento</td>
+<td>ler o cabeçalho, conferir erros, escolher a saída</td>
+<td>microssegundos</td>
+<td>equipamento</td>
+</tr>
+<tr>
+<td>Fila</td>
+<td>esperar a vez de sair</td>
+<td>varia a cada instante</td>
+<td>tráfego dos outros</td>
+</tr>
+<tr>
+<td>Transmissão</td>
+<td>empurrar todos os bits para o enlace</td>
+<td>L / R</td>
+<td>tamanho do pacote e taxa</td>
+</tr>
+<tr>
+<td>Propagação</td>
+<td>o bit viajar até a outra ponta</td>
+<td>d / v</td>
+<td>distância e meio</td>
+</tr>
+</tbody>
+</table></div>
+<p>No cobre e na fibra, v é cerca de <strong>2 × 10⁸ m/s</strong> (dois terços da luz no vácuo). No ar, cerca de 3 × 10⁸ m/s.</p>
+<div class="caixa fato"><p class="tit">Transmissão não é propagação</p><p>Pense numa fila de carros num pedágio. A <strong>transmissão</strong> é o tempo para todos os carros passarem pela cabine: depende de quantos carros há e da rapidez da cabine. A <strong>propagação</strong> é o tempo de viagem de um carro até a próxima cidade: depende da estrada. Trocar a cabine por uma mais rápida não encurta a estrada.</p></div>
+<div class="caixa conta"><p class="tit">🧮 Conta · A filial a 300 km</p><p>Pacote de 1.500 bytes, link de 100 Mb/s, 300 km de fibra.</p>
+<ul>
+<li>Transmissão: 1.500 × 8 ÷ 100 × 10⁶ = <strong>0,12 ms</strong></li>
+<li>Propagação: 300.000 ÷ 2 × 10⁸ = <strong>1,5 ms</strong></li>
+</ul>
+<p>A propagação é mais de 12 vezes maior. Trocar o link por 1 Gb/s baixa a transmissão para 0,012 ms, mas o total cai só de 1,62 para 1,51 ms. <strong>Para um pacote pequeno e longe, mais banda quase não ajuda.</strong> Para um arquivo de 1 GB, ajuda muito: de 80 s para 8 s.</p></div>
+<h3>A fila</h3>
+<p>A fila depende da <strong>intensidade de tráfego</strong>: La/R, onde <em>a</em> é a média de pacotes por segundo que chegam.</p>
+<ul>
+<li>La/R perto de 0: quase nunca há fila.</li>
+<li>La/R perto de 1: a fila cresce depressa, mesmo com a média abaixo da capacidade, porque os pacotes chegam em rajadas.</li>
+<li>La/R maior que 1: chega mais do que sai. A fila cresce sem parar, até encher.</li>
+</ul>
+<p>Os projetistas usam uma regra simples: não planeje um enlace para trabalhar perto de 100%. Muitos provedores ampliam o enlace quando o pico passa de 70% a 80%.</p>
+<h3>A perda</h3>
+<p>A memória da fila é finita. Quando ela enche, o próximo pacote é <strong>descartado</strong>. Ninguém avisa no caminho. Quem percebe é a ponta, porque a confirmação não chega.</p>
+<p>Fila grande demais também é ruim: nada se perde, mas todo mundo espera. Esse problema tem nome, <strong>bufferbloat</strong>, e é uma causa comum de jogo travando enquanto alguém faz upload em casa.</p>
+<h3>Vazão e gargalo</h3>
+<p>A <strong>vazão</strong> de ponta a ponta é limitada pelo enlace mais lento do caminho, o <strong>gargalo</strong>:</p>
+<p><strong>vazão ≤ mín(R₁, R₂, …, Rₙ)</strong></p>
+<p>Se o enlace é dividido por várias transferências, use a parte que cabe a cada uma. Um enlace de 1 Gb/s com 20 downloads dá cerca de 50 Mb/s para cada.</p>
+<div class="caixa conta"><p class="tit">🧮 Conta · Onde está o gargalo?</p><p>Servidor com 1 Gb/s, provedor com 10 Gb/s, fibra de 300 Mb/s, Wi-Fi que entrega 80 Mb/s no quarto.</p>
+<p>Vazão = mín(1.000, 10.000, 300, 80) = <strong>80 Mb/s</strong>. Contratar 600 Mb/s não muda nada. Trocar o lugar do ponto de acesso muda.</p></div>
+<h3>Produto banda × atraso</h3>
+<p><strong>R × d<sub>prop</sub></strong> diz quantos bits cabem "dentro do fio". No link da filial: 100 × 10⁶ × 0,0015 = 150.000 bits, ou uns 12 pacotes em voo ao mesmo tempo. Quem envia só um pacote e espera a resposta desperdiça quase todo o enlace. O TCP resolve isso com a janela, em Redes II.</p>
+<div class="caixa aula"><p class="tit">🧪 Em aula</p><p>No NS2, dois emissores disputam um enlace de 1 Mb/s:</p>
+<ol>
+<li>Some as taxas dos emissores e calcule La/R antes de rodar.</li>
+<li>Rode e veja a fila no NAM. Ela cresce como você previu?</li>
+<li>Mude o limite da fila (<code>$ns queue-limit $n2 $n3 10</code>) para 5 e depois para 50. Anote perdas e atraso.</li>
+<li>Explique em uma frase o que se ganha e o que se perde com a fila maior.</li>
+</ol>
+<p>Na Bancada, o exemplo <strong>Roteadores em cadeia com gargalo</strong> mostra o mesmo efeito sem instalar nada.</p></div>
+<div class="caixa decidir"><p class="tit">🏢 Decidir na AngelCorp</p><p>O diretor reclama que a videochamada com a filial trava, e quer dobrar o link. O ping em horário calmo dá 4 ms; no horário de pico, 180 ms. O link aparece 95% ocupado. Qual das quatro parcelas cresceu? Dobrar o link resolve? Existe algo mais barato para tentar antes?</p></div>
+<h3>Teste rápido</h3>
+<div class="quiz"><p class="q">Você troca um link de 10 Mb/s por um de 1 Gb/s, na mesma distância. Qual atraso <strong>não</strong> muda?</p><button type="button" data-o="0" data-f="L/R cai 100 vezes.">Transmissão</button><button type="button" data-o="1" data-f="Depende só da distância e do meio.">Propagação</button><button type="button" data-o="0" data-f="Com mais taxa, a fila esvazia mais rápido e tende a cair.">Fila</button><p class="fb" role="status"></p></div>
+<div class="quiz"><p class="q">Chegam em média 90 pacotes por segundo, de 10.000 bits cada, num enlace de 1 Mb/s. Qual é a intensidade de tráfego?</p><button type="button" data-o="0" data-f="Confira os zeros: 90 × 10.000 = 900.000 b/s.">0,09</button><button type="button" data-o="1" data-f="900.000 ÷ 1.000.000 = 0,9. Já há filas longas nas rajadas.">0,9</button><button type="button" data-o="0" data-f="Confira a taxa: 1 Mb/s é 1.000.000 b/s.">9</button><p class="fb" role="status"></p></div>
+<div class="quiz"><p class="q">O caminho tem enlaces de 1 Gb/s, 200 Mb/s e 500 Mb/s. Quatro downloads iguais dividem só o de 200 Mb/s. Qual é a vazão de cada um?</p><button type="button" data-o="0" data-f="Seria, se só houvesse um download.">200 Mb/s</button><button type="button" data-o="1" data-f="200 ÷ 4 = 50. O gargalo é dividido por quatro.">50 Mb/s</button><button type="button" data-o="0" data-f="Vazão não é a média dos enlaces.">425 Mb/s</button><p class="fb" role="status"></p></div>
+    <div class="caixa fato"><p class="tit">📚 Para ler</p><p>Kurose e Ross, 8ª ed., seção 1.4.</p></div>
+    <nav class="prox" aria-label="Outros encontros"><a href="e03.html">← E3 · Comutação, topologias e a rede de redes</a><a href="e05.html">E5 · Camadas, encapsulamento e os modelos OSI e TCP/IP →</a></nav>
+    </article>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-container">
+      <p class="footer-brand">Redes de Computadores I · Profª Angelita Rettore de Araujo</p>
+      <p class="footer-pill">IFC Campus Videira</p>
+      <p class="footer-year">© 2027 · Bacharelado em Ciência da Computação</p>
+    </div>
+  </footer>
+  <script src="../js/icones.js"></script>
+  <script src="../js/redes1.js"></script>
+  <script src="../js/glossario.js"></script>
+</body>
+</html>

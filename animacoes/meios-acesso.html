@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Comparador de meios e acessos — Redes de Computadores I</title>
+  <meta name="description" content="Compare fibra, rádio e satélite em atraso e tempo de envio, com a sua necessidade.">
+  <link rel="icon" href="../index_files/logotipo.png">
+  <link rel="stylesheet" href="../css/basecoat.css">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/animacoes.css">
+  <script src="../js/tema.js"></script>
+  <link rel="stylesheet" href="../css/acessibilidade.css">
+  <link rel="stylesheet" href="../css/redes1.css">
+  <script src="../js/acessibilidade.js" defer></script>
+  <script src="../js/visao.js" defer></script>
+</head>
+<body>
+  <a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
+  <header class="futuristic-header" role="banner">
+    <div class="top-bar-flex">
+      <div class="brand-title"><span>🛰️ Comparador de meios e acessos</span><span class="brand-badge">E9</span></div>
+      <div class="control-group" role="group" aria-label="Controles da página">
+        <a class="btn-icon" href="index.html" aria-label="Voltar para Animações">← Voltar</a>
+        <button type="button" id="btn-som" class="btn-icon" aria-pressed="true" title="Ativar ou desativar o som"><span id="som-icone">🔊 Som ativo</span></button>
+        <div class="zoom-group" role="group" aria-label="Zoom">
+          <button type="button" id="zoom-menos" class="btn-icon" aria-label="Diminuir o zoom" title="Diminuir">−</button>
+          <button type="button" id="zoom-reset" class="btn-icon">🔍 100%</button>
+          <button type="button" id="zoom-mais" class="btn-icon" aria-label="Aumentar o zoom" title="Aumentar">+</button>
+        </div>
+        <button type="button" id="theme-toggle" class="btn-icon" aria-label="Alternar tema claro e escuro">🌓 Tema</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="anim-main" id="conteudo">
+    <nav class="anim-breadcrumb" aria-label="Você está em"><a href="../index.html">Início</a> › <a href="index.html">Animações</a> › Comparador de meios e acessos</nav>
+    <div class="anim-titulo"><h2>Comparador de meios e acessos</h2><span class="quadradinhos" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></div>
+    <p class="anim-sub">Informe a distância, o que você precisa enviar e a taxa exigida. A tabela calcula o atraso de propagação e o tempo de envio de cada opção.</p>
+    <p class="so-simples">🛰️ Escreva o que você precisa. Compare as opções na tabela.</p>
+    <div class="pref-bar" role="group" aria-label="Preferências de leitura"><button type="button" class="pref-btn" id="pref-movimento" aria-pressed="false">✋ Sem movimento</button></div>
+    <details class="theory-details">
+      <summary class="theory-summary"><span>📖 Teoria em resumo</span><span class="seta" aria-hidden="true">▼</span></summary>
+      <div class="theory-grid">
+        <div class="theory-card"><strong>GEO</strong>Cerca de 35.786 km de altitude. Atraso alto, antena fixa.</div>
+        <div class="theory-card"><strong>LEO</strong>Cerca de 550 km. Atraso baixo, muitos satélites em movimento.</div>
+        <div class="theory-card"><strong>Subida</strong>Backup e videochamada dependem dela. Muitos planos têm subida menor.</div>
+        <div class="theory-card"><strong>Valores</strong>As taxas da tabela são exemplos para o exercício. Confira a oferta real do provedor.</div>
+      </div>
+    </details>
+<section class="ac-card"><h3>O que você precisa?</h3>
+<div class="ajustes"><label>Distância pela superfície (km)<input type="number" id="d" value="6" min="0" step="any"></label><label>Taxa mínima de descida (Mb/s)<input type="number" id="r" value="200" min="0"></label><label>Enviar por noite (GB)<input type="number" id="gb" value="50" min="0" step="any"></label></div>
+<div id="tb"></div><p class="ac-dica" data-essencial>Você pode mudar as taxas direto na tabela, com os valores de uma proposta de verdade.</p><p class="ac-explica" id="ex" aria-live="polite" style="min-height:4rem"></p></section>
+<section class="ac-card"><h3>Atraso de propagação, em escala</h3><div class="rola" id="g"></div></section>
+    <nav class="prox" aria-label="Voltar ao texto"><a href="../encontros/e09.html">Texto do encontro 9</a></nav>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-container">
+      <p class="footer-brand">Redes de Computadores I · Profª Angelita Rettore de Araujo</p>
+      <p class="footer-pill">IFC Campus Videira</p>
+      <p class="footer-year">© 2027 · Bacharelado em Ciência da Computação</p>
+    </div>
+  </footer>
+  <script src="../js/icones.js"></script>
+  <script src="../js/redes1.js"></script>
+  <script>
+(function () {
+'use strict';
+var $ = R1.$, O = [['Fibra (GPON)', 500, 250, 2e8, 0], ['Link dedicado em fibra', 200, 200, 2e8, 0], ['Rádio ponto a ponto', 300, 300, 3e8, 0], ['5G fixo', 200, 40, 3e8, 0], ['Satélite LEO (550 km)', 200, 20, 3e8, 550], ['Satélite GEO (35 786 km)', 100, 5, 3e8, 35786]];
+function campo(i, c, n) { return '<input class="campo" style="width:6.5rem" type="number" min="0.1" step="any" data-i="' + i + '" data-c="' + c + '" value="' + O[i][c] + '" aria-label="' + n + ' de ' + O[i][0] + ' em Mb/s">'; }
+function prop(o) { var d = Math.max(0, +$('#d').value || 0); return (o[4] ? 2 * o[4] * 1000 : d * 1000) / o[3]; }
+function des(foco) {
+  var gb = Math.max(0, +$('#gb').value || 0), r = +$('#r').value || 0, boas = [];
+  $('#tb').innerHTML = R1.tabela({ cols: ['Opção', 'Descida (Mb/s)', 'Subida (Mb/s)', 'Propagação (um sentido)', 'Tempo do envio', 'Atende?'], lin: O.map(function (o, i) { var t = gb * 8e9 / (o[2] * 1e6), ok = o[1] >= r; if (ok) boas.push(o[0]); return [o[0], campo(i, 1, 'Descida'), campo(i, 2, 'Subida'), R1.tempo(prop(o)), t > 3600 ? R1.n(t / 3600, 1) + ' h' : R1.n(t / 60, 1) + ' min', ok ? '✔ na descida' : '✕ descida baixa']; }) });
+  R1.$$('#tb input').forEach(function (i) { i.onchange = function () { if (+i.value > 0) O[i.dataset.i][i.dataset.c] = +i.value; des(); }; });
+  $('#ex').textContent = 'Atendem a descida: ' + (boas.join(', ') || 'nenhuma') + '. Agora olhe o tempo do envio: cabe numa noite? E some o que a tabela não mostra: prazo, preço, contrato de conserto e caminho físico.';
+  var W = 720, s = R1.quadro('#g', W, O.length * 38 + 12, 'Barras do atraso de propagação'), mx = Math.max.apply(null, O.map(prop)); O.forEach(function (o, i) { var p = prop(o), w = p / mx * 400; s.appendChild(R1.el('text', { x: 190, y: i * 38 + 29, 'text-anchor': 'end', 'font-size': 13 }, o[0])); s.appendChild(R1.el('rect', { x: 200, y: i * 38 + 12, width: Math.max(1.5, w), height: 24, class: 'fc' })); s.appendChild(R1.el('text', { x: 208 + w, y: i * 38 + 29, 'font-size': 13, 'font-weight': 700 }, R1.tempo(p))); });
+}
+['d', 'r', 'gb'].forEach(function (i) { $('#' + i).addEventListener('input', des); }); des();
+})();
+  </script>
+</body>
+</html>

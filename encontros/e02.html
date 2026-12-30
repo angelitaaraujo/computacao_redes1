@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Internet por dentro: borda, acesso e núcleo — Redes de Computadores I</title>
+  <meta name="description" content="Quando você abre um site, por quais redes a sua mensagem passa, e quem é o dono de cada uma?">
+  <link rel="icon" href="../index_files/logotipo.png">
+  <link rel="stylesheet" href="../css/basecoat.css">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/animacoes.css">
+  <script src="../js/tema.js"></script>
+  <link rel="stylesheet" href="../css/acessibilidade.css">
+  <link rel="stylesheet" href="../css/redes1.css">
+  <script src="../js/acessibilidade.js" defer></script>
+  <script src="../js/visao.js" defer></script>
+</head>
+<body>
+  <a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
+  <header class="futuristic-header" role="banner">
+    <div class="top-bar-flex">
+      <div class="brand-title"><span>🗺️ A Internet por dentro: borda, acesso e núcleo</span><span class="brand-badge">E2</span></div>
+      <div class="control-group" role="group" aria-label="Controles da página">
+        <a class="btn-icon" href="index.html" aria-label="Voltar para Encontros">← Voltar</a>
+        <button type="button" id="btn-som" class="btn-icon" aria-pressed="true" title="Ativar ou desativar o som"><span id="som-icone">🔊 Som ativo</span></button>
+        <div class="zoom-group" role="group" aria-label="Zoom">
+          <button type="button" id="zoom-menos" class="btn-icon" aria-label="Diminuir o zoom" title="Diminuir">−</button>
+          <button type="button" id="zoom-reset" class="btn-icon">🔍 100%</button>
+          <button type="button" id="zoom-mais" class="btn-icon" aria-label="Aumentar o zoom" title="Aumentar">+</button>
+        </div>
+        <button type="button" id="theme-toggle" class="btn-icon" aria-label="Alternar tema claro e escuro">🌓 Tema</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="anim-main" id="conteudo">
+    <nav class="anim-breadcrumb" aria-label="Você está em"><a href="../index.html">Início</a> › <a href="index.html">Encontros</a> › A Internet por dentro: borda, acesso e núcleo</nav>
+    <div class="anim-titulo"><h2>A Internet por dentro: borda, acesso e núcleo</h2><span class="quadradinhos" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></div>
+    <p><span class="selo e">Encontro 2</span><span class="selo">Módulo 0 · A Internet e as camadas</span><span class="selo">Degrau: o mapa inteiro</span></p>
+    <p class="so-simples">🗺️ Seu pacote sai de casa, passa pelo provedor e atravessa outras redes até o servidor.</p>
+    <article class="aula-corpo">
+    <div class="decisao"><b>Pergunta do encontro</b>Quando você abre um site, por quais redes a sua mensagem passa, e quem é o dono de cada uma?</div>
+    <div class="caixa fato"><p class="tit">Ao final você consegue</p><ul><li>separar borda, rede de acesso e núcleo</li><li>explicar o que um protocolo define</li><li>ler a saída do <code>ping</code> e do <code>traceroute</code></li><li>apontar onde termina a sua rede e começa a do provedor</li></ul></div>
+<h3>Ver primeiro</h3>
+<a class="ver-anim" href="../animacoes/caminho-casa-internet.html"><span class="ic" aria-hidden="true">🗺️</span><span><b>O caminho da casa até o site</b><small>Siga um pacote do notebook até o servidor e veja quem é o dono de cada trecho.</small></span></a>
+<h3>Três regiões</h3>
+<p><strong>Borda.</strong> Onde ficam os sistemas finais: seu notebook, o servidor do site, a câmera da rua. É na borda que os programas rodam.</p>
+<p><strong>Rede de acesso.</strong> O trecho que liga a borda ao primeiro roteador do provedor. Em casa costuma ser a fibra (FTTH); na rua, o 4G ou 5G; na empresa, uma LAN ligada a um link contratado. É quase sempre o trecho mais lento do caminho.</p>
+<p><strong>Núcleo.</strong> A malha de roteadores e enlaces rápidos dos provedores. O núcleo não sabe o que é um vídeo ou um e-mail. Ele só olha o endereço de destino e repassa o pacote.</p>
+<div class="caixa fato"><p>Essa divisão é uma escolha de projeto: <strong>a inteligência fica na borda e o núcleo é simples</strong>. Por isso alguém pode inventar um aplicativo novo sem pedir para os provedores mudarem os roteadores.</p></div>
+<h3>O que é um protocolo</h3>
+<p>Um <strong>protocolo</strong> define três coisas:</p>
+<ol>
+<li>o <strong>formato</strong> das mensagens (quais campos, de que tamanho);</li>
+<li>a <strong>ordem</strong> em que elas são trocadas;</li>
+<li>a <strong>ação</strong> a tomar quando uma mensagem chega ou quando ela não chega.</li>
+</ol>
+<p>O item 3 é o mais esquecido. "Se a resposta não vier em 1 segundo, pergunte de novo" faz parte do protocolo.</p>
+<p>Os protocolos da Internet são publicados em documentos chamados <strong>RFC</strong>, abertos a qualquer pessoa, organizados pela IETF. O padrão da Ethernet e do Wi-Fi vem de outro grupo, o IEEE (802.3 e 802.11).</p>
+<h3>Quem liga quem</h3>
+<p>Seu provedor local não chega ao mundo inteiro sozinho. Ele compra trânsito de provedores maiores e troca tráfego direto com vizinhos em <strong>pontos de troca de tráfego</strong>. No Brasil, eles se chamam <strong>IX.br</strong>. Grandes empresas de conteúdo também colocam servidores perto de você, às vezes dentro do próprio provedor.</p>
+<p>Consequência prática: um vídeo popular pode vir de um servidor na sua cidade, e o site de uma loja pequena pode vir de outro continente. O endereço que você digita não diz a distância.</p>
+<h3>Medir com ping e traceroute</h3>
+<p>O <strong>ping</strong> envia um pacote e mede o tempo até a resposta voltar, o <strong>RTT</strong> (tempo de ida e volta).</p>
+<pre tabindex="0"><code>$ ping -c 4 exemplo.com.br
+64 bytes from 203.0.113.10: icmp_seq=1 ttl=54 time=18.2 ms
+64 bytes from 203.0.113.10: icmp_seq=2 ttl=54 time=17.9 ms
+...
+4 packets transmitted, 4 received, 0% packet loss
+rtt min/avg/max/mdev = 17.9/18.1/18.4/0.2 ms
+</code></pre>
+<p>Leia assim: ninguém se perdeu (0% de perda), a ida e volta leva 18 ms e varia pouco (<code>mdev</code>).</p>
+<p>O <strong>traceroute</strong> mostra os roteadores do caminho, um por linha:</p>
+<pre tabindex="0"><code>$ traceroute -n exemplo.com.br
+ 1  192.168.0.1      1.1 ms   0.9 ms   1.0 ms     ← roteador de casa
+ 2  100.64.12.1      3.2 ms   3.0 ms   3.4 ms     ← primeiro roteador do provedor
+ 3  198.51.100.9     5.8 ms   5.6 ms   6.1 ms
+ 4  * * *                                         ← não respondeu
+ 5  203.0.113.10    18.0 ms  18.3 ms  17.9 ms     ← destino
+</code></pre>
+<div class="caixa fato"><p class="tit">Três cuidados ao ler o traceroute</p><ul>
+<li>Asteriscos não significam caminho quebrado. Muitos roteadores não respondem de propósito, mas continuam repassando.</li>
+<li>O tempo de cada linha já é a ida e volta <strong>até aquele salto</strong>. Não some as linhas.</li>
+<li>Um salto do meio pode aparecer mais lento que o destino: o roteador responde o traceroute com baixa prioridade.</li>
+</ul></div>
+<div class="caixa aula"><p class="tit">🧪 Em aula</p><p>Em dupla, no Linux do laboratório:</p>
+<ol>
+<li>Rode <code>ping -c 10</code> para um site brasileiro e para um site hospedado longe. Anote o RTT médio dos dois.</li>
+<li>Rode <code>traceroute -n</code> para os mesmos sites.</li>
+<li>Marque no papel: onde termina a rede do IFC? Qual linha mostra o maior salto de tempo?</li>
+<li>Escreva uma hipótese para esse salto: distância, fila ou resposta com baixa prioridade?</li>
+</ol></div>
+<div class="caixa seguranca"><p class="tit">🔒 Segurança</p><p>O caminho passa por redes de vários donos. Quem controla um roteador do meio consegue <strong>ver e copiar</strong> os pacotes que passam por ele. Por isso o conteúdo precisa ir cifrado de ponta a ponta (o cadeado do HTTPS), e não depender da boa vontade do caminho.</p></div>
+<h3>Teste rápido</h3>
+<div class="quiz"><p class="q">Um traceroute mostra <code>* * *</code> na linha 6 e respostas normais nas linhas 7 e 8. O que aconteceu?</p><button type="button" data-o="0" data-f="Se estivesse, as linhas 7 e 8 não teriam resposta.">O enlace depois do salto 6 está rompido</button><button type="button" data-o="1" data-f="As linhas seguintes provam que os pacotes passaram por ele.">O roteador do salto 6 repassa os pacotes, mas não respondeu ao traceroute</button><button type="button" data-o="0" data-f="O destino é fixo durante o comando.">O destino mudou de endereço no meio do teste</button><p class="fb" role="status"></p></div>
+<div class="quiz"><p class="q">Por que o núcleo da Internet não precisa mudar quando surge um aplicativo novo?</p><button type="button" data-o="0" data-f="Eles não conhecem aplicativos.">Porque os roteadores atualizam sozinhos</button><button type="button" data-o="1" data-f="É a escolha de deixar a inteligência nas pontas.">Porque o núcleo só encaminha pacotes pelo endereço; o aplicativo roda na borda</button><button type="button" data-o="0" data-f="Muitos não usam, e isso não importa para o núcleo.">Porque todo aplicativo usa HTTP</button><p class="fb" role="status"></p></div>
+<div class="quiz"><p class="q">Qual item faz parte da definição de um protocolo?</p><button type="button" data-o="0" data-f="Protocolos existem justamente para marcas diferentes se entenderem.">A marca do equipamento</button><button type="button" data-o="0" data-f="É convenção de instalação, não regra de troca de mensagens.">A cor do cabo</button><button type="button" data-o="1" data-f="A reação aos eventos, inclusive à falta de resposta, faz parte do protocolo.">O que fazer quando a resposta não chega</button><p class="fb" role="status"></p></div>
+    <div class="caixa fato"><p class="tit">📚 Para ler</p><p>Kurose e Ross, 8ª ed., seções 1.1 a 1.3.</p></div>
+    <nav class="prox" aria-label="Outros encontros"><a href="e01.html">← E1 · O que é uma rede de computadores</a><a href="e03.html">E3 · Comutação, topologias e a rede de redes →</a></nav>
+    </article>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-container">
+      <p class="footer-brand">Redes de Computadores I · Profª Angelita Rettore de Araujo</p>
+      <p class="footer-pill">IFC Campus Videira</p>
+      <p class="footer-year">© 2027 · Bacharelado em Ciência da Computação</p>
+    </div>
+  </footer>
+  <script src="../js/icones.js"></script>
+  <script src="../js/redes1.js"></script>
+  <script src="../js/glossario.js"></script>
+</body>
+</html>

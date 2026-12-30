@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meios físicos e tecnologias de acesso — Redes de Computadores I</title>
+  <meta name="description" content="Qual meio e qual tecnologia de acesso atendem esta filial, com que custo?">
+  <link rel="icon" href="../index_files/logotipo.png">
+  <link rel="stylesheet" href="../css/basecoat.css">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/animacoes.css">
+  <script src="../js/tema.js"></script>
+  <link rel="stylesheet" href="../css/acessibilidade.css">
+  <link rel="stylesheet" href="../css/redes1.css">
+  <script src="../js/acessibilidade.js" defer></script>
+  <script src="../js/visao.js" defer></script>
+</head>
+<body>
+  <a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
+  <header class="futuristic-header" role="banner">
+    <div class="top-bar-flex">
+      <div class="brand-title"><span>🧵 Meios físicos e tecnologias de acesso</span><span class="brand-badge">E9</span></div>
+      <div class="control-group" role="group" aria-label="Controles da página">
+        <a class="btn-icon" href="index.html" aria-label="Voltar para Encontros">← Voltar</a>
+        <button type="button" id="btn-som" class="btn-icon" aria-pressed="true" title="Ativar ou desativar o som"><span id="som-icone">🔊 Som ativo</span></button>
+        <div class="zoom-group" role="group" aria-label="Zoom">
+          <button type="button" id="zoom-menos" class="btn-icon" aria-label="Diminuir o zoom" title="Diminuir">−</button>
+          <button type="button" id="zoom-reset" class="btn-icon">🔍 100%</button>
+          <button type="button" id="zoom-mais" class="btn-icon" aria-label="Aumentar o zoom" title="Aumentar">+</button>
+        </div>
+        <button type="button" id="theme-toggle" class="btn-icon" aria-label="Alternar tema claro e escuro">🌓 Tema</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="anim-main" id="conteudo">
+    <nav class="anim-breadcrumb" aria-label="Você está em"><a href="../index.html">Início</a> › <a href="index.html">Encontros</a> › Meios físicos e tecnologias de acesso</nav>
+    <div class="anim-titulo"><h2>Meios físicos e tecnologias de acesso</h2><span class="quadradinhos" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></div>
+    <p><span class="selo e">Encontro 9</span><span class="selo">Módulo 1 · Transmissão de dados e camada física</span><span class="selo">Degrau: 1 Casa</span></p>
+    <p class="so-simples">🧵 Cabo, fibra ou rádio? Cada um tem alcance, velocidade e preço.</p>
+    <article class="aula-corpo">
+    <div class="decisao"><b>Pergunta do encontro</b>Qual meio e qual tecnologia de acesso atendem esta filial, com que custo?</div>
+    <div class="caixa fato"><p class="tit">Ao final você consegue</p><ul><li>comparar par trançado, coaxial, fibra e rádio</li><li>escolher a categoria de cabo pela taxa e distância</li><li>calcular o atraso de satélites GEO e LEO</li><li>comparar DSL, HFC, GPON, 4G/5G e satélite</li></ul></div>
+<h3>Ver primeiro</h3>
+<a class="ver-anim" href="../animacoes/meios-acesso.html"><span class="ic" aria-hidden="true">🛰️</span><span><b>Comparador de meios e acessos</b><small>Compare fibra, rádio e satélite em atraso e tempo de envio, com a sua necessidade.</small></span></a>
+<h3>Meios guiados</h3>
+<h4>Par trançado</h4>
+<p>Oito fios em quatro pares. <strong>Por que trançar?</strong> Os dois fios de um par levam o mesmo sinal com polaridade oposta, e o receptor lê a <strong>diferença</strong>. Um ruído de fora atinge os dois quase igual e some na subtração. A trança garante que os dois fiquem, em média, à mesma distância da fonte de ruído. Cada par tem um passo de trança diferente, para reduzir a diafonia entre eles.</p>
+<div class="tab-rola"><table class="tab">
+<thead>
+<tr>
+<th>Categoria</th>
+<th>Banda</th>
+<th>Taxa típica</th>
+<th>Distância</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cat 5e</td>
+<td>100 MHz</td>
+<td>1 Gb/s (e 2,5 Gb/s em muitos casos)</td>
+<td>100 m</td>
+</tr>
+<tr>
+<td>Cat 6</td>
+<td>250 MHz</td>
+<td>1 Gb/s, ou 10 Gb/s em trechos curtos</td>
+<td>100 m, ou até 55 m</td>
+</tr>
+<tr>
+<td>Cat 6A</td>
+<td>500 MHz</td>
+<td>10 Gb/s</td>
+<td>100 m</td>
+</tr>
+</tbody>
+</table></div>
+<p>Os 100 m somam o cabo fixo (90 m) e os cordões das pontas (10 m).</p>
+<h4>Cabo coaxial</h4>
+<p>Um condutor central envolto por uma malha. Banda maior que o par trançado. Hoje aparece na TV a cabo e em redes HFC.</p>
+<h4>Fibra óptica</h4>
+<p>A luz fica presa no núcleo por <strong>reflexão interna total</strong>. A fibra não sofre interferência elétrica e perde muito pouco sinal.</p>
+<ul>
+<li><strong>Multimodo:</strong> núcleo largo (50 µm). A luz segue vários caminhos, que chegam em tempos diferentes. Barata nas pontas, alcance de centenas de metros.</li>
+<li><strong>Monomodo:</strong> núcleo fino (cerca de 9 µm). Um caminho só. Alcança dezenas de quilômetros sem repetidor. Perde cerca de 0,35 dB/km em 1.310 nm e 0,2 dB/km em 1.550 nm.</li>
+</ul>
+<h3>Meios não guiados</h3>
+<ul>
+<li><strong>Rádio até alguns GHz:</strong> atravessa paredes, espalha-se para todos os lados. Wi-Fi, celular.</li>
+<li><strong>Micro-ondas ponto a ponto:</strong> feixe estreito, exige visada direta. Provedores de rádio, ligação entre prédios.</li>
+<li><strong>Satélite:</strong> cobre onde não há cabo. O atraso depende da altitude.</li>
+</ul>
+<div class="caixa conta"><p class="tit">🧮 Conta · Atraso do satélite</p><p>O sinal sobe e desce, então a distância mínima é o dobro da altitude.</p>
+<ul>
+<li><strong>GEO</strong>, 35.786 km: 2 × 35.786.000 ÷ 3 × 10⁸ = <strong>239 ms</strong> em um sentido. Ida e volta: quase meio segundo.</li>
+<li><strong>LEO</strong>, 550 km: 2 × 550.000 ÷ 3 × 10⁸ = <strong>3,7 ms</strong> em um sentido, no melhor caso. Na prática, 20 a 60 ms de ida e volta, com roteamento e filas.</li>
+</ul>
+<p>O GEO parece parado no céu, e a antena é fixa. O LEO passa rápido, e por isso são precisos milhares de satélites e uma antena que os acompanha.</p></div>
+<h3>Tecnologias de acesso</h3>
+<div class="tab-rola"><table class="tab">
+<thead>
+<tr>
+<th>Tecnologia</th>
+<th>Meio</th>
+<th>Quem divide a banda</th>
+<th>Ponto forte</th>
+<th>Ponto fraco</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DSL</td>
+<td>par telefônico</td>
+<td>ninguém, até a central</td>
+<td>usa fio que já existe</td>
+<td>taxa cai com a distância</td>
+</tr>
+<tr>
+<td>HFC (cabo)</td>
+<td>fibra + coaxial</td>
+<td>casas do mesmo ramo</td>
+<td>boa descida</td>
+<td>subida menor, dividida</td>
+</tr>
+<tr>
+<td>FTTH com GPON</td>
+<td>fibra</td>
+<td>até 64 ou 128 casas por porta</td>
+<td>taxa alta, baixo atraso</td>
+<td>exige passar a fibra</td>
+</tr>
+<tr>
+<td>4G e 5G</td>
+<td>rádio</td>
+<td>quem está na célula</td>
+<td>mobilidade, instalação rápida</td>
+<td>varia com carga e sinal</td>
+</tr>
+<tr>
+<td>Satélite LEO</td>
+<td>rádio</td>
+<td>quem está no feixe</td>
+<td>chega em qualquer lugar</td>
+<td>custo, chuva forte</td>
+</tr>
+<tr>
+<td>Link dedicado</td>
+<td>fibra</td>
+<td>ninguém</td>
+<td>taxa garantida em contrato</td>
+<td>preço mais alto</td>
+</tr>
+</tbody>
+</table></div>
+<p>O <strong>GPON</strong> entrega 2,488 Gb/s de descida e 1,244 Gb/s de subida, divididos entre as casas da mesma porta por um <strong>divisor óptico passivo</strong>, que não usa energia. O encontro 24 mostra como a divisão funciona.</p>
+<h3>Como decidir</h3>
+<p>Uma boa escolha compara, na mesma tabela:</p>
+<ol>
+<li><strong>capacidade</strong> de descida <strong>e de subida</strong>;</li>
+<li><strong>atraso</strong> e variação do atraso;</li>
+<li><strong>disponibilidade</strong>: o contrato garante conserto em quantas horas?</li>
+<li><strong>custo</strong> de instalação e mensal;</li>
+<li><strong>prazo</strong> para ficar pronto;</li>
+<li><strong>caminho físico</strong>: dois links na mesma vala caem juntos.</li>
+</ol>
+<div class="caixa decidir"><p class="tit">🏢 Decidir na AngelCorp · Estudo de caso</p><p>A nova filial fica no interior de Videira, a 6 km da última caixa de fibra. Ela precisa de 200 Mb/s, faz videochamada o dia inteiro e envia um backup de 50 GB toda noite.</p>
+<p>Em grupo, preencha uma tabela com fibra, rádio ponto a ponto e satélite LEO nos seis critérios. Calcule quanto tempo o backup leva em cada subida. Escolham o link principal <strong>e o reserva</strong>, e digam por que o reserva não pode ser da mesma tecnologia no mesmo caminho.</p></div>
+<div class="caixa seguranca"><p class="tit">🔒 Segurança · Escuta por meio físico</p><div class="tab-rola"><table class="tab">
+<thead>
+<tr>
+<th>Meio</th>
+<th>Quanto é fácil escutar</th>
+<th>O que ajuda</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rádio</td>
+<td>muito fácil, sem tocar em nada</td>
+<td>cifra (WPA3, VPN)</td>
+</tr>
+<tr>
+<td>Cobre</td>
+<td>fácil, com acesso ao cabo</td>
+<td>rack trancado, portas desativadas</td>
+</tr>
+<tr>
+<td>Fibra</td>
+<td>difícil, e a perda de sinal pode denunciar</td>
+<td>medir a potência, cifra</td>
+</tr>
+</tbody>
+</table></div></div>
+<h3>Teste rápido</h3>
+<div class="quiz"><p class="q">A ligação entre dois prédios a 400 m precisa de 10 Gb/s. Qual meio serve?</p><button type="button" data-o="0" data-f="O alcance é de 100 m.">Cat 6A</button><button type="button" data-o="1" data-f="Passa de quilômetros a 10 Gb/s e não conduz raio entre os prédios.">Fibra monomodo</button><button type="button" data-o="0" data-f="Nem a taxa nem a distância atendem.">Cat 5e com um switch no meio</button><p class="fb" role="status"></p></div>
+<div class="quiz"><p class="q">Por que o par é trançado?</p><button type="button" data-o="0" data-f="Esse não é o motivo.">Para o cabo ficar mais resistente</button><button type="button" data-o="1" data-f="É a transmissão balanceada.">Para o ruído atingir os dois fios por igual e sumir na diferença</button><button type="button" data-o="0" data-f="A velocidade não muda.">Para o sinal andar mais rápido</button><p class="fb" role="status"></p></div>
+<div class="quiz"><p class="q">Num jogo online, um plano de 100 Mb/s por satélite GEO se compara a um de 20 Mb/s por fibra. Qual joga melhor?</p><button type="button" data-o="0" data-f="Jogo usa pouca banda.">O satélite, porque tem mais banda</button><button type="button" data-o="1" data-f="O GEO soma quase 500 ms de ida e volta só de propagação.">A fibra, porque o atraso é muito menor</button><button type="button" data-o="0" data-f="O atraso é o que manda aqui.">Empatam</button><p class="fb" role="status"></p></div>
+    <div class="caixa fato"><p class="tit">📚 Para ler</p><p>Kurose e Ross, 8ª ed., seção 1.2. Tanenbaum, 6ª ed., seções 2.2 a 2.4.</p></div>
+    <nav class="prox" aria-label="Outros encontros"><a href="e08.html">← E8 · Codificação de linha, modulação e multiplexação</a><a href="e10.html">E10 · Laboratório da camada física →</a></nav>
+    </article>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-container">
+      <p class="footer-brand">Redes de Computadores I · Profª Angelita Rettore de Araujo</p>
+      <p class="footer-pill">IFC Campus Videira</p>
+      <p class="footer-year">© 2027 · Bacharelado em Ciência da Computação</p>
+    </div>
+  </footer>
+  <script src="../js/icones.js"></script>
+  <script src="../js/redes1.js"></script>
+  <script src="../js/glossario.js"></script>
+</body>
+</html>
