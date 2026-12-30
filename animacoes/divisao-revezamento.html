@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dividir ou revezar o canal — Redes de Computadores I</title>
+  <meta name="description" content="TDMA, FDMA, consulta e passagem de ficha lado a lado, com pouca e com muita carga.">
+  <link rel="icon" href="../index_files/logotipo.png">
+  <link rel="stylesheet" href="../css/basecoat.css">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/animacoes.css">
+  <script src="../js/tema.js"></script>
+  <link rel="stylesheet" href="../css/acessibilidade.css">
+  <link rel="stylesheet" href="../css/redes1.css">
+  <script src="../js/acessibilidade.js" defer></script>
+  <script src="../js/visao.js" defer></script>
+</head>
+<body>
+  <a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
+  <header class="futuristic-header" role="banner">
+    <div class="top-bar-flex">
+      <div class="brand-title"><span>⏱️ Dividir ou revezar o canal</span><span class="brand-badge">E12</span></div>
+      <div class="control-group" role="group" aria-label="Controles da página">
+        <a class="btn-icon" href="index.html" aria-label="Voltar para Animações">← Voltar</a>
+        <button type="button" id="btn-som" class="btn-icon" aria-pressed="true" title="Ativar ou desativar o som"><span id="som-icone">🔊 Som ativo</span></button>
+        <div class="zoom-group" role="group" aria-label="Zoom">
+          <button type="button" id="zoom-menos" class="btn-icon" aria-label="Diminuir o zoom" title="Diminuir">−</button>
+          <button type="button" id="zoom-reset" class="btn-icon">🔍 100%</button>
+          <button type="button" id="zoom-mais" class="btn-icon" aria-label="Aumentar o zoom" title="Aumentar">+</button>
+        </div>
+        <button type="button" id="theme-toggle" class="btn-icon" aria-label="Alternar tema claro e escuro">🌓 Tema</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="anim-main" id="conteudo">
+    <nav class="anim-breadcrumb" aria-label="Você está em"><a href="../index.html">Início</a> › <a href="index.html">Animações</a> › Dividir ou revezar o canal</nav>
+    <div class="anim-titulo"><h2>Dividir ou revezar o canal</h2><span class="quadradinhos" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></div>
+    <p class="anim-sub">Cada linha é uma estação. Escolha o protocolo, quantas estações existem e quantas têm dados. Avance um passo por vez e veja para onde vai o tempo do canal.</p>
+    <p class="so-simples">⏱️ Na divisão, cada um tem a sua parte, mesmo sem usar. No revezamento, a vez passa, e passar custa tempo.</p>
+    <div class="pref-bar" role="group" aria-label="Preferências de leitura"><button type="button" class="pref-btn" id="pref-movimento" aria-pressed="false">✋ Sem movimento</button></div>
+    <details class="theory-details">
+      <summary class="theory-summary"><span>📖 Teoria em resumo</span><span class="seta" aria-hidden="true">▼</span></summary>
+      <div class="theory-grid">
+        <div class="theory-card"><strong>TDMA e FDMA</strong>O canal é dividido em N partes fixas: vagas de tempo ou faixas de frequência. Parte sem dados fica parada. Aproveitamento = ativas ÷ N.</div>
+        <div class="theory-card"><strong>Consulta (polling)</strong>Uma estação central pergunta a cada uma se tem algo a enviar. Perguntar custa tempo, mesmo quando a resposta é não.</div>
+        <div class="theory-card"><strong>Passagem de ficha (token)</strong>Só fala quem está com a ficha. Ela passa de estação em estação, e cada passagem custa tempo.</div>
+        <div class="theory-card"><strong>Revezamento</strong>Aproveitamento = tempo útil ÷ (tempo útil + custo). Não há colisão, mas a central ou a ficha podem falhar.</div>
+      </div>
+    </details>
+<section class="ac-card">
+<div class="ajustes"><label>Protocolo<select id="pt"><option value="t">TDMA: vagas de tempo</option><option value="f">FDMA: faixas de frequência</option><option value="c">Consulta (polling)</option><option value="k">Passagem de ficha (token)</option></select></label><label>Estações: <span id="no"></span><input type="range" id="n" min="2" max="8" value="4"></label><label>Com dados para enviar: <span id="ao"></span><input type="range" id="a" min="1" max="4" value="2"></label><label id="cl"><span><span id="cn">Custo de perguntar</span>: <span id="co"></span></span><input type="range" id="c" min="5" max="100" step="5" value="20"></label></div>
+<div id="pas"></div>
+<div class="ac-controles"><button type="button" class="ac-btn" id="tudo">⏭ Ver o desenho inteiro</button></div>
+<div class="rola" id="q" tabindex="0" role="region" aria-label="Linha do tempo (role para os lados em tela pequena)"></div>
+<div id="ns"></div><p class="ac-explica" id="ex" aria-live="polite" style="min-height:9rem"></p><div id="tb"></div></section>
+    <nav class="prox" aria-label="Voltar ao texto"><a href="../encontros/e12.html">Texto do encontro 12</a></nav>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-container">
+      <p class="footer-brand">Redes de Computadores I · Profª Angelita Rettore de Araujo</p>
+      <p class="footer-pill">IFC Campus Videira</p>
+      <p class="footer-year">© 2027 · Bacharelado em Ciência da Computação</p>
+    </div>
+  </footer>
+  <script src="../js/icones.js"></script>
+  <script src="../js/redes1.js"></script>
+  <script>
+(function () {
+'use strict';
+var $ = R1.$, p = null;
+var NOMES = { t: 'TDMA', f: 'FDMA', c: 'Consulta', k: 'Passagem de ficha' };
+function ler() {
+  var o = { k: $('#pt').value, n: +$('#n').value };
+  $('#a').max = o.n; o.a = Math.min(+$('#a').value, o.n); $('#a').value = o.a; o.c = +$('#c').value / 100;
+  o.rev = o.k === 'c' || o.k === 'k'; return o;
+}
+/* Monta duas rodadas completas. Cada bloco: estação e, tipo (q quadro, v vazio, x custo), início t, duração d.
+   Os tempos são medidos em quadros. No FDMA cada faixa leva 1/n da capacidade. */
+function montar(o) {
+  var B = [], fim = [0], ativa = [], i, r, t = 0, num = [];
+  for (i = 0; i < o.n; i++) { ativa[i] = false; num[i] = 0; }
+  for (i = 0; i < o.a; i++) ativa[Math.floor(i * o.n / o.a)] = true;
+  function poe(e, tipo, ini, d) { B.push({ e: e, tipo: tipo, t: ini, d: d, num: tipo === 'q' ? ++num[e] : 0 }); }
+  if (o.k === 'f') {
+    for (i = 0; i < o.n; i++) if (ativa[i]) { poe(i, 'q', 0, o.n); poe(i, 'q', o.n, o.n); } else poe(i, 'v', 0, 2 * o.n);
+    for (i = 1; i <= 2 * o.n; i++) fim.push(i);
+  } else for (r = 0; r < 2; r++) for (i = 0; i < o.n; i++) {
+    if (o.rev) { poe(i, 'x', t, o.c); t += o.c; if (ativa[i]) { poe(i, 'q', t, 1); t += 1; } }
+    else { poe(i, ativa[i] ? 'q' : 'v', t, 1); t += 1; }
+    fim.push(t);
+  }
+  return { B: B, fim: fim, T: fim[fim.length - 1], ativa: ativa, banda: o.k === 'f' ? 1 / o.n : 1 };
+}
+/* Mede o que está desenhado até o instante ate. */
+function medir(o, m, ate) {
+  var u = [], x = 0, v = 0, i; for (i = 0; i < o.n; i++) u[i] = 0;
+  m.B.forEach(function (b) { var d = Math.max(0, Math.min(b.t + b.d, ate) - b.t) * m.banda; if (b.tipo === 'q') u[b.e] += d; else if (b.tipo === 'x') x += d; else v += d; });
+  var util = u.reduce(function (s, y) { return s + y; }, 0);
+  return { u: u, util: util, custo: x, vazio: v, ate: ate };
+}
+function pct(x) { return R1.n(100 * x, 1) + '%'; }
+function teoria(o, a) { return o.rev ? a / (a + o.n * o.c) : a / o.n; }
+function formula(o) { return o.rev ? o.a + ' ÷ (' + o.a + ' + ' + o.n + ' × ' + R1.n(o.c) + ')' : o.a + ' ÷ ' + o.n; }
+function desenhar(o, m, k) {
+  var W = 720, x0 = 92, x1 = 706, y0 = 62, h = 40, H = y0 + o.n * h + 52, ate = m.fim[k];
+  var s = R1.quadro('#q', W, H, NOMES[o.k] + ': linha do tempo de ' + o.n + ' estações, ' + o.a + ' com dados, passo ' + k + ' de ' + (m.fim.length - 1) + '. Os números estão na tabela abaixo.');
+  s.innerHTML += '<defs><pattern id="dv-v" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="2" height="9" style="fill:var(--r1-linha)"/></pattern><pattern id="dv-c" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" style="fill:var(--r1-b)" opacity=".25"/><circle cx="3" cy="3" r="1.8" style="fill:var(--r1-b)"/></pattern><pattern id="dv-k" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" style="fill:var(--r1-b)" opacity=".25"/><rect width="6" height="2.6" style="fill:var(--r1-b)"/></pattern></defs>';
+  function X(t) { return x0 + (x1 - x0) * t / m.T; }
+  function txt(x, y, t, at) { var a = { x: x, y: y, 'font-size': 12 }, i; for (i in (at || {})) a[i] = at[i]; var e = R1.el('text', a, t); s.appendChild(e); return e; }
+  function ret(x, y, w, hh, at) { var a = { x: x, y: y, width: w, height: hh }, i; for (i in at) a[i] = at[i]; s.appendChild(R1.el('rect', a)); }
+  var EQ = { style: 'fill:var(--r1-a);stroke:var(--bg-page);stroke-width:1.5' }, EV = { fill: 'url(#dv-v)', style: 'stroke:var(--r1-linha);stroke-width:1.5;stroke-dasharray:4 3' }, EX = { fill: 'url(#dv-' + (o.k === 'k' ? 'k' : 'c') + ')', style: 'stroke:var(--r1-b);stroke-width:1' };
+  var leg = [['q', 'Quadro (liso)']];
+  if (o.rev) leg.push(['x', o.k === 'c' ? '? Consulta (pontilhado)' : '◆ Ficha passando (listrado)']); else leg.push(['v', o.k === 't' ? 'Vaga vazia (tracejado)' : 'Faixa parada (tracejado)']);
+  var lx = x0; leg.forEach(function (l) { ret(lx, 8, 26, 16, l[0] === 'q' ? EQ : l[0] === 'v' ? EV : EX); txt(lx + 32, 21, l[1]); lx += 230; });
+  txt(8, 46, o.k === 'f' ? 'Frequência' : 'Estação', { 'font-weight': 700 });
+  for (var i = 0; i < o.n; i++) {
+    var y = y0 + i * h;
+    s.appendChild(R1.el('line', { x1: x0, x2: x1, y1: y + h - 2, y2: y + h - 2, class: 'grade' }));
+    txt(8, y + 20, 'Est. ' + (i + 1), { 'font-weight': 700 });
+    txt(8, y + 33, m.ativa[i] ? '● tem dados' : '○ sem dados', { class: 'fraco', 'font-size': 11 });
+  }
+  m.B.forEach(function (b) {
+    if (b.t >= ate) return;
+    var y = y0 + b.e * h + 13, w = X(Math.min(b.t + b.d, ate)) - X(b.t), xx = X(b.t);
+    if (b.tipo === 'x') {
+      ret(xx, y, Math.max(w, 3), 22, EX); txt(xx + Math.max(w, 3) / 2, y - 2, o.k === 'c' ? '?' : '◆', { 'text-anchor': 'middle', 'font-weight': 700 });
+    } else {
+      ret(xx, y, w, 22, b.tipo === 'q' ? EQ : EV);
+      var t = b.tipo === 'q' ? 'Q' + b.num : (o.k === 'f' ? 'parada' : 'vazia');
+      if (w >= t.length * 7 + 6) {
+        if (b.tipo === 'v') ret(xx + w / 2 - t.length * 3.6, y + 4, t.length * 7.2, 14, { style: 'fill:var(--bg-page)' });
+        txt(xx + w / 2, y + 15, t, { 'text-anchor': 'middle', 'font-weight': 700, style: b.tipo === 'q' ? 'fill:var(--bg-page)' : '' });
+      }
+    }
+  });
+  var yb = y0 + o.n * h + 6;
+  s.appendChild(R1.el('line', { x1: x0, x2: x1, y1: yb, y2: yb, class: 'eixo' }));
+  [0, 1, 2].forEach(function (r) { var t = m.T * r / 2; s.appendChild(R1.el('line', { x1: X(t), x2: X(t), y1: y0, y2: yb + 5, class: 'eixo', 'stroke-dasharray': '2 4' })); txt(X(t), yb + 20, R1.n(t), { 'text-anchor': r === 2 ? 'end' : 'middle' }); });
+  txt((x0 + x1) / 2, yb + 38, 'Tempo (em quadros)', { 'text-anchor': 'middle', 'font-weight': 700 });
+}
+function contar(o, m, k) {
+  if (!k) return NOMES[o.k] + ' com ' + o.n + ' estações e ' + o.a + ' com dados. ' + (o.rev ? 'A vez passa por todas, inclusive por quem não tem nada.' : 'Cada estação tem 1/' + o.n + ' do canal reservado, use ou não.') + ' Clique em “Próximo passo”.';
+  var e = (k - 1) % o.n, r = Math.floor((k - 1) / o.n) + 1, q = 'estação ' + (e + 1);
+  if (o.k === 't') return 'Rodada ' + r + ', vaga da ' + q + '. ' + (m.ativa[e] ? 'Ela tem dados e envia um quadro.' : 'Ela não tem dados. A vaga fica vazia e ninguém mais pode usar.');
+  if (o.k === 'f') {
+    var usam = m.ativa.filter(Boolean).length;
+    return 'Instante ' + k + ': as faixas funcionam ao mesmo tempo. ' + usam + (usam === 1 ? ' faixa transmite' : ' faixas transmitem') + ' e ' + (o.n - usam) + (o.n - usam === 1 ? ' fica parada' : ' ficam paradas') + '. Cada faixa tem 1/' + o.n + ' da taxa, então um quadro leva ' + o.n + ' vezes mais.';
+  }
+  if (o.k === 'c') return 'Rodada ' + r + ': a central pergunta à ' + q + '. ' + (m.ativa[e] ? 'Ela responde enviando um quadro.' : 'Ela não tem nada. O tempo da pergunta foi gasto sem levar dados.');
+  return 'Rodada ' + r + ': a ficha chega à ' + q + '. ' + (m.ativa[e] ? 'Ela segura a ficha e envia um quadro.' : 'Ela não tem nada e passa a ficha adiante.');
+}
+function comparar(o) {
+  var pouca = teoria(o, 1), muita = teoria(o, o.n), aqui = o.a === 1 ? 'Agora é o caso de pouca carga. ' : o.a === o.n ? 'Agora é o caso de muita carga. ' : '';
+  var dep = ', mas depende ' + (o.k === 'c' ? 'da central.' : 'da ficha.');
+  var fim = o.rev ? (o.c <= 0.25 ? 'Com custo pequeno, o revezamento aproveita bem os dois casos' : 'Com custo alto, o revezamento desperdiça muito tempo, ainda mais com pouca carga') + dep : 'A divisão é ótima com todos falando e desperdiça quando poucos falam.';
+  return aqui + 'Pouca carga (1 ativa): ' + pct(pouca) + '. Muita carga (' + o.n + ' ativas): ' + pct(muita) + '. ' + fim;
+}
+function ver(k) {
+  var o = ler(), m = montar(o), tot = medir(o, m, m.T), ag = medir(o, m, m.fim[k]);
+  $('#no').textContent = o.n; $('#ao').textContent = o.a; $('#co').textContent = R1.n(100 * o.c) + '% de um quadro';
+  $('#cn').textContent = o.k === 'k' ? 'Custo de passar a ficha' : 'Custo de perguntar';
+  $('#cl').style.display = o.rev ? '' : 'none';
+  desenhar(o, m, k);
+  var cada = Math.max.apply(null, tot.u) / m.T;
+  R1.nums('#ns', [['Vazão aproveitada (2 rodadas)', pct(tot.util / m.T), 1], ['Cada estação ativa recebe', pct(cada) + ' do canal', 1], ['Teoria: ' + formula(o), pct(teoria(o, o.a))], ['Aproveitado até este passo', k ? pct(ag.util / ag.ate) : '—']]);
+  $('#ex').textContent = contar(o, m, k) + ' ' + comparar(o);
+  $('#tb').innerHTML = R1.tabela({ titulo: 'O que está desenhado até este passo (tempo em quadros do canal inteiro)', cols: ['Estação', 'Tem dados?', 'Tempo útil', 'Parte do canal'], lin: m.ativa.map(function (at, i) { return [i + 1, at ? 'sim' : 'não', R1.n(ag.u[i]), k ? pct(ag.u[i] / ag.ate) : '—']; }) });
+}
+p = R1.passos('#pas', { n: function () { return 2 * ler().n + 1; }, ver: ver, ritmo: 2500 });
+['pt', 'n', 'a', 'c'].forEach(function (i) { $('#' + i).addEventListener('input', function () { p.recomecar(); }); });
+$('#tudo').onclick = function () { p.recomecar(); p.ir(2 * ler().n); };
+})();
+  </script>
+</body>
+</html>
