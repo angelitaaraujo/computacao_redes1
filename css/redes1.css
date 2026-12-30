@@ -124,3 +124,4 @@ button.bit{min-width:44px;min-height:44px;cursor:pointer;color:var(--text-main);
 @media print{.futuristic-header,.site-header,[vw],.prox,.pref-bar,.site-footer,.ac-salto,.skip-link{display:none!important}.so-imprime{display:block}body{background:#fff;color:#000}}
 code{overflow-wrap:anywhere}
 .quiz,.quiz button,.ac-explica,.msg{overflow-wrap:anywhere}
+.skip-link,.brand-badge{background:#b93d0b!important;color:#fff!important}.btn-hero-action{background:#b93d0b!important;color:#fff!important}html:not(.dark) .card-footer,html:not(.dark) .card-footer span{color:#b93d0b!important}
