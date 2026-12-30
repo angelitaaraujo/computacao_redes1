@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Acesso múltiplo: quem fala agora? — Redes de Computadores I</title>
+  <meta name="description" content="Como várias estações dividem um único canal sem um chefe?">
+  <link rel="icon" href="../index_files/logotipo.png">
+  <link rel="stylesheet" href="../css/basecoat.css">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/animacoes.css">
+  <script src="../js/tema.js"></script>
+  <link rel="stylesheet" href="../css/acessibilidade.css">
+  <link rel="stylesheet" href="../css/redes1.css">
+  <script src="../js/acessibilidade.js" defer></script>
+  <script src="../js/visao.js" defer></script>
+</head>
+<body>
+  <a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
+  <header class="futuristic-header" role="banner">
+    <div class="top-bar-flex">
+      <div class="brand-title"><span>🗣️ Acesso múltiplo: quem fala agora?</span><span class="brand-badge">E12</span></div>
+      <div class="control-group" role="group" aria-label="Controles da página">
+        <a class="btn-icon" href="index.html" aria-label="Voltar para Encontros">← Voltar</a>
+        <button type="button" id="btn-som" class="btn-icon" aria-pressed="true" title="Ativar ou desativar o som"><span id="som-icone">🔊 Som ativo</span></button>
+        <div class="zoom-group" role="group" aria-label="Zoom">
+          <button type="button" id="zoom-menos" class="btn-icon" aria-label="Diminuir o zoom" title="Diminuir">−</button>
+          <button type="button" id="zoom-reset" class="btn-icon">🔍 100%</button>
+          <button type="button" id="zoom-mais" class="btn-icon" aria-label="Aumentar o zoom" title="Aumentar">+</button>
+        </div>
+        <button type="button" id="theme-toggle" class="btn-icon" aria-label="Alternar tema claro e escuro">🌓 Tema</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="anim-main" id="conteudo">
+    <nav class="anim-breadcrumb" aria-label="Você está em"><a href="../index.html">Início</a> › <a href="index.html">Encontros</a> › Acesso múltiplo: quem fala agora?</nav>
+    <div class="anim-titulo"><h2>Acesso múltiplo: quem fala agora?</h2><span class="quadradinhos" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></div>
+    <p><span class="selo e">Encontro 12</span><span class="selo">Módulo 2 · Enlace: Ethernet, VLAN e Wi-Fi</span><span class="selo">Degrau: 2 Empresa</span></p>
+    <p class="so-simples">🗣️ Se dois falam juntos, ninguém entende. É preciso uma regra para a vez de cada um.</p>
+    <article class="aula-corpo">
+    <div class="decisao"><b>Pergunta do encontro</b>Como várias estações dividem um único canal sem um chefe?</div>
+    <div class="caixa fato"><p class="tit">Ao final você consegue</p><ul><li>explicar o que é colisão</li><li>comparar divisão de canal, revezamento e acesso aleatório</li><li>calcular a eficiência do ALOHA e do CSMA/CD</li><li>explicar por que o Ethernet tem quadro mínimo</li><li>aplicar o recuo exponencial</li></ul></div>
+<h3>Ver primeiro</h3>
+<a class="ver-anim" href="../animacoes/acesso-multiplo.html"><span class="ic" aria-hidden="true">🗣️</span><span><b>ALOHA e CSMA: a disputa pelo canal</b><small>Mude quantos querem falar e veja o canal ir de vazio a engarrafado.</small></span></a>
+<a class="ver-anim" href="../animacoes/csma-cd.html"><span class="ic" aria-hidden="true">💥</span><span><b>CSMA/CD e o quadro mínimo</b><small>Um diagrama de espaço e tempo mostra se o emissor percebe a colisão.</small></span></a>
+<h3>O problema</h3>
+<p>Num enlace <strong>ponto a ponto</strong> só há dois lados. Num enlace de <strong>difusão</strong> (Wi-Fi, a subida do GPON, o Ethernet antigo com hub), todos dividem o mesmo meio. Se dois transmitem ao mesmo tempo, os sinais se somam e ninguém lê nada: é uma <strong>colisão</strong>.</p>
+<p>O protocolo de acesso ao meio (MAC) decide quem fala. O ideal, num canal de R bit/s:</p>
+<ol>
+<li>se só um tem dados, ele usa R inteiro;</li>
+<li>se M têm dados, cada um recebe R/M em média;</li>
+<li>nenhum nó é chefe, e nenhum relógio precisa ser comum;</li>
+<li>é simples.</li>
+</ol>
+<p>Nenhum protocolo cumpre os quatro. Cada família abre mão de algo.</p>
+<h3>Três famílias</h3>
+<div class="tab-rola"><table class="tab">
+<thead>
+<tr>
+<th>Família</th>
+<th>Exemplos</th>
+<th>Com pouca carga</th>
+<th>Com muita carga</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Divisão do canal</td>
+<td>TDMA, FDMA, CDMA, OFDMA</td>
+<td>desperdiça: a vez vazia não é de ninguém</td>
+<td>ótima, sem colisão</td>
+</tr>
+<tr>
+<td>Acesso aleatório</td>
+<td>ALOHA, CSMA, CSMA/CD, CSMA/CA</td>
+<td>ótima: quem tem dados fala</td>
+<td>perde tempo com colisões</td>
+</tr>
+<tr>
+<td>Revezamento</td>
+<td>consulta (polling), passagem de ficha</td>
+<td>paga o custo da consulta</td>
+<td>muito boa, mas depende do chefe ou da ficha</td>
+</tr>
+</tbody>
+</table></div>
+<p>O <strong>GPON</strong> usa TDMA na subida, com a OLT como chefe. O <strong>4G e o 5G</strong> usam OFDMA com a antena como chefe. O <strong>Wi-Fi</strong> usa acesso aleatório e, a partir do Wi-Fi 6, também OFDMA.</p>
+<h3>ALOHA</h3>
+<p>Nasceu no Havaí, nos anos 1970, para ligar ilhas por rádio.</p>
+<ul>
+<li><strong>Puro:</strong> tem quadro, transmite. Um quadro corre risco se outro começar até um tempo de quadro <strong>antes ou depois</strong>. Janela de risco: 2 tempos.</li>
+<li><strong>Com slots:</strong> só se transmite no começo de um slot. Janela de risco: 1 tempo.</li>
+</ul>
+<div class="caixa conta"><p class="tit">🧮 Conta · Eficiência máxima</p><p>Com N nós ativos, cada um transmitindo com chance p em cada slot, o slot dá certo quando <strong>exatamente um</strong> fala: N·p·(1 − p)ᴺ⁻¹.</p>
+<p>O melhor é p = 1/N. Com N grande, o resultado tende a <strong>1/e = 36,8%</strong> no ALOHA com slots e a <strong>1/(2e) = 18,4%</strong> no puro.</p>
+<p>Com 4 nós e p = 1/4: 4 × 0,25 × 0,75³ = <strong>42,2%</strong>.</p></div>
+<h3>CSMA: ouvir antes de falar</h3>
+<p>Se o canal está ocupado, espere. Isso evita muita colisão, mas não todas: o sinal leva tempo para se propagar. Dois nós distantes podem ouvir silêncio e começar quase juntos.</p>
+<h4>CSMA/CD: parar se bater</h4>
+<p>O Ethernet clássico ouve <strong>enquanto</strong> transmite. Detectou colisão, para na hora, avisa com um sinal curto e espera um tempo sorteado.</p>
+<p><strong>Recuo exponencial binário.</strong> Depois da n-ésima colisão, sorteie K entre 0 e 2ⁿ − 1 (n para em 10) e espere K × 512 tempos de bit. Muita gente disputando gera muitas colisões, e o intervalo de sorteio cresce sozinho. Depois de 16 tentativas, a placa desiste.</p>
+<div class="caixa conta"><p class="tit">🧮 Conta · Por que existe quadro mínimo</p><p>Para perceber a colisão, o emissor precisa <strong>ainda estar transmitindo</strong> quando a notícia volta: t<sub>trans</sub> ≥ 2 × t<sub>prop</sub>.</p>
+<p>No Ethernet de 10 Mb/s, a rede maior permitida tinha ida e volta de até 51,2 µs, já com repetidores. Então: 10 × 10⁶ × 51,2 × 10⁻⁶ = <strong>512 bits = 64 bytes</strong>. É o quadro mínimo do Ethernet até hoje.</p></div>
+<div class="caixa conta"><p class="tit">🧮 Conta · Eficiência do CSMA/CD</p><p>Aproximação: 1 ÷ (1 + 5 × t<sub>prop</sub> ÷ t<sub>trans</sub>).</p>
+<p>Quadro de 1.500 B a 10 Mb/s: t<sub>trans</sub> = 1,2 ms. Em 1 km, t<sub>prop</sub> = 5 µs. Eficiência = 1 ÷ (1 + 5 × 0,00417) = <strong>98%</strong>.</p>
+<p>O mesmo a 1 Gb/s: t<sub>trans</sub> = 12 µs. Eficiência = 1 ÷ (1 + 5 × 0,417) = <strong>32%</strong>. Por isso o hub não sobreviveu ao gigabit.</p></div>
+<div class="caixa fato"><p class="tit">No switch ninguém colide</p><p>Com switch e <strong>full-duplex</strong>, cada cabo tem só dois nós e um par de fios para cada sentido. Não há o que disputar, e o CSMA/CD fica desligado. A disputa que ainda importa hoje é a do <strong>Wi-Fi</strong>.</p></div>
+<div class="caixa decidir"><p class="tit">🏢 Decidir na AngelCorp · Estudo de caso</p><p>Uma fábrica tem 30 sensores. Cada um envia 100 bytes a cada 10 minutos, e a mensagem de alarme precisa chegar em menos de 50 ms. Outra área tem 30 câmeras que transmitem o tempo todo.</p>
+<p>Escolham uma família de acesso para cada caso. Usem carga e atraso no argumento.</p></div>
+<div class="caixa seguranca"><p class="tit">🔒 Segurança · Interferência proposital</p><p>Num meio de difusão, qualquer um pode falar por cima. Um transmissor ligado o tempo todo faz todos os que seguem CSMA esperarem para sempre. É negação de serviço na camada mais baixa, e cifra não resolve. O que ajuda: serviço crítico por <strong>cabo</strong>, outra faixa de reserva e medição do espectro. Bloquear sinal sem autorização é ilegal.</p></div>
+<div class="caixa aula"><p class="tit">🧪 Em aula · No simulador</p><p>Abra na <a href="https://angelitaaraujo.github.io/bancada/">Bancada</a> o exemplo <strong>Hub e CSMA/CD</strong>. Provoque uma colisão, troque o hub por um switch e repita.</p></div>
+<h3>Teste rápido</h3>
+<div class="quiz"><p class="q">Um canal tem um único nó ativo, sempre com dados. Qual protocolo entrega menos?</p><button type="button" data-o="1" data-f="Ele só usa a própria vaga: 10% do canal.">TDMA com 10 vagas fixas</button><button type="button" data-o="0" data-f="Sem disputa, quase todo o canal é dele.">CSMA/CD</button><button type="button" data-o="0" data-f="Sem mais ninguém, não há colisão.">ALOHA puro</button><p class="fb" role="status"></p></div>
+<div class="quiz"><p class="q">Depois da terceira colisão seguida, quantos valores de K são possíveis no sorteio?</p><button type="button" data-o="0" data-f="O intervalo dobra a cada colisão.">3</button><button type="button" data-o="1" data-f="De 0 a 2³ − 1, ou seja, de 0 a 7.">8</button><button type="button" data-o="0" data-f="Só a partir da décima.">1.024</button><p class="fb" role="status"></p></div>
+<div class="quiz"><p class="q">O que acontece com a eficiência do CSMA/CD se o cabo ficar mais longo?</p><button type="button" data-o="0" data-f="Quanto maior a distância, mais tarde se descobre a colisão.">Aumenta</button><button type="button" data-o="1" data-f="A propagação cresce e o mesmo quadro fica curto para ela.">Diminui</button><button type="button" data-o="0" data-f="O atraso de propagação está na fórmula.">Não muda</button><p class="fb" role="status"></p></div>
+    <div class="caixa fato"><p class="tit">📚 Para ler</p><p>Kurose e Ross, 8ª ed., seção 6.3. Tanenbaum, 6ª ed., seções 4.1 e 4.2.</p></div>
+    <nav class="prox" aria-label="Outros encontros"><a href="e11.html">← E11 · Enlace: quadros e detecção de erros</a><a href="e13.html">E13 · Endereço MAC e ARP →</a></nav>
+    </article>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-container">
+      <p class="footer-brand">Redes de Computadores I · Profª Angelita Rettore de Araujo</p>
+      <p class="footer-pill">IFC Campus Videira</p>
+      <p class="footer-year">© 2027 · Bacharelado em Ciência da Computação</p>
+    </div>
+  </footer>
+  <script src="../js/icones.js"></script>
+  <script src="../js/redes1.js"></script>
+  <script src="../js/glossario.js"></script>
+</body>
+</html>

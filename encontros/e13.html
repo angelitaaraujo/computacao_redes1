@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Endereço MAC e ARP — Redes de Computadores I</title>
+  <meta name="description" content="Se já existe o endereço IP, para que serve o MAC?">
+  <link rel="icon" href="../index_files/logotipo.png">
+  <link rel="stylesheet" href="../css/basecoat.css">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/animacoes.css">
+  <script src="../js/tema.js"></script>
+  <link rel="stylesheet" href="../css/acessibilidade.css">
+  <link rel="stylesheet" href="../css/redes1.css">
+  <script src="../js/acessibilidade.js" defer></script>
+  <script src="../js/visao.js" defer></script>
+</head>
+<body>
+  <a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
+  <header class="futuristic-header" role="banner">
+    <div class="top-bar-flex">
+      <div class="brand-title"><span>🏷️ Endereço MAC e ARP</span><span class="brand-badge">E13</span></div>
+      <div class="control-group" role="group" aria-label="Controles da página">
+        <a class="btn-icon" href="index.html" aria-label="Voltar para Encontros">← Voltar</a>
+        <button type="button" id="btn-som" class="btn-icon" aria-pressed="true" title="Ativar ou desativar o som"><span id="som-icone">🔊 Som ativo</span></button>
+        <div class="zoom-group" role="group" aria-label="Zoom">
+          <button type="button" id="zoom-menos" class="btn-icon" aria-label="Diminuir o zoom" title="Diminuir">−</button>
+          <button type="button" id="zoom-reset" class="btn-icon">🔍 100%</button>
+          <button type="button" id="zoom-mais" class="btn-icon" aria-label="Aumentar o zoom" title="Aumentar">+</button>
+        </div>
+        <button type="button" id="theme-toggle" class="btn-icon" aria-label="Alternar tema claro e escuro">🌓 Tema</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="anim-main" id="conteudo">
+    <nav class="anim-breadcrumb" aria-label="Você está em"><a href="../index.html">Início</a> › <a href="index.html">Encontros</a> › Endereço MAC e ARP</nav>
+    <div class="anim-titulo"><h2>Endereço MAC e ARP</h2><span class="quadradinhos" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></div>
+    <p><span class="selo e">Encontro 13</span><span class="selo">Módulo 2 · Enlace: Ethernet, VLAN e Wi-Fi</span><span class="selo">Degrau: 2 Empresa</span></p>
+    <p class="so-simples">🏷️ O IP diz para onde vai no mundo. O MAC diz quem recebe aqui, neste trecho.</p>
+    <article class="aula-corpo">
+    <div class="decisao"><b>Pergunta do encontro</b>Se já existe o endereço IP, para que serve o MAC?</div>
+    <div class="caixa fato"><p class="tit">Ao final você consegue</p><ul><li>diferenciar endereço IP e endereço MAC</li><li>ler as partes de um endereço MAC</li><li>descrever a troca ARP numa mesma rede</li><li>seguir os endereços de um pacote que passa por um roteador</li><li>explicar o envenenamento de ARP</li></ul></div>
+<h3>Ver primeiro</h3>
+<a class="ver-anim" href="../animacoes/arp.html"><span class="ic" aria-hidden="true">🏷️</span><span><b>ARP, passo a passo, e o ataque</b><small>Do IP ao MAC, dentro e fora da rede. Depois, como alguém engana o ARP e como barrar.</small></span></a>
+<h3>Dois endereços, dois trabalhos</h3>
+<div class="tab-rola"><table class="tab">
+<thead>
+<tr>
+<th></th>
+<th>IP</th>
+<th>MAC</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Camada</td>
+<td>rede</td>
+<td>enlace</td>
+</tr>
+<tr>
+<td>Tamanho</td>
+<td>32 bits (IPv4) ou 128 (IPv6)</td>
+<td>48 bits</td>
+</tr>
+<tr>
+<td>Exemplo</td>
+<td><code>192.168.10.25</code></td>
+<td><code>3C:52:82:1A:7F:09</code></td>
+</tr>
+<tr>
+<td>Quem define</td>
+<td>a rede onde você está</td>
+<td>o fabricante, ou o sistema por sorteio</td>
+</tr>
+<tr>
+<td>Muda ao trocar de rede?</td>
+<td>sim</td>
+<td>não (só se o sistema sortear)</td>
+</tr>
+<tr>
+<td>Vale até onde?</td>
+<td>de ponta a ponta</td>
+<td>só neste enlace</td>
+</tr>
+<tr>
+<td>Lembra</td>
+<td>endereço de casa</td>
+<td>número do documento</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Por que não só o IP?</strong> A placa precisa decidir em hardware se um quadro interessa, sem acordar o sistema, e o enlace carrega também coisas que não são IP. <strong>Por que não só o MAC?</strong> Ele não diz onde a pessoa está. Não dá para resumir "todos os MACs do Brasil" numa rota.</p>
+<h4>Dentro do MAC</h4>
+<ul>
+<li>Os 3 primeiros bytes costumam identificar o fabricante (<strong>OUI</strong>).</li>
+<li><code>FF:FF:FF:FF:FF:FF</code> é <strong>difusão</strong>: todos os do enlace recebem.</li>
+<li>O último bit do primeiro byte em 1 indica <strong>grupo</strong> (multicast).</li>
+<li>O penúltimo bit do primeiro byte em 1 indica endereço <strong>administrado localmente</strong>. Celulares usam isso para sortear um MAC por rede Wi-Fi e dificultar o rastreamento.</li>
+</ul>
+<h3>ARP: do IP para o MAC</h3>
+<p>O PC A quer falar com o IP do PC B, que está <strong>na mesma rede</strong>, mas não sabe o MAC.</p>
+<ol>
+<li>A olha a <strong>tabela ARP</strong>. Está lá? Usa.</li>
+<li>Não está: A pergunta em difusão. "Quem tem 192.168.10.30? Diga a 192.168.10.25."</li>
+<li>Só B responde, em <strong>unicast</strong>, com o MAC dele.</li>
+<li>A guarda a resposta por um tempo e envia o dado.</li>
+</ol>
+<p>O ARP viaja direto no quadro Ethernet (EtherType <code>0x0806</code>), não dentro do IP. Por isso ele <strong>não atravessa roteador</strong>. No IPv6, quem faz esse papel é o <strong>NDP</strong>, com mensagens ICMPv6.</p>
+<h3>E quando o destino está em outra rede?</h3>
+<p>A compara o destino com a própria máscara, conclui que é fora e usa o <strong>gateway padrão</strong>. O ARP é pelo IP do <strong>gateway</strong>, nunca pelo IP do destino.</p>
+<div class="caixa conta"><p class="tit">🧮 Conta · Siga os endereços</p><p>PC A (<code>10.0.1.5</code>, MAC <code>AA</code>) envia para o servidor (<code>10.0.2.8</code>, MAC <code>DD</code>). O roteador tem a porta <code>BB</code> (<code>10.0.1.1</code>) e a porta <code>CC</code> (<code>10.0.2.1</code>).</p>
+<div class="tab-rola"><table class="tab">
+<thead>
+<tr>
+<th>Trecho</th>
+<th>MAC origem</th>
+<th>MAC destino</th>
+<th>IP origem</th>
+<th>IP destino</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A → roteador</td>
+<td>AA</td>
+<td>BB</td>
+<td>10.0.1.5</td>
+<td>10.0.2.8</td>
+</tr>
+<tr>
+<td>roteador → servidor</td>
+<td>CC</td>
+<td>DD</td>
+<td>10.0.1.5</td>
+<td>10.0.2.8</td>
+</tr>
+</tbody>
+</table></div>
+<p>Os <strong>MACs mudam a cada salto</strong>. Os <strong>IPs ficam iguais</strong> de ponta a ponta. A exceção é o NAT, no encontro 24.</p></div>
+<div class="caixa aula"><p class="tit">🧪 Em aula · No laboratório</p><p>No Linux: <code>ip neigh</code> mostra a tabela ARP, e <code>sudo ip neigh flush all</code> limpa. No Windows: <code>arp -a</code>.</p>
+<ol>
+<li>Abra o Wireshark com o filtro <code>arp</code>.</li>
+<li>Limpe a tabela e faça ping no colega ao lado.</li>
+<li>Ache a pergunta e a resposta. Anote os MACs de origem e destino das duas.</li>
+<li>Faça ping em <code>8.8.8.8</code>. Para qual IP foi o ARP? Por quê?</li>
+</ol></div>
+<div class="caixa seguranca"><p class="tit">🔒 Segurança · Envenenamento de ARP</p><p>O ARP não confere quem responde. Qualquer máquina <strong>da mesma rede</strong> pode dizer "o gateway sou eu". Os vizinhos passam a mandar tudo por ela.</p>
+<p><strong>Como se defender:</strong></p>
+<ul>
+<li><strong>DHCP Snooping</strong> com <strong>inspeção dinâmica de ARP</strong> no switch: a porta só pode anunciar o par IP e MAC que recebeu por DHCP.</li>
+<li><strong>VLANs</strong> separadas: o ataque não sai do domínio de difusão.</li>
+<li><strong>TLS e VPN</strong>: mesmo desviado, o tráfego está cifrado.</li>
+</ul>
+<p>A segunda parte da animação mostra o ataque e a defesa. Testar isso em rede alheia, sem autorização, é crime (Lei 12.737/2012).</p></div>
+<div class="caixa decidir"><p class="tit">🏢 Decidir na AngelCorp · Estudo de caso</p><p>Um PC da AngelCorp faz ping no colega ao lado e na impressora, mas não acessa nada fora. <code>ip neigh</code> mostra o gateway como <code>FAILED</code>.</p>
+<p>O problema está no DNS, no gateway, no cabo do PC ou no provedor? Diga qual teste separa as duas hipóteses mais prováveis.</p></div>
+<h3>Teste rápido</h3>
+<div class="quiz"><p class="q">O PC faz ping em 8.8.8.8. O ARP pergunta por qual IP?</p><button type="button" data-o="0" data-f="O ARP não atravessa o roteador.">8.8.8.8</button><button type="button" data-o="1" data-f="O destino está fora, então o quadro vai para o roteador.">O do gateway padrão</button><button type="button" data-o="0" data-f="O destino já é um IP, não há nome a resolver.">O do servidor DNS</button><p class="fb" role="status"></p></div>
+<div class="quiz"><p class="q">Um pacote passou por três roteadores. Quantos quadros diferentes o levaram?</p><button type="button" data-o="0" data-f="O quadro vale só num enlace.">1</button><button type="button" data-o="0" data-f="Conte os enlaces, não os roteadores.">3</button><button type="button" data-o="1" data-f="Três roteadores ligam quatro enlaces, e cada um tem o seu quadro.">4</button><p class="fb" role="status"></p></div>
+<div class="quiz"><p class="q">Por que a pergunta ARP vai em difusão?</p><button type="button" data-o="1" data-f="É justamente o que se quer descobrir.">Porque ainda não se sabe o MAC do destino</button><button type="button" data-o="0" data-f="É o contrário: todos ouvem.">Porque é mais seguro</button><button type="button" data-o="0" data-f="O switch encaminha unicast normalmente.">Porque o switch exige</button><p class="fb" role="status"></p></div>
+    <div class="caixa fato"><p class="tit">📚 Para ler</p><p>Kurose e Ross, 8ª ed., seção 6.4.1. Laboratório Wireshark: Ethernet e ARP.</p></div>
+    <nav class="prox" aria-label="Outros encontros"><a href="e12.html">← E12 · Acesso múltiplo: quem fala agora?</a><a href="e14.html">E14 · Ethernet e switches →</a></nav>
+    </article>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-container">
+      <p class="footer-brand">Redes de Computadores I · Profª Angelita Rettore de Araujo</p>
+      <p class="footer-pill">IFC Campus Videira</p>
+      <p class="footer-year">© 2027 · Bacharelado em Ciência da Computação</p>
+    </div>
+  </footer>
+  <script src="../js/icones.js"></script>
+  <script src="../js/redes1.js"></script>
+  <script src="../js/glossario.js"></script>
+</body>
+</html>

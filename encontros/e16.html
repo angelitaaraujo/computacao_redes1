@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Laboratório: rede segmentada — Redes de Computadores I</title>
+  <meta name="description" content="A sua segmentação separa mesmo, ou só parece?">
+  <link rel="icon" href="../index_files/logotipo.png">
+  <link rel="stylesheet" href="../css/basecoat.css">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/animacoes.css">
+  <script src="../js/tema.js"></script>
+  <link rel="stylesheet" href="../css/acessibilidade.css">
+  <link rel="stylesheet" href="../css/redes1.css">
+  <script src="../js/acessibilidade.js" defer></script>
+  <script src="../js/visao.js" defer></script>
+</head>
+<body>
+  <a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
+  <header class="futuristic-header" role="banner">
+    <div class="top-bar-flex">
+      <div class="brand-title"><span>🧰 Laboratório: rede segmentada</span><span class="brand-badge">E16</span></div>
+      <div class="control-group" role="group" aria-label="Controles da página">
+        <a class="btn-icon" href="index.html" aria-label="Voltar para Encontros">← Voltar</a>
+        <button type="button" id="btn-som" class="btn-icon" aria-pressed="true" title="Ativar ou desativar o som"><span id="som-icone">🔊 Som ativo</span></button>
+        <div class="zoom-group" role="group" aria-label="Zoom">
+          <button type="button" id="zoom-menos" class="btn-icon" aria-label="Diminuir o zoom" title="Diminuir">−</button>
+          <button type="button" id="zoom-reset" class="btn-icon">🔍 100%</button>
+          <button type="button" id="zoom-mais" class="btn-icon" aria-label="Aumentar o zoom" title="Aumentar">+</button>
+        </div>
+        <button type="button" id="theme-toggle" class="btn-icon" aria-label="Alternar tema claro e escuro">🌓 Tema</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="anim-main" id="conteudo">
+    <nav class="anim-breadcrumb" aria-label="Você está em"><a href="../index.html">Início</a> › <a href="index.html">Encontros</a> › Laboratório: rede segmentada</nav>
+    <div class="anim-titulo"><h2>Laboratório: rede segmentada</h2><span class="quadradinhos" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></div>
+    <p><span class="selo e">Encontro 16</span><span class="selo">Módulo 2 · Enlace: Ethernet, VLAN e Wi-Fi</span><span class="selo">Degrau: 2 Empresa</span></p>
+    <p class="so-simples">🧰 Hoje você monta a rede com VLANs e prova que ela funciona.</p>
+    <article class="aula-corpo">
+    <div class="decisao"><b>Pergunta do encontro</b>A sua segmentação separa mesmo, ou só parece?</div>
+    <div class="caixa fato"><p class="tit">Ao final você consegue</p><ul><li>planejar VLANs e sub-redes para um cenário</li><li>configurar acesso, tronco e roteamento entre VLANs</li><li>testar o que deve passar e o que não deve</li><li>achar defeitos de VLAN por eliminação</li></ul></div>
+<h3>A atividade</h3>
+<a class="ver-anim" href="../praticas/a2.html"><span class="ic" aria-hidden="true">🧩</span><span><b>A2 · Segmentar a AngelCorp com VLANs</b><small>Três setores, dois switches e um roteador, com os seus números. Prove o que passa e o que não passa.</small></span></a>
+<h3>Plano antes do comando</h3>
+<p>Preencha <strong>antes</strong> de abrir o simulador:</p>
+<div class="tab-rola"><table class="tab">
+<thead>
+<tr>
+<th>VLAN</th>
+<th>Nome</th>
+<th>Sub-rede</th>
+<th>Gateway</th>
+<th>Portas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Três perguntas para conferir o plano:</p>
+<ol>
+<li>Cada VLAN tem uma sub-rede só dela?</li>
+<li>Toda porta tem dono, inclusive as vazias?</li>
+<li>Que tráfego <strong>não</strong> deve passar? Escreva em uma frase.</li>
+</ol>
+<h3>Comandos no Packet Tracer</h3>
+<pre tabindex="0"><code>! ---- switch: criar VLANs e portas de acesso ----
+enable
+configure terminal
+vlan 10
+ name FINANCEIRO
+interface range fa0/1 - 6
+ switchport mode access
+ switchport access vlan 10
+ spanning-tree portfast
+
+! ---- switch: tronco ----
+interface gi0/1
+ switchport mode trunk
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20
+
+! ---- roteador: uma subinterface por VLAN ----
+interface gi0/0
+ no shutdown
+interface gi0/0.10
+ encapsulation dot1Q 10
+ ip address 192.168.10.1 255.255.255.0
+
+! ---- conferir ----
+show vlan brief
+show interfaces trunk
+show ip interface brief
+show mac address-table
+show spanning-tree
+</code></pre>
+<div class="caixa fato"><p class="tit">Do outro lado do curso</p><p>Os números deste quadro são só exemplo. Os seus vêm da matrícula, na página da atividade.</p></div>
+<h3>Quando não funciona</h3>
+<p>Teste <strong>de baixo para cima</strong>, um passo por vez:</p>
+<div class="tab-rola"><table class="tab">
+<thead>
+<tr>
+<th>Teste</th>
+<th>Se falhar, olhe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PC → PC, mesma VLAN, mesmo switch</td>
+<td>VLAN da porta, IP e máscara</td>
+</tr>
+<tr>
+<td>PC → PC, mesma VLAN, switch diferente</td>
+<td>tronco dos dois lados, lista permitida, VLAN criada nos <strong>dois</strong> switches</td>
+</tr>
+<tr>
+<td>PC → gateway</td>
+<td>subinterface, <code>encapsulation</code>, <code>no shutdown</code> da porta física</td>
+</tr>
+<tr>
+<td>PC → PC de outra VLAN</td>
+<td>gateway configurado nos <strong>dois</strong> PCs</td>
+</tr>
+<tr>
+<td>Só a VLAN nativa funciona</td>
+<td>tronco virou acesso, ou nativa diferente nas pontas</td>
+</tr>
+</tbody>
+</table></div>
+<div class="caixa decidir"><p class="tit">🏢 Decidir na AngelCorp · Segmentar por setor ou por função?</p><p>A AngelCorp pode criar VLANs por <strong>setor</strong> (financeiro, vendas, suporte) ou por <strong>função</strong> (PCs, telefones, impressoras, câmeras, visitantes).</p>
+<p>Discutam: qual das duas facilita a regra "câmera não acessa a Internet"? Qual facilita a mudança de sala? Muitas empresas misturam. Qual mistura vocês fariam?</p></div>
+<div class="caixa seguranca"><p class="tit">🔒 Segurança · Prova negativa</p><p>Rede segura se prova pelo que <strong>não</strong> passa. Entregue ao menos um teste que <strong>falhou de propósito</strong>: visitante tentando chegar ao financeiro. Explique qual configuração barrou. Se passou, a segmentação é só enfeite.</p></div>
+<div class="caixa aula"><p class="tit">🧪 Em aula · Fim do encontro</p><p>Troque de lugar com um colega. Cada um causa <strong>um</strong> defeito na rede do outro. Conserte usando a tabela acima e anote quantos testes precisou.</p></div>
+<h3>Teste rápido</h3>
+<div class="quiz"><p class="q">PCs da VLAN 20 se falam no mesmo switch, mas não entre switches. A VLAN 10 funciona nos dois. Onde olhar primeiro?</p><button type="button" data-o="0" data-f="A VLAN 10 passa por ele.">No cabo entre os switches</button><button type="button" data-o="1" data-f="A 10 passa e a 20 não.">Na lista de VLANs permitidas do tronco</button><button type="button" data-o="0" data-f="Mesma VLAN não usa gateway.">No gateway dos PCs</button><p class="fb" role="status"></p></div>
+<div class="quiz"><p class="q">O roteador responde ao ping do gateway da VLAN 10, mas o ping para a VLAN 20 falha. Qual a causa mais comum?</p><button type="button" data-o="1" data-f="A pergunta chega, mas a resposta não sabe voltar.">O PC da VLAN 20 está sem gateway padrão</button><button type="button" data-o="0" data-f="O switch não precisa de IP para comutar.">O switch está sem IP</button><button type="button" data-o="0" data-f="Ele já falou com o gateway.">O cabo do PC da VLAN 10</button><p class="fb" role="status"></p></div>
+    <div class="caixa fato"><p class="tit">📚 Para ler</p><p>Anotações dos encontros 13 a 15. Guia de comandos nesta página.</p></div>
+    <nav class="prox" aria-label="Outros encontros"><a href="e15.html">← E15 · VLAN, tronco e STP</a><a href="e17.html">E17 · Wi-Fi 1: canal, disputa e quadro →</a></nav>
+    </article>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-container">
+      <p class="footer-brand">Redes de Computadores I · Profª Angelita Rettore de Araujo</p>
+      <p class="footer-pill">IFC Campus Videira</p>
+      <p class="footer-year">© 2027 · Bacharelado em Ciência da Computação</p>
+    </div>
+  </footer>
+  <script src="../js/icones.js"></script>
+  <script src="../js/redes1.js"></script>
+  <script src="../js/glossario.js"></script>
+</body>
+</html>

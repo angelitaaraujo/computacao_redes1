@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CRC e paridade em duas dimensões — Redes de Computadores I</title>
+  <meta name="description" content="Divida em módulo 2 passo a passo, estrague um bit e veja se o receptor percebe.">
+  <link rel="icon" href="../index_files/logotipo.png">
+  <link rel="stylesheet" href="../css/basecoat.css">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/animacoes.css">
+  <script src="../js/tema.js"></script>
+  <link rel="stylesheet" href="../css/acessibilidade.css">
+  <link rel="stylesheet" href="../css/redes1.css">
+  <script src="../js/acessibilidade.js" defer></script>
+  <script src="../js/visao.js" defer></script>
+  <style>
+
+.p2d td{padding:3px}.p2d button,.bits button{width:44px;height:44px;font:700 1.1rem ui-monospace,monospace;border:2px solid var(--borda,#8a958f);border-radius:8px;background:transparent;color:inherit;cursor:pointer}
+.p2d button.par,.bits button.par{border-style:dashed}.p2d button.err,.bits button.err{outline:3px solid var(--laranja,#e95a22);outline-offset:-5px;text-decoration:underline}
+.p2d td.ruim{font-weight:700}.linha-div{font:600 1.05rem/1.7 ui-monospace,monospace;white-space:pre;margin:0}
+
+  </style>
+</head>
+<body>
+  <a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
+  <header class="futuristic-header" role="banner">
+    <div class="top-bar-flex">
+      <div class="brand-title"><span>🧮 CRC e paridade em duas dimensões</span><span class="brand-badge">E11</span></div>
+      <div class="control-group" role="group" aria-label="Controles da página">
+        <a class="btn-icon" href="index.html" aria-label="Voltar para Animações">← Voltar</a>
+        <button type="button" id="btn-som" class="btn-icon" aria-pressed="true" title="Ativar ou desativar o som"><span id="som-icone">🔊 Som ativo</span></button>
+        <div class="zoom-group" role="group" aria-label="Zoom">
+          <button type="button" id="zoom-menos" class="btn-icon" aria-label="Diminuir o zoom" title="Diminuir">−</button>
+          <button type="button" id="zoom-reset" class="btn-icon">🔍 100%</button>
+          <button type="button" id="zoom-mais" class="btn-icon" aria-label="Aumentar o zoom" title="Aumentar">+</button>
+        </div>
+        <button type="button" id="theme-toggle" class="btn-icon" aria-label="Alternar tema claro e escuro">🌓 Tema</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="anim-main" id="conteudo">
+    <nav class="anim-breadcrumb" aria-label="Você está em"><a href="../index.html">Início</a> › <a href="index.html">Animações</a> › CRC e paridade em duas dimensões</nav>
+    <div class="anim-titulo"><h2>CRC e paridade em duas dimensões</h2><span class="quadradinhos" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></div>
+    <p class="anim-sub">Escolha os dados e o gerador. Acompanhe a divisão. Depois troque bits do quadro e confira se o erro é visto.</p>
+    <p class="so-simples">🧮 Veja a conta. Depois estrague um bit e veja o aviso.</p>
+    <div class="pref-bar" role="group" aria-label="Preferências de leitura"><button type="button" class="pref-btn" id="pref-movimento" aria-pressed="false">✋ Sem movimento</button></div>
+    <details class="theory-details">
+      <summary class="theory-summary"><span>📖 Teoria em resumo</span><span class="seta" aria-hidden="true">▼</span></summary>
+      <div class="theory-grid">
+        <div class="theory-card"><strong>Gerador</strong>Número combinado entre os dois lados. Com r + 1 bits, o CRC tem r bits.</div>
+        <div class="theory-card"><strong>Módulo 2</strong>Somar e subtrair viram XOR: bits iguais dão 0, diferentes dão 1.</div>
+        <div class="theory-card"><strong>Resto zero</strong>O receptor divide o quadro inteiro. Resto zero quer dizer que nenhum erro foi visto.</div>
+        <div class="theory-card"><strong>Erro invisível</strong>Se o erro for múltiplo do gerador, passa. Com 3 bits isso é fácil de achar. Com 32, é raríssimo.</div>
+      </div>
+    </details>
+<section class="ac-card"><h3>1. O emissor calcula</h3>
+<div class="ajustes"><label>Dados (até 10 bits)<input type="text" id="d" class="mono" value="1101" maxlength="10" inputmode="numeric"></label><label>Gerador<select id="g"><option>1011</option><option>1101</option><option>10011</option><option>11</option></select></label></div>
+<div id="div" class="rola"></div><div id="ctl"></div><p class="ac-explica" id="ex" aria-live="polite" style="min-height:4rem"></p></section>
+<section class="ac-card"><h3>2. O receptor confere</h3><p>Toque num bit do quadro para estragar. Toque de novo para desfazer.</p>
+<div class="bits" id="q" role="group" aria-label="Bits do quadro recebido"></div><p class="ac-explica" id="rx" aria-live="polite" style="min-height:4rem"></p></section>
+<section class="ac-card"><h3>3. Paridade em duas dimensões</h3><p>Toque nos bits. A última linha e a última coluna são as paridades, calculadas antes do erro.</p>
+<div class="rola"><table class="p2d" aria-label="Bits com paridade por linha e coluna"><tbody id="p2"></tbody></table></div><div class="ac-controles"><button type="button" class="ac-btn" id="p2r">Limpar erros</button></div><p class="ac-explica" id="p2x" aria-live="polite" style="min-height:4rem"></p></section>
+    <nav class="prox" aria-label="Voltar ao texto"><a href="../encontros/e11.html">Texto do encontro 11</a></nav>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-container">
+      <p class="footer-brand">Redes de Computadores I · Profª Angelita Rettore de Araujo</p>
+      <p class="footer-pill">IFC Campus Videira</p>
+      <p class="footer-year">© 2027 · Bacharelado em Ciência da Computação</p>
+    </div>
+  </footer>
+  <script src="../js/icones.js"></script>
+  <script src="../js/redes1.js"></script>
+  <script>
+(function () {
+'use strict';
+var $ = R1.$, D, G, L, E = [];
+function divide(b, g) { b = b.slice(); var p = [], n = b.length - g.length + 1; for (var i = 0; i < n; i++) if (b[i]) { var a = b.slice(); for (var k = 0; k < g.length; k++) b[i + k] ^= g[k]; p.push({ i: i, a: a, d: b.slice() }); } return { p: p, r: b.slice(-(g.length - 1)) }; }
+function esp(n) { return new Array(n + 1).join(' '); }
+function monta() {
+  D = $('#d').value.replace(/[^01]/g, '').split('').map(Number); if (!D.length) D = [1]; G = $('#g').value.split('').map(Number); var r = G.length - 1, z = D.concat(new Array(r).fill(0)); L = divide(z, G); E = [];
+  R1.passos('#ctl', { n: L.p.length + 2, ver: function (i) {
+    var t = z.join('') + '    dados + ' + r + ' zero' + (r > 1 ? 's' : '') + '\n'; for (var k = 0; k < Math.min(i, L.p.length); k++) { var p = L.p[k]; t += esp(p.i) + G.join('') + esp(z.length - p.i - G.length) + '    XOR com o gerador\n' + esp(p.i) + p.d.slice(p.i).join('') + '\n'; }
+    if (i === L.p.length + 1) t += '\nCRC = ' + L.r.join('') + '     quadro = ' + D.join('') + ' ' + L.r.join('');
+    $('#div').innerHTML = '<pre class="linha-div" tabindex="0" aria-label="Divisão em módulo 2">' + t + '</pre>';
+    $('#ex').textContent = i === 0 ? 'O gerador tem ' + (r + 1) + ' bits, então o CRC terá ' + r + '. Acrescente ' + r + ' zero' + (r > 1 ? 's' : '') + ' ao fim dos dados.' : i <= L.p.length ? 'Alinhe o gerador com o primeiro 1 que sobrou e faça XOR, bit a bit. Iguais dão 0, diferentes dão 1.' : 'Não cabe mais o gerador. O que sobrou é o resto: ' + L.r.join('') + '. Ele vai colado no fim dos dados.'; } });
+  rx();
+}
+function rx() {
+  var q = D.concat(L.r), c = q.map(function (b, i) { return b ^ (E[i] ? 1 : 0); });
+  $('#q').innerHTML = c.map(function (b, i) { return '<button type="button" data-i="' + i + '" class="' + (i >= D.length ? 'par ' : '') + (E[i] ? 'err' : '') + '" aria-label="Bit ' + (i + 1) + (i >= D.length ? ', CRC' : ', dado') + ', vale ' + b + (E[i] ? ', trocado' : '') + '">' + b + '</button>'; }).join('');
+  R1.$$('#q button').forEach(function (b) { b.onclick = function () { E[b.dataset.i] = !E[b.dataset.i]; rx(); R1.$$('#q button')[b.dataset.i].focus(); }; });
+  var s = divide(c, G).r, zero = !s.some(Boolean), n = E.filter(Boolean).length;
+  $('#rx').textContent = 'Resto no receptor: ' + s.join('') + '. ' + (zero ? (n ? '⚠ ' + n + ' bits trocados e o resto deu zero. O erro passou sem ser visto, porque é múltiplo do gerador.' : 'Tudo certo: o quadro é aceito. Borda tracejada marca o CRC.') : '✕ Erro detectado: o quadro é descartado. O CRC não diz qual bit está errado.');
+}
+$('#d').oninput = monta; $('#g').onchange = monta; monta();
+var B = [[1, 0, 1, 0], [1, 1, 1, 0], [0, 1, 1, 1]], F = {}; var xr = function (a) { return a.reduce(function (x, y) { return x ^ y; }, 0); };
+var M = B.map(function (l) { return l.concat(xr(l)); }); M.push(M[0].map(function (_, j) { return xr(M.map(function (l) { return l[j]; })); }));
+function p2(foco) {
+  var v = M.map(function (l, i) { return l.map(function (b, j) { return b ^ (F[i + '-' + j] ? 1 : 0); }); }), li = [], co = []; v.forEach(function (l, i) { if (xr(l)) li.push(i); }); v[0].forEach(function (_, j) { if (xr(v.map(function (l) { return l[j]; }))) co.push(j); });
+  $('#p2').innerHTML = v.map(function (l, i) { return '<tr>' + l.map(function (b, j) { var k = i + '-' + j; return '<td><button type="button" data-k="' + k + '" class="' + (i === 3 || j === 4 ? 'par ' : '') + (F[k] ? 'err' : '') + '" aria-label="Linha ' + (i + 1) + ', coluna ' + (j + 1) + ', vale ' + b + '">' + b + '</button></td>'; }).join('') + '<td class="ruim">' + (li.indexOf(i) >= 0 ? '✕ ímpar' : '✔') + '</td></tr>'; }).join('') + '<tr>' + v[0].map(function (_, j) { return '<td class="ruim" style="text-align:center">' + (co.indexOf(j) >= 0 ? '✕' : '✔') + '</td>'; }).join('') + '<td></td></tr>';
+  R1.$$('#p2 button').forEach(function (b) { b.onclick = function () { F[b.dataset.k] = !F[b.dataset.k]; p2(b.dataset.k); }; }); if (foco) $('#p2 [data-k="' + foco + '"]').focus();
+  var n = Object.keys(F).filter(function (k) { return F[k]; }).length;
+  $('#p2x').textContent = !n ? 'Todas as linhas e colunas têm quantidade par de 1.' : li.length === 1 && co.length === 1 ? (n === 1 ? 'Linha ' + (li[0] + 1) + ' e coluna ' + (co[0] + 1) + ' falharam. O cruzamento aponta o bit errado, e o receptor corrige sozinho.' : '⚠ Uma linha e uma coluna falharam, mas há ' + n + ' erros. O receptor corrigiria o bit errado.') : li.length || co.length ? 'Erro detectado em ' + (li.length + co.length) + ' paridades, mas sem um cruzamento único. Não dá para corrigir.' : '⚠ ' + n + ' erros e nenhuma paridade falhou. O erro passou.';
+}
+$('#p2r').onclick = function () { F = {}; p2(); }; p2();
+})();
+  </script>
+</body>
+</html>

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Segmentar a AngelCorp com VLANs — Redes de Computadores I</title>
+  <meta name="description" content="Três setores, dois switches e um roteador, com os seus números. Prove o que passa e o que não passa.">
+  <link rel="icon" href="../index_files/logotipo.png">
+  <link rel="stylesheet" href="../css/basecoat.css">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/animacoes.css">
+  <script src="../js/tema.js"></script>
+  <link rel="stylesheet" href="../css/acessibilidade.css">
+  <link rel="stylesheet" href="../css/redes1.css">
+  <script src="../js/acessibilidade.js" defer></script>
+  <script src="../js/visao.js" defer></script>
+</head>
+<body>
+  <a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
+  <header class="futuristic-header" role="banner">
+    <div class="top-bar-flex">
+      <div class="brand-title"><span>🧩 Segmentar a AngelCorp com VLANs</span><span class="brand-badge">A2</span></div>
+      <div class="control-group" role="group" aria-label="Controles da página">
+        <a class="btn-icon" href="index.html" aria-label="Voltar para Práticas">← Voltar</a>
+        <button type="button" id="btn-som" class="btn-icon" aria-pressed="true" title="Ativar ou desativar o som"><span id="som-icone">🔊 Som ativo</span></button>
+        <div class="zoom-group" role="group" aria-label="Zoom">
+          <button type="button" id="zoom-menos" class="btn-icon" aria-label="Diminuir o zoom" title="Diminuir">−</button>
+          <button type="button" id="zoom-reset" class="btn-icon">🔍 100%</button>
+          <button type="button" id="zoom-mais" class="btn-icon" aria-label="Aumentar o zoom" title="Aumentar">+</button>
+        </div>
+        <button type="button" id="theme-toggle" class="btn-icon" aria-label="Alternar tema claro e escuro">🌓 Tema</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="anim-main" id="conteudo">
+    <nav class="anim-breadcrumb" aria-label="Você está em"><a href="../index.html">Início</a> › <a href="index.html">Práticas</a> › Segmentar a AngelCorp com VLANs</nav>
+    <div class="anim-titulo"><h2>A2 · Segmentar a AngelCorp com VLANs</h2><span class="quadradinhos" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></div>
+    <p><span class="selo e">A2</span><span class="selo">Encontro 16</span><span class="selo">Packet Tracer ou Bancada</span></p>
+    <p class="so-simples">🧩 Separe os setores. Teste quem fala com quem. Guarde o arquivo.</p>
+    <article class="aula-corpo">
+    <div class="decisao"><b>Missão</b>A AngelCorp pôs todo mundo na mesma rede, e um notebook de visitante já apareceu no financeiro. Separe os setores, ligue o que precisa ser ligado e prove que o resto está barrado.</div>
+<h3>Como a atividade funciona</h3>
+<ul>
+<li>Cada pessoa tem números de VLAN, sub-redes e portas próprios.</li>
+<li>Pode usar o Packet Tracer ou a <a href="https://angelitaaraujo.github.io/bancada/">Bancada</a>.</li>
+<li>A entrega é o arquivo do simulador mais um texto curto, no Moodle. Sem foto e sem celular.</li>
+<li>Conta para a nota: o plano, a rede funcionando, a prova negativa e a explicação do defeito.</li>
+</ul>
+    <section class="ac-card" id="matricula-caixa" aria-label="Matrícula"></section>
+    <section id="valores" hidden>
+<section class="ac-card"><h3>Seus valores</h3><div id="tv"></div><div id="tl"></div><p id="df" class="ac-explica"></p></section>
+    </section>
+<h3>Passo 1. Planejar (antes de abrir o simulador)</h3>
+<ol>
+<li>Escreva a tabela com VLAN, nome, sub-rede, gateway e portas de cada switch.</li>
+<li>O gateway é o <strong>primeiro</strong> endereço utilizável de cada sub-rede. Os PCs começam no décimo.</li>
+<li>Escreva quantos domínios de difusão existem hoje e quantos vão existir.</li>
+</ol>
+<h3>Passo 2. Montar</h3>
+<ol>
+<li>Dois switches ligados por um <strong>tronco</strong>, e um roteador ligado ao Switch 1 por outro tronco.</li>
+<li>Um PC de cada setor em cada switch: 6 PCs.</li>
+<li>As portas vão para a VLAN da sua tabela. As livres ficam desligadas.</li>
+<li>O tronco leva só as VLANs que você usa, com a nativa da sua tabela.</li>
+<li>No roteador, uma subinterface por VLAN.</li>
+</ol>
+<p>O <a href="../encontros/e16.html">encontro 16</a> tem os comandos e a tabela de defeitos.</p>
+<h3>Passo 3. Provar</h3>
+<p>Preencha com o que <strong>você previu</strong> e com o que <strong>aconteceu</strong>:</p>
+<div class="tab-rola"><table class="tab">
+<thead>
+<tr>
+<th>Teste</th>
+<th>Previsão</th>
+<th>Resultado</th>
+<th>Por quê</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mesma VLAN, mesmo switch</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Mesma VLAN, switches diferentes</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>VLANs diferentes, com o roteador</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>VLANs diferentes, sem o cabo do roteador</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Visitantes para o setor protegido, com a regra</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Para a última linha, crie no roteador uma lista de acesso que barre os visitantes para o setor protegido e <strong>deixe o resto passar</strong>. Modelo, com números de exemplo:</p>
+<pre tabindex="0"><code>access-list 110 deny ip 10.9.30.0 0.0.0.255 10.9.10.0 0.0.0.255
+access-list 110 permit ip any any
+interface gi0/0.30
+ ip access-group 110 in
+</code></pre>
+<h3>Passo 4. Causar e explicar um defeito</h3>
+<p>Aplique o defeito que saiu na sua tabela. Anote quais testes do Passo 3 mudam <strong>e quais não mudam</strong>. Depois conserte.</p>
+<h3>O que entregar</h3>
+<ul>
+<li>O arquivo do simulador, funcionando.</li>
+<li>O plano do Passo 1 e a tabela do Passo 3.</li>
+<li>A explicação do defeito, em 3 a 5 frases: o que parou, o que continuou e por quê.</li>
+<li>Resposta curta: se a empresa crescer para 10 switches, o que você mudaria neste desenho?</li>
+</ul>
+    <nav class="prox"><a href="../encontros/e16.html">← Texto do encontro 16</a></nav>
+    </article>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-container">
+      <p class="footer-brand">Redes de Computadores I · Profª Angelita Rettore de Araujo</p>
+      <p class="footer-pill">IFC Campus Videira</p>
+      <p class="footer-year">© 2027 · Bacharelado em Ciência da Computação</p>
+    </div>
+  </footer>
+  <script src="../js/icones.js"></script>
+  <script src="../js/redes1.js"></script>
+  <script src="../js/glossario.js"></script>
+  <script>
+(function () {
+'use strict';
+R1.atividade('A2', function (g, m) {
+  var b = g.int(2, 24) * 10, v = [b + g.int(1, 3), b + g.int(4, 6), b + g.int(7, 9)], o = g.int(16, 199), nm = g.mistura(['FINANCEIRO', 'VENDAS', 'SUPORTE', 'PROJETOS', 'RH']).slice(0, 2).concat('VISITANTES'), c1 = g.int(3, 6), c2 = g.int(3, 6), nat = g.int(900, 998);
+  R1.$('#tv').innerHTML = R1.tabela({ titulo: 'Setores', cols: ['Setor', 'VLAN', 'Sub-rede', 'Portas no Switch 1', 'Portas no Switch 2'], lin: nm.map(function (n, i) { var a = i * c1 + 1, z = i * c2 + 1; return [n, v[i], '10.' + o + '.' + v[i] + '.0/24', 'fa0/' + a + ' a fa0/' + (a + c1 - 1), 'fa0/' + z + ' a fa0/' + (z + c2 - 1)]; }) });
+  R1.$('#tl').innerHTML = R1.tabela({ titulo: 'Outros valores', cols: ['Item', 'Valor'], lin: [['VLAN nativa do tronco', nat], ['Setor protegido dos visitantes', nm[0]], ['Tronco entre os switches', 'gi0/1 nos dois'], ['Tronco até o roteador', 'gi0/2 do Switch 1']] });
+  R1.$('#df').textContent = 'Seu defeito do Passo 4: ' + g.de(['retire a VLAN ' + v[1] + ' da lista permitida do tronco entre os switches.', 'ponha o PC de ' + nm[1] + ' do Switch 2 numa porta da VLAN ' + v[0] + ', sem mudar o IP dele.', 'troque o tronco do Switch 2 (gi0/1) para modo de acesso na VLAN ' + v[0] + '.', 'apague o gateway padrão do PC de ' + nm[1] + ' do Switch 1.']);
+});
+})();
+  </script>
+</body>
+</html>

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wi-Fi 2: projeto, roaming e WPA3 — Redes de Computadores I</title>
+  <meta name="description" content="Quantos pontos de acesso, onde, em que canal, com que proteção?">
+  <link rel="icon" href="../index_files/logotipo.png">
+  <link rel="stylesheet" href="../css/basecoat.css">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/animacoes.css">
+  <script src="../js/tema.js"></script>
+  <link rel="stylesheet" href="../css/acessibilidade.css">
+  <link rel="stylesheet" href="../css/redes1.css">
+  <script src="../js/acessibilidade.js" defer></script>
+  <script src="../js/visao.js" defer></script>
+</head>
+<body>
+  <a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
+  <header class="futuristic-header" role="banner">
+    <div class="top-bar-flex">
+      <div class="brand-title"><span>🗼 Wi-Fi 2: projeto, roaming e WPA3</span><span class="brand-badge">E18</span></div>
+      <div class="control-group" role="group" aria-label="Controles da página">
+        <a class="btn-icon" href="index.html" aria-label="Voltar para Encontros">← Voltar</a>
+        <button type="button" id="btn-som" class="btn-icon" aria-pressed="true" title="Ativar ou desativar o som"><span id="som-icone">🔊 Som ativo</span></button>
+        <div class="zoom-group" role="group" aria-label="Zoom">
+          <button type="button" id="zoom-menos" class="btn-icon" aria-label="Diminuir o zoom" title="Diminuir">−</button>
+          <button type="button" id="zoom-reset" class="btn-icon">🔍 100%</button>
+          <button type="button" id="zoom-mais" class="btn-icon" aria-label="Aumentar o zoom" title="Aumentar">+</button>
+        </div>
+        <button type="button" id="theme-toggle" class="btn-icon" aria-label="Alternar tema claro e escuro">🌓 Tema</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="anim-main" id="conteudo">
+    <nav class="anim-breadcrumb" aria-label="Você está em"><a href="../index.html">Início</a> › <a href="index.html">Encontros</a> › Wi-Fi 2: projeto, roaming e WPA3</nav>
+    <div class="anim-titulo"><h2>Wi-Fi 2: projeto, roaming e WPA3</h2><span class="quadradinhos" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></div>
+    <p><span class="selo e">Encontro 18</span><span class="selo">Módulo 2 · Enlace: Ethernet, VLAN e Wi-Fi</span><span class="selo">Degrau: 2 Empresa</span></p>
+    <p class="so-simples">🗼 Mais pontos de acesso não é sempre melhor. O lugar, o canal e a senha importam mais.</p>
+    <article class="aula-corpo">
+    <div class="decisao"><b>Pergunta do encontro</b>Quantos pontos de acesso, onde, em que canal, com que proteção?</div>
+    <div class="caixa fato"><p class="tit">Ao final você consegue</p><ul><li>diferenciar BSS, ESS, SSID e BSSID</li><li>explicar como o cliente troca de ponto de acesso</li><li>calcular o sinal recebido com perdas</li><li>dimensionar pontos de acesso por cobertura e por capacidade</li><li>comparar WPA2, WPA3 e 802.1X</li></ul></div>
+<h3>Os nomes</h3>
+<div class="tab-rola"><table class="tab">
+<thead>
+<tr>
+<th>Sigla</th>
+<th>O que é</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BSS</td>
+<td>um AP e os clientes ligados a ele</td>
+</tr>
+<tr>
+<td>BSSID</td>
+<td>o MAC do rádio do AP</td>
+</tr>
+<tr>
+<td>SSID</td>
+<td>o nome da rede que aparece na lista</td>
+</tr>
+<tr>
+<td>ESS</td>
+<td>vários APs com o mesmo SSID, ligados por cabo, formando uma rede só</td>
+</tr>
+</tbody>
+</table></div>
+<p>O AP anuncia a rede em quadros <strong>beacon</strong>, uns 10 por segundo. O cliente ouve, ou pergunta (<em>probe</em>), escolhe um AP, <strong>autentica-se</strong> e <strong>associa-se</strong>. Só depois pede IP por DHCP.</p>
+<h3>Roaming: quem decide é o cliente</h3>
+<p>O notebook anda pelo corredor e o sinal cai. <strong>Ele</strong> decide quando trocar de AP. Se os APs estão na mesma VLAN, o IP continua o mesmo. O switch aprende o MAC na porta nova, pelo autoaprendizado do encontro 14.</p>
+<p>Alguns clientes insistem num AP distante (<em>sticky client</em>). Potência alta demais nos APs piora isso: o cliente ouve o AP, mas o AP não ouve o cliente. Os padrões 802.11k, v e r ajudam na troca e reduzem o tempo de autenticação.</p>
+<h3>Projetar por cobertura</h3>
+<div class="caixa conta"><p class="tit">🧮 Conta · Orçamento de sinal</p><p>Sinal recebido = potência do AP + ganho da antena − perda no caminho − perda das paredes.</p>
+<p>A perda no ar livre é 20·log₁₀(d) + 20·log₁₀(f) − 27,55, com d em metros e f em MHz.</p>
+<p>A 20 m, em 5.200 MHz: 26,0 + 74,3 − 27,55 = <strong>72,8 dB</strong>. Com AP de 20 dBm, antena de 3 dBi e uma parede de alvenaria (cerca de 12 dB nessa faixa): 20 + 3 − 72,8 − 12 = <strong>−61,8 dBm</strong>.</p>
+<p>Referência: <strong>−67 dBm</strong> ou melhor para voz e vídeo, −70 para navegar, abaixo de −80 quase nada funciona.</p></div>
+<div class="tab-rola"><table class="tab">
+<thead>
+<tr>
+<th>Obstáculo (valores típicos)</th>
+<th>2,4 GHz</th>
+<th>5 GHz</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Drywall</td>
+<td>3 dB</td>
+<td>4 dB</td>
+</tr>
+<tr>
+<td>Vidro comum</td>
+<td>2 a 3 dB</td>
+<td>3 a 6 dB</td>
+</tr>
+<tr>
+<td>Tijolo ou alvenaria</td>
+<td>6 a 8 dB</td>
+<td>10 a 15 dB</td>
+</tr>
+<tr>
+<td>Concreto</td>
+<td>12 a 15 dB</td>
+<td>20 a 25 dB</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Projetar por capacidade</h3>
+<p>Numa sala cheia, a cobertura sobra e o <strong>tempo de ar</strong> falta.</p>
+<div class="caixa conta"><p class="tit">🧮 Conta · Quantos APs para o auditório?</p><p>120 pessoas, 70% ativas ao mesmo tempo, 3 Mb/s cada: 120 × 0,7 × 3 = <strong>252 Mb/s</strong>.</p>
+<p>Cada rádio em 5 GHz com 40 MHz entrega, na prática, uns 200 Mb/s divididos entre muitos clientes. Planeje usar até 60% disso: 120 Mb/s. São 252 ÷ 120 = 2,1, ou seja, <strong>3 APs</strong>, em canais diferentes.</p>
+<p>Uma cobertura bem feita pediria só 1.</p></div>
+<p>Projete pelas duas contas e fique com a <strong>maior</strong>.</p>
+<h3>Proteger</h3>
+<div class="tab-rola"><table class="tab">
+<thead>
+<tr>
+<th>Modo</th>
+<th>Como funciona</th>
+<th>Usar?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Aberta</td>
+<td>sem cifra</td>
+<td>não. Se precisar, use OWE (<em>Enhanced Open</em>)</td>
+</tr>
+<tr>
+<td>WEP, WPA</td>
+<td>RC4, quebrados</td>
+<td>nunca</td>
+</tr>
+<tr>
+<td>WPA2-Pessoal</td>
+<td>senha única, aperto de mão de 4 vias, AES-CCMP</td>
+<td>aceitável, com senha longa</td>
+</tr>
+<tr>
+<td>WPA3-Pessoal</td>
+<td>SAE no lugar da senha direta, quadros de gestão protegidos</td>
+<td>sim</td>
+</tr>
+<tr>
+<td>WPA2/WPA3-Empresa</td>
+<td>802.1X com RADIUS: cada pessoa com a sua conta</td>
+<td>sim, em empresas</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>O que muda no WPA3?</strong> No WPA2-Pessoal, quem grava o aperto de mão testa senhas em casa, milhões por segundo. No <strong>SAE</strong>, cada tentativa exige conversar com o AP, e descobrir a senha depois não abre o tráfego antigo (<strong>sigilo futuro</strong>). O WPA3 também obriga a proteger os quadros de gestão, o que barra a desconexão forçada.</p>
+<div class="caixa seguranca"><p class="tit">🔒 Segurança · Gêmeo malvado</p><p>Um AP falso com o <strong>mesmo SSID</strong> e sinal mais forte atrai os clientes. Com senha única, o usuário não percebe a diferença. No modo Empresa, o servidor apresenta um <strong>certificado</strong>. Se o cliente estiver configurado para conferir, ele recusa o falso.</p>
+<p>Para visitantes: SSID próprio, VLAN própria, isolamento entre clientes e saída só para a Internet.</p></div>
+<h3>Atividade</h3>
+<a class="ver-anim" href="../praticas/a3.html"><span class="ic" aria-hidden="true">🗼</span><span><b>A3 · Projetar o Wi-Fi de um andar</b><small>Uma planta, paredes e pessoas só suas. Decida quantos pontos de acesso, onde e em que canal.</small></span></a>
+<div class="caixa decidir"><p class="tit">🏢 Decidir na AngelCorp · Antes de abrir a ferramenta</p><p>Marque na planta, no papel, onde você poria os APs e por quê. Depois compare com o mapa de calor. Onde você errou, foi por parede, por distância ou por quantidade de gente?</p></div>
+<div class="caixa aula"><p class="tit">🧪 Em aula · Para comparar com o celular</p><p>No 4G e no 5G, a <strong>antena manda</strong>: ela reserva tempo e frequência para cada aparelho e decide a troca de célula. No Wi-Fi, cada um disputa e o cliente decide. É a diferença entre pagar por uma faixa licenciada e dividir uma faixa livre.</p></div>
+<h3>Teste rápido</h3>
+<div class="quiz"><p class="q">O notebook troca de AP no mesmo SSID e na mesma VLAN. O que acontece com o IP?</p><button type="button" data-o="1" data-f="A sub-rede não mudou.">Continua o mesmo</button><button type="button" data-o="0" data-f="Só mudaria se a VLAN fosse outra.">Muda sempre</button><button type="button" data-o="0" data-f="O DHCP não precisa ser refeito.">Fica sem IP</button><p class="fb" role="status"></p></div>
+<div class="quiz"><p class="q">O auditório tem sinal ótimo e a rede é lenta quando enche. O que resolve?</p><button type="button" data-o="0" data-f="O sinal já é bom. O que falta é tempo de ar.">Aumentar a potência do AP</button><button type="button" data-o="1" data-f="Cada canal novo traz mais tempo de ar.">Mais APs, em canais diferentes</button><button type="button" data-o="0" data-f="Não muda a capacidade.">Trocar a senha</button><p class="fb" role="status"></p></div>
+<div class="quiz"><p class="q">Um funcionário saiu da empresa. Em qual modo basta desativar a conta dele?</p><button type="button" data-o="0" data-f="A senha é de todos: seria preciso trocar em cada aparelho.">WPA2-Pessoal</button><button type="button" data-o="0" data-f="A senha também é única.">WPA3-Pessoal</button><button type="button" data-o="1" data-f="Cada pessoa tem a própria credencial.">WPA3-Empresa</button><p class="fb" role="status"></p></div>
+    <div class="caixa fato"><p class="tit">📚 Para ler</p><p>Kurose e Ross, 8ª ed., seções 7.3 e 8.8. Kurose, seção 7.4, para a comparação com 4G e 5G.</p></div>
+    <nav class="prox" aria-label="Outros encontros"><a href="e17.html">← E17 · Wi-Fi 1: canal, disputa e quadro</a><span></span></nav>
+    </article>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-container">
+      <p class="footer-brand">Redes de Computadores I · Profª Angelita Rettore de Araujo</p>
+      <p class="footer-pill">IFC Campus Videira</p>
+      <p class="footer-year">© 2027 · Bacharelado em Ciência da Computação</p>
+    </div>
+  </footer>
+  <script src="../js/icones.js"></script>
+  <script src="../js/redes1.js"></script>
+  <script src="../js/glossario.js"></script>
+</body>
+</html>

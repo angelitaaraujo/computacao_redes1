@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Planejar canais Wi-Fi — Redes de Computadores I</title>
+  <meta name="description" content="Quatro pontos de acesso, poucos canais. Ache a combinação sem interferência.">
+  <link rel="icon" href="../index_files/logotipo.png">
+  <link rel="stylesheet" href="../css/basecoat.css">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/animacoes.css">
+  <script src="../js/tema.js"></script>
+  <link rel="stylesheet" href="../css/acessibilidade.css">
+  <link rel="stylesheet" href="../css/redes1.css">
+  <script src="../js/acessibilidade.js" defer></script>
+  <script src="../js/visao.js" defer></script>
+</head>
+<body>
+  <a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
+  <header class="futuristic-header" role="banner">
+    <div class="top-bar-flex">
+      <div class="brand-title"><span>📻 Planejar canais Wi-Fi</span><span class="brand-badge">E17 e E18</span></div>
+      <div class="control-group" role="group" aria-label="Controles da página">
+        <a class="btn-icon" href="index.html" aria-label="Voltar para Animações">← Voltar</a>
+        <button type="button" id="btn-som" class="btn-icon" aria-pressed="true" title="Ativar ou desativar o som"><span id="som-icone">🔊 Som ativo</span></button>
+        <div class="zoom-group" role="group" aria-label="Zoom">
+          <button type="button" id="zoom-menos" class="btn-icon" aria-label="Diminuir o zoom" title="Diminuir">−</button>
+          <button type="button" id="zoom-reset" class="btn-icon">🔍 100%</button>
+          <button type="button" id="zoom-mais" class="btn-icon" aria-label="Aumentar o zoom" title="Aumentar">+</button>
+        </div>
+        <button type="button" id="theme-toggle" class="btn-icon" aria-label="Alternar tema claro e escuro">🌓 Tema</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="anim-main" id="conteudo">
+    <nav class="anim-breadcrumb" aria-label="Você está em"><a href="../index.html">Início</a> › <a href="index.html">Animações</a> › Planejar canais Wi-Fi</nav>
+    <div class="anim-titulo"><h2>Planejar canais Wi-Fi</h2><span class="quadradinhos" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></div>
+    <p class="anim-sub">Escolha a faixa e o canal de cada ponto de acesso. O desenho mostra quem se atrapalha, e o espectro mostra por quê.</p>
+    <p class="so-simples">📻 Mude os canais até sumirem os avisos de interferência.</p>
+    <div class="pref-bar" role="group" aria-label="Preferências de leitura"><button type="button" class="pref-btn" id="pref-movimento" aria-pressed="false">✋ Sem movimento</button></div>
+    <details class="theory-details">
+      <summary class="theory-summary"><span>📖 Teoria em resumo</span><span class="seta" aria-hidden="true">▼</span></summary>
+      <div class="theory-grid">
+        <div class="theory-card"><strong>Sobreposição</strong>Em 2,4 GHz os canais estão a 5 MHz e ocupam 20. Canais com diferença menor que 5 se atrapalham.</div>
+        <div class="theory-card"><strong>Mesmo canal</strong>Os dois se ouvem e dividem o tempo de ar. É ruim, mas organizado.</div>
+        <div class="theory-card"><strong>Canal parcial</strong>Um vira ruído para o outro. Os quadros se perdem. É o pior caso.</div>
+        <div class="theory-card"><strong>Reuso</strong>APs distantes podem repetir o canal. A distância e a potência definem o quanto.</div>
+      </div>
+    </details>
+<section class="ac-card">
+<div class="ajustes"><label>Faixa<select id="f"><option value="2">2,4 GHz (20 MHz)</option><option value="5">5 GHz (20 MHz)</option><option value="80">5 GHz (80 MHz)</option></select></label><span id="cs" class="ajustes" style="margin:0"></span></div>
+<div class="rola" id="p"></div><p class="ac-explica" id="ex" aria-live="polite" style="min-height:4rem"></p><h3>Espectro</h3><div class="rola" id="e"></div><div id="tb"></div></section>
+    <nav class="prox" aria-label="Voltar ao texto"><a href="../encontros/e17.html">Texto do encontro 17</a> <a href="../encontros/e18.html">Texto do encontro 18</a></nav>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-container">
+      <p class="footer-brand">Redes de Computadores I · Profª Angelita Rettore de Araujo</p>
+      <p class="footer-pill">IFC Campus Videira</p>
+      <p class="footer-year">© 2027 · Bacharelado em Ciência da Computação</p>
+    </div>
+  </footer>
+  <script src="../js/icones.js"></script>
+  <script src="../js/redes1.js"></script>
+  <script>
+(function () {
+'use strict';
+var $ = R1.$, AP = [[130, 130], [370, 130], [610, 130], [370, 285]], VZ = [[0, 1], [1, 2], [0, 3], [1, 3], [2, 3]], CH = { 2: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13], 5: [36, 40, 44, 48, 149, 153, 157, 161], 80: [42, 155] }, cur = [6, 6, 6, 6], CL = ['la', 'lb', 'lc', 'ld'], TR = ['', '10 5', '3 4', '14 4 3 4'];
+function nivel(a, b) { var f = $('#f').value; if (a === b) return 1; return f === '2' && Math.abs(a - b) < 5 ? 2 : 0; }
+$('#cs').innerHTML = cur.map(function (v, i) { return '<label>AP ' + (i + 1) + '<select data-i="' + i + '"></select></label>'; }).join('');
+R1.$$('#cs select').forEach(function (s) { s.onchange = function () { cur[s.dataset.i] = +s.value; des(); }; });
+function lista() { var c = CH[$('#f').value]; cur = cur.map(function (x) { return c.indexOf(x) >= 0 ? x : c[0]; }); R1.$$('#cs select').forEach(function (s, i) { s.innerHTML = c.map(function (k) { return '<option' + (k === cur[i] ? ' selected' : '') + '>' + k + '</option>'; }).join(''); }); des(); }
+function des() {
+  var s = R1.quadro('#p', 740, 415, 'Planta com quatro pontos de acesso'), n1 = 0, n2 = 0, lin = [];
+  AP.forEach(function (a, i) { s.appendChild(R1.el('circle', { cx: a[0], cy: a[1], r: 122, class: CL[i], 'stroke-dasharray': TR[i], style: 'fill:currentColor;fill-opacity:.04' })); });
+  VZ.forEach(function (v) { var a = AP[v[0]], b = AP[v[1]], n = nivel(cur[v[0]], cur[v[1]]), mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2; if (n === 1) n1++; if (n === 2) n2++; lin.push(['AP ' + (v[0] + 1) + ' e AP ' + (v[1] + 1), cur[v[0]] + ' e ' + cur[v[1]], ['✔ sem conflito', '＝ dividem o tempo', '✕ um atrapalha o outro'][n]]); if (n) { s.appendChild(R1.el('line', { x1: a[0], y1: a[1], x2: b[0], y2: b[1], class: 'eixo', 'stroke-width': n === 2 ? 5 : 2, 'stroke-dasharray': n === 2 ? '4 5' : '' })); s.appendChild(R1.el('circle', { cx: mx, cy: my, r: 15, fill: '#fff', stroke: '#9a3412', 'stroke-width': 2 })); s.appendChild(R1.el('text', { x: mx, y: my + 6, 'text-anchor': 'middle', 'font-size': 17, 'font-weight': 700, style: 'fill:#9a3412' }, n === 2 ? '✕' : '=')); } });
+  AP.forEach(function (a, i) { s.appendChild(R1.el('rect', { x: a[0] - 44, y: a[1] - 22, width: 88, height: 44, rx: 8, fill: '#fff', stroke: '#315745', 'stroke-width': 2 })); s.appendChild(R1.el('text', { x: a[0], y: a[1] - 3, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 700, style: 'fill:#1e2421' }, 'AP ' + (i + 1))); s.appendChild(R1.el('text', { x: a[0], y: a[1] + 14, 'text-anchor': 'middle', 'font-size': 13, style: 'fill:#1e2421' }, 'canal ' + cur[i])); });
+  $('#ex').textContent = !n1 && !n2 ? '✔ Nenhum vizinho se atrapalha.' + ($('#f').value === '2' ? ' Em 2,4 GHz só três canais cabem lado a lado. Este plano repete um canal nos APs que não se alcançam.' : '') : n2 ? '✕ ' + n2 + ' par(es) com sobreposição parcial. É pior que o mesmo canal: um não entende o outro e vira ruído.' : '＝ ' + n1 + ' par(es) no mesmo canal. Eles se ouvem e esperam a vez: a vazão é dividida.' + ($('#f').value === '80' ? ' Com 80 MHz só há dois canais neste exemplo. Canal largo demais obriga a repetir.' : '');
+  $('#tb').innerHTML = R1.tabela({ titulo: 'Vizinhos', cols: ['Par', 'Canais', 'Situação'], lin: lin });
+  var f = $('#f').value, c = CH[f], W = 740, q = R1.quadro('#e', W, 170, 'Ocupação do espectro'), X = f === '2' ? function (k) { return 60 + (k + 1) * 44; } : function (k) { var fx = f === '80' ? { 42: 1, 155: 3 }[k] : 0; return f === '80' ? fx * 185 : 60 + c.indexOf(k) * 85; }, hw = f === '2' ? 88 : f === '80' ? 165 : 40;
+  q.appendChild(R1.el('line', { x1: 10, x2: W - 10, y1: 140, y2: 140, class: 'eixo' })); c.forEach(function (k) { q.appendChild(R1.el('text', { x: X(k), y: 160, 'text-anchor': 'middle', 'font-size': 13 }, k)); });
+  var alt = {}; cur.forEach(function (k, i) { var h = 100 - (alt[k] = (alt[k] || 0) + 1) * 13 + 13, x = X(k); q.appendChild(R1.el('path', { d: 'M' + (x - hw) + ' 140C' + (x - hw * 0.8) + ' ' + (140 - h * 1.3) + ' ' + (x + hw * 0.8) + ' ' + (140 - h * 1.3) + ' ' + (x + hw) + ' 140', class: CL[i], 'stroke-dasharray': TR[i] })); q.appendChild(R1.el('text', { x: x, y: 140 - h + 20 - 6, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700 }, 'AP ' + (i + 1))); });
+}
+$('#f').onchange = lista; lista();
+})();
+  </script>
+</body>
+</html>

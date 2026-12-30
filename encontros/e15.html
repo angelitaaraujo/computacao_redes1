@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VLAN, tronco e STP — Redes de Computadores I</title>
+  <meta name="description" content="Como separar o financeiro dos visitantes usando o mesmo switch e o mesmo cabo?">
+  <link rel="icon" href="../index_files/logotipo.png">
+  <link rel="stylesheet" href="../css/basecoat.css">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/animacoes.css">
+  <script src="../js/tema.js"></script>
+  <link rel="stylesheet" href="../css/acessibilidade.css">
+  <link rel="stylesheet" href="../css/redes1.css">
+  <script src="../js/acessibilidade.js" defer></script>
+  <script src="../js/visao.js" defer></script>
+</head>
+<body>
+  <a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
+  <header class="futuristic-header" role="banner">
+    <div class="top-bar-flex">
+      <div class="brand-title"><span>🧩 VLAN, tronco e STP</span><span class="brand-badge">E15</span></div>
+      <div class="control-group" role="group" aria-label="Controles da página">
+        <a class="btn-icon" href="index.html" aria-label="Voltar para Encontros">← Voltar</a>
+        <button type="button" id="btn-som" class="btn-icon" aria-pressed="true" title="Ativar ou desativar o som"><span id="som-icone">🔊 Som ativo</span></button>
+        <div class="zoom-group" role="group" aria-label="Zoom">
+          <button type="button" id="zoom-menos" class="btn-icon" aria-label="Diminuir o zoom" title="Diminuir">−</button>
+          <button type="button" id="zoom-reset" class="btn-icon">🔍 100%</button>
+          <button type="button" id="zoom-mais" class="btn-icon" aria-label="Aumentar o zoom" title="Aumentar">+</button>
+        </div>
+        <button type="button" id="theme-toggle" class="btn-icon" aria-label="Alternar tema claro e escuro">🌓 Tema</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="anim-main" id="conteudo">
+    <nav class="anim-breadcrumb" aria-label="Você está em"><a href="../index.html">Início</a> › <a href="index.html">Encontros</a> › VLAN, tronco e STP</nav>
+    <div class="anim-titulo"><h2>VLAN, tronco e STP</h2><span class="quadradinhos" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></div>
+    <p><span class="selo e">Encontro 15</span><span class="selo">Módulo 2 · Enlace: Ethernet, VLAN e Wi-Fi</span><span class="selo">Degrau: 2 Empresa</span></p>
+    <p class="so-simples">🧩 A VLAN divide um switch em vários switches de mentira. Um grupo não enxerga o outro.</p>
+    <article class="aula-corpo">
+    <div class="decisao"><b>Pergunta do encontro</b>Como separar o financeiro dos visitantes usando o mesmo switch e o mesmo cabo?</div>
+    <div class="caixa fato"><p class="tit">Ao final você consegue</p><ul><li>explicar o que uma VLAN isola</li><li>diferenciar porta de acesso e porta de tronco</li><li>ler a etiqueta 802.1Q</li><li>ligar VLANs por roteador ou switch de camada 3</li><li>explicar o laço de camada 2 e o papel do STP</li></ul></div>
+<h3>Ver primeiro</h3>
+<a class="ver-anim" href="../animacoes/vlan-trunk.html"><span class="ic" aria-hidden="true">🧩</span><span><b>VLAN e tronco 802.1Q</b><small>Envie entre VLANs, tire uma VLAN do tronco e veja onde a etiqueta entra e sai.</small></span></a>
+<a class="ver-anim" href="../animacoes/stp.html"><span class="ic" aria-hidden="true">🌳</span><span><b>Laço, tempestade e STP</b><small>Três cabos de reserva derrubam a rede. O STP desliga um e a salva.</small></span></a>
+<h3>O problema</h3>
+<p>Numa LAN única, a difusão chega a todos, qualquer visitante pode tentar ARP falso contra o financeiro, e mudar alguém de setor exige trocar o cabo de switch. Comprar um switch por setor sai caro e deixa portas sobrando.</p>
+<h3>VLAN: um switch, várias redes</h3>
+<p>Cada porta recebe um número de VLAN. O switch só encaminha entre portas <strong>da mesma VLAN</strong>, até a difusão. Na prática, cada VLAN é:</p>
+<ul>
+<li>um domínio de difusão;</li>
+<li>uma sub-rede IP;</li>
+<li>uma fronteira onde cabe uma regra de firewall.</li>
+</ul>
+<h4>Porta de acesso e porta de tronco</h4>
+<ul>
+<li><strong>Acesso:</strong> pertence a uma VLAN. O PC manda quadro comum e não sabe de nada.</li>
+<li><strong>Tronco (trunk):</strong> liga switches, ou um switch a um roteador, e carrega <strong>várias</strong> VLANs no mesmo cabo. Cada quadro leva uma etiqueta.</li>
+</ul>
+<h4>A etiqueta 802.1Q</h4>
+<p>São 4 bytes entre o MAC de origem e o tipo:</p>
+<div class="tab-rola"><table class="tab">
+<thead>
+<tr>
+<th>Campo</th>
+<th>Bits</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TPID</td>
+<td>16</td>
+<td><code>0x8100</code>, avisa que o quadro tem etiqueta</td>
+</tr>
+<tr>
+<td>PCP</td>
+<td>3</td>
+<td>prioridade de 0 a 7 (voz costuma usar 5)</td>
+</tr>
+<tr>
+<td>DEI</td>
+<td>1</td>
+<td>pode ser descartado antes, em congestionamento</td>
+</tr>
+<tr>
+<td>VID</td>
+<td>12</td>
+<td>número da VLAN</td>
+</tr>
+</tbody>
+</table></div>
+<div class="caixa conta"><p class="tit">🧮 Conta · Quantas VLANs?</p><p>2¹² = 4.096 valores. Os números 0 e 4.095 são reservados: sobram <strong>4.094</strong>. O quadro máximo passa de 1.518 para 1.522 bytes, e o CRC é recalculado.</p>
+<p>Para uma empresa, sobra. Para uma nuvem com milhares de clientes, falta. Por isso existe o <strong>VXLAN</strong>, com 24 bits (16 milhões) e quadros dentro de UDP.</p></div>
+<p>A <strong>VLAN nativa</strong> é a única que passa pelo tronco <strong>sem</strong> etiqueta. As duas pontas precisam concordar sobre qual é.</p>
+<h3>Falar entre VLANs</h3>
+<p>VLANs diferentes são redes diferentes. Precisam de <strong>camada 3</strong>:</p>
+<ul>
+<li><strong>Roteador numa porta de tronco</strong> (<em>router-on-a-stick</em>): uma subinterface por VLAN. Barato, mas o tráfego entra e sai pelo mesmo cabo.</li>
+<li><strong>Switch de camada 3:</strong> uma interface virtual por VLAN, em hardware. É o usual no núcleo.</li>
+</ul>
+<p>É nesse ponto que se decide <strong>quem fala com quem</strong>. VLAN sem regra no roteador separa a difusão, mas não protege nada.</p>
+<h3>Laços e STP</h3>
+<p>Um segundo cabo entre switches dá reserva, e cria um laço. O Ethernet não tem TTL. Uma difusão entra no laço e <strong>nunca mais sai</strong>: copia-se sem parar, até travar tudo. É a <strong>tempestade de difusão</strong>.</p>
+<p>O <strong>STP</strong> (802.1D) desliga portas até restar uma árvore:</p>
+<ol>
+<li>Elege a <strong>raiz</strong>: menor prioridade, com o menor MAC no desempate. A prioridade padrão é 32.768.</li>
+<li>Cada switch escolhe a porta de <strong>menor custo</strong> até a raiz. Custos clássicos: 100 Mb/s = 19, 1 Gb/s = 4, 10 Gb/s = 2.</li>
+<li>Em cada enlace, uma porta fica <strong>designada</strong>. As que sobram são <strong>bloqueadas</strong>.</li>
+<li>Se um enlace cai, a porta bloqueada assume.</li>
+</ol>
+<p>O STP original leva de 30 a 50 segundos para se recompor. O <strong>RSTP</strong> faz em poucos segundos ou menos.</p>
+<div class="caixa decidir"><p class="tit">🏢 Decidir na AngelCorp · Quem deve ser a raiz?</p><p>Se todos ficam na prioridade padrão, vence o menor MAC, que costuma ser o <strong>switch mais velho</strong>, no canto mais lento da rede. O tráfego todo passa por ele.</p>
+<p>Configure o switch do núcleo com a menor prioridade (por exemplo, 4.096) e o reserva com a segunda menor.</p></div>
+<h3>E no data center?</h3>
+<p>Bloquear enlace é jogar dinheiro fora quando há milhares de servidores. Usa-se topologia <strong>leaf-spine</strong>: cada switch de rack (<em>leaf</em>) liga-se a <strong>todos</strong> os de núcleo (<em>spine</em>). O tráfego se divide entre os caminhos de mesmo custo (<strong>ECMP</strong>), com roteamento de camada 3. Toda conversa entre racks tem o mesmo número de saltos.</p>
+<div class="caixa seguranca"><p class="tit">🔒 Segurança · Salto de VLAN</p><ul>
+<li><strong>Falso tronco:</strong> se a porta aceita negociar, o PC do atacante se apresenta como switch e recebe todas as VLANs.</li>
+<li><strong>Dupla etiqueta:</strong> um quadro com duas etiquetas. O primeiro switch tira a de fora, que é a nativa, e o segundo entrega pela de dentro.</li>
+</ul>
+<p><strong>Defesa:</strong> porta de usuário fixa em modo de acesso, negociação desligada, VLAN nativa sem uso, tronco com a <strong>lista de VLANs permitidas</strong>, portas livres desligadas numa VLAN sem saída. E <strong>BPDU guard</strong> para ninguém virar raiz do STP pela tomada.</p></div>
+<div class="caixa aula"><p class="tit">🧪 Em aula · No simulador</p><p>Na <a href="https://angelitaaraujo.github.io/bancada/">Bancada</a>, abra <strong>VLAN: duas redes virtuais</strong> e depois <strong>VLAN: roteador numa porta de tronco</strong>. Tire uma VLAN da lista permitida e veja quem para de falar.</p></div>
+<h3>Teste rápido</h3>
+<div class="quiz"><p class="q">Dois PCs no mesmo switch, em VLANs diferentes, sem roteador. Eles se falam?</p><button type="button" data-o="0" data-f="A VLAN faz o switch agir como dois.">Sim, estão no mesmo switch</button><button type="button" data-o="1" data-f="Sem camada 3, nem o ARP passa.">Não</button><button type="button" data-o="0" data-f="O quadro não cruza a VLAN de qualquer jeito.">Só se tiverem IPs da mesma rede</button><p class="fb" role="status"></p></div>
+<div class="quiz"><p class="q">Onde fica a etiqueta 802.1Q quando o quadro sai por uma porta de acesso?</p><button type="button" data-o="0" data-f="O PC comum não a espera.">Continua no quadro</button><button type="button" data-o="1" data-f="A etiqueta só existe nos troncos.">O switch retira</button><button type="button" data-o="0" data-f="Ela é da camada de enlace.">Vai para o cabeçalho IP</button><p class="fb" role="status"></p></div>
+<div class="quiz"><p class="q">Por que um laço de camada 2 é pior que um de camada 3?</p><button type="button" data-o="1" data-f="O IP tem TTL, e o pacote morre.">O quadro Ethernet não tem contador de saltos</button><button type="button" data-o="0" data-f="Ele é até mais rápido, o que piora.">O switch é mais lento</button><button type="button" data-o="0" data-f="Existe, por pouco tempo, e o TTL limita.">O laço de camada 3 não existe</button><p class="fb" role="status"></p></div>
+    <div class="caixa fato"><p class="tit">📚 Para ler</p><p>Kurose e Ross, 8ª ed., seções 6.4.4 e 6.6 (redes de data center).</p></div>
+    <nav class="prox" aria-label="Outros encontros"><a href="e14.html">← E14 · Ethernet e switches</a><a href="e16.html">E16 · Laboratório: rede segmentada →</a></nav>
+    </article>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-container">
+      <p class="footer-brand">Redes de Computadores I · Profª Angelita Rettore de Araujo</p>
+      <p class="footer-pill">IFC Campus Videira</p>
+      <p class="footer-year">© 2027 · Bacharelado em Ciência da Computação</p>
+    </div>
+  </footer>
+  <script src="../js/icones.js"></script>
+  <script src="../js/redes1.js"></script>
+  <script src="../js/glossario.js"></script>
+</body>
+</html>

@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Enlace: quadros e detecção de erros — Redes de Computadores I</title>
+  <meta name="description" content="Como a placa de rede sabe que um quadro chegou estragado?">
+  <link rel="icon" href="../index_files/logotipo.png">
+  <link rel="stylesheet" href="../css/basecoat.css">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/animacoes.css">
+  <script src="../js/tema.js"></script>
+  <link rel="stylesheet" href="../css/acessibilidade.css">
+  <link rel="stylesheet" href="../css/redes1.css">
+  <script src="../js/acessibilidade.js" defer></script>
+  <script src="../js/visao.js" defer></script>
+</head>
+<body>
+  <a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
+  <header class="futuristic-header" role="banner">
+    <div class="top-bar-flex">
+      <div class="brand-title"><span>🧮 Enlace: quadros e detecção de erros</span><span class="brand-badge">E11</span></div>
+      <div class="control-group" role="group" aria-label="Controles da página">
+        <a class="btn-icon" href="index.html" aria-label="Voltar para Encontros">← Voltar</a>
+        <button type="button" id="btn-som" class="btn-icon" aria-pressed="true" title="Ativar ou desativar o som"><span id="som-icone">🔊 Som ativo</span></button>
+        <div class="zoom-group" role="group" aria-label="Zoom">
+          <button type="button" id="zoom-menos" class="btn-icon" aria-label="Diminuir o zoom" title="Diminuir">−</button>
+          <button type="button" id="zoom-reset" class="btn-icon">🔍 100%</button>
+          <button type="button" id="zoom-mais" class="btn-icon" aria-label="Aumentar o zoom" title="Aumentar">+</button>
+        </div>
+        <button type="button" id="theme-toggle" class="btn-icon" aria-label="Alternar tema claro e escuro">🌓 Tema</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="anim-main" id="conteudo">
+    <nav class="anim-breadcrumb" aria-label="Você está em"><a href="../index.html">Início</a> › <a href="index.html">Encontros</a> › Enlace: quadros e detecção de erros</nav>
+    <div class="anim-titulo"><h2>Enlace: quadros e detecção de erros</h2><span class="quadradinhos" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></div>
+    <p><span class="selo e">Encontro 11</span><span class="selo">Módulo 2 · Enlace: Ethernet, VLAN e Wi-Fi</span><span class="selo">Degrau: 2 Empresa</span></p>
+    <p class="so-simples">🧮 Quem envia faz uma conta e manda o resultado junto. Quem recebe refaz a conta.</p>
+    <article class="aula-corpo">
+    <div class="decisao"><b>Pergunta do encontro</b>Como a placa de rede sabe que um quadro chegou estragado?</div>
+    <div class="caixa fato"><p class="tit">Ao final você consegue</p><ul><li>listar os serviços da camada de enlace</li><li>delimitar quadros com inserção de bits</li><li>aplicar paridade simples e dupla</li><li>calcular um CRC por divisão em módulo 2</li><li>dizer o que cada método detecta e corrige</li></ul></div>
+<h3>Ver primeiro</h3>
+<a class="ver-anim" href="../animacoes/crc.html"><span class="ic" aria-hidden="true">🧮</span><span><b>CRC e paridade em duas dimensões</b><small>Divida em módulo 2 passo a passo, estrague um bit e veja se o receptor percebe.</small></span></a>
+<h3>O que a camada de enlace faz</h3>
+<p>A camada física entrega bits. A camada de rede quer entregar pacotes de ponta a ponta. A camada de enlace fica no meio: leva um datagrama <strong>de um nó ao vizinho</strong>, por um enlace.</p>
+<div class="tab-rola"><table class="tab">
+<thead>
+<tr>
+<th>Serviço</th>
+<th>O que resolve</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Enquadramento</td>
+<td>onde começa e onde termina cada bloco de bits</td>
+</tr>
+<tr>
+<td>Endereçamento</td>
+<td>para qual placa, entre as que ouvem o meio, é o quadro</td>
+</tr>
+<tr>
+<td>Acesso ao meio</td>
+<td>quem pode falar agora num meio dividido</td>
+</tr>
+<tr>
+<td>Detecção de erros</td>
+<td>o quadro chegou igual ao que saiu?</td>
+</tr>
+<tr>
+<td>Entrega confiável no enlace</td>
+<td>reenviar aqui mesmo, sem esperar a origem (comum no Wi-Fi, raro no cabo)</td>
+</tr>
+<tr>
+<td>Controle de fluxo</td>
+<td>não atropelar um vizinho lento</td>
+</tr>
+</tbody>
+</table></div>
+<p>Quase tudo isso mora na <strong>placa de rede</strong>, em hardware. Por isso é rápido. O sistema operacional só entrega e recebe quadros.</p>
+<div class="caixa fato"><p class="tit">Mesmo pacote, quadros diferentes</p><p>Num caminho de casa até um servidor, o datagrama IP é o mesmo, mas o quadro muda a cada salto: 802.11 no Wi-Fi, GPON na fibra do provedor, Ethernet no data center. Cada enlace escolhe os seus serviços.</p></div>
+<h3>Enquadramento: onde começa o quadro?</h3>
+<ul>
+<li><strong>Contar bytes.</strong> O cabeçalho diz o tamanho. Um erro no contador desalinha tudo o que vem depois.</li>
+<li><strong>Bandeira com inserção de bits.</strong> O padrão <code>01111110</code> marca início e fim. Para o dado não imitar a bandeira, o emissor coloca um <code>0</code> depois de cinco <code>1</code> seguidos. O receptor retira.</li>
+<li><strong>Preâmbulo e silêncio.</strong> O Ethernet manda 7 bytes <code>10101010</code>, depois <code>10101011</code>, e deixa um intervalo entre quadros.</li>
+</ul>
+<div class="caixa conta"><p class="tit">🧮 Conta · Inserção de bits</p><p>Dado: <code>0111111101111101</code></p>
+<p>O emissor insere um 0 depois de cada grupo de cinco 1: <code>0 11111 0 11 0 11111 0 01</code></p>
+<p>No fio, sem a bandeira: <code>011111011011111001</code>. Foram 16 bits de dados e 2 bits inseridos.</p></div>
+<h3>Detecção de erros</h3>
+<p>A ideia é sempre a mesma: o emissor calcula alguns bits a mais (<strong>redundância</strong>) e o receptor confere. Nenhum método garante 100%. O que muda é a chance de um erro passar.</p>
+<h4>Paridade</h4>
+<ul>
+<li><strong>Um bit de paridade par</strong> deixa o total de 1 par. Detecta qualquer número <strong>ímpar</strong> de bits trocados. Dois bits trocados passam.</li>
+<li><strong>Paridade em duas dimensões</strong> calcula uma por linha e uma por coluna. Um único bit errado estraga uma linha e uma coluna: o cruzamento diz <strong>qual</strong> bit corrigir. É o começo da correção de erros no destino (FEC).</li>
+</ul>
+<h4>Soma de verificação (checksum)</h4>
+<p>Soma os dados em palavras de 16 bits, com o vai-um somado de volta, e guarda o complemento. É barata em software, por isso está no IPv4, no UDP e no TCP. É fraca: trocar duas palavras de lugar não muda a soma.</p>
+<div class="caixa conta"><p class="tit">🧮 Conta · Checksum de três palavras</p><p><code>C0A8 + 0001 + 8000 = 1 40A9</code>. O vai-um volta: <code>40A9 + 1 = 40AA</code>. O complemento é <code>BF55</code>.</p>
+<p>O receptor soma tudo, com o checksum: <code>40AA + BF55 = FFFF</code>. Deu tudo 1: nenhum erro detectado.</p></div>
+<h4>CRC</h4>
+<p>Trata os bits como um número e divide por um <strong>gerador</strong> combinado, em módulo 2: a subtração é um XOR, sem empréstimo. O <strong>resto</strong> da divisão vai no fim do quadro.</p>
+<ol>
+<li>O gerador G tem r + 1 bits. Acrescente r zeros ao dado D.</li>
+<li>Divida por G com XOR. O que sobrar, com r bits, é o CRC.</li>
+<li>Envie D seguido do CRC. O receptor divide tudo por G. Se o resto for zero, aceita.</li>
+</ol>
+<div class="caixa conta"><p class="tit">🧮 Conta · CRC à mão</p><p>D = <code>1101</code>, G = <code>1011</code> (r = 3). Divida <code>1101000</code>:</p>
+<pre tabindex="0"><code>1101000
+1011        XOR
+ 110000
+ 1011       XOR
+  11100
+  1011      XOR
+   1010
+   1011     XOR
+    001     resto = CRC
+</code></pre>
+<p>O quadro enviado é <code>1101001</code>.</p></div>
+<p>O Ethernet e o Wi-Fi usam CRC de 32 bits. Um CRC de r bits bem escolhido detecta <strong>toda rajada de até r bits</strong>. Rajadas maiores passam com chance perto de 1 em 2ʳ. Para r = 32, é cerca de 1 em 4,3 bilhões.</p>
+<div class="tab-rola"><table class="tab">
+<thead>
+<tr>
+<th>Método</th>
+<th>Bits extras</th>
+<th>Onde aparece</th>
+<th>Detecta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Paridade simples</td>
+<td>1</td>
+<td>memória, porta serial</td>
+<td>número ímpar de erros</td>
+</tr>
+<tr>
+<td>Paridade 2D</td>
+<td>linhas + colunas + 1</td>
+<td>exemplo didático de FEC</td>
+<td>corrige 1 bit</td>
+</tr>
+<tr>
+<td>Checksum</td>
+<td>16</td>
+<td>IPv4, UDP, TCP</td>
+<td>maioria dos erros comuns</td>
+</tr>
+<tr>
+<td>CRC-32</td>
+<td>32</td>
+<td>Ethernet, Wi-Fi</td>
+<td>toda rajada de até 32 bits</td>
+</tr>
+</tbody>
+</table></div>
+<p>O Ethernet <strong>descarta</strong> o quadro errado e não avisa ninguém. Quem percebe a falta é uma camada de cima, como o TCP.</p>
+<div class="caixa decidir"><p class="tit">🏢 Decidir na AngelCorp · Estudo de caso</p><p>Um link de rádio da AngelCorp perde 5% dos quadros por erro de bit. A fibra do mesmo caminho perde 1 em 1 bilhão.</p>
+<p>Em qual dos dois vale a pena reenviar <strong>no próprio enlace</strong>, e em qual isso só atrapalha? Justifique com o tempo que a origem levaria para perceber a perda.</p></div>
+<div class="caixa seguranca"><p class="tit">🔒 Segurança · CRC não protege contra gente</p><p>O CRC detecta <strong>acidente</strong>. Quem altera o quadro de propósito recalcula o CRC em um instante. O WEP, primeira proteção do Wi-Fi, usava CRC para integridade, e isso ajudou a quebrá-lo. Contra ataque, usa-se um código com <strong>chave secreta</strong> (MAC criptográfico, HMAC, assinatura).</p></div>
+<div class="caixa aula"><p class="tit">🧪 Em aula · Faça no caderno</p><p>Calcule o CRC de D = <code>101101</code> com G = <code>1101</code>. Depois confira na animação e inverta um bit para ver o receptor recusar.</p></div>
+<h3>Teste rápido</h3>
+<div class="quiz"><p class="q">Uma transmissão com um bit de paridade teve dois bits trocados. O que acontece?</p><button type="button" data-o="0" data-f="A paridade simples nunca corrige.">O receptor corrige</button><button type="button" data-o="0" data-f="Com dois erros, o total de 1 volta a ser par.">O receptor detecta</button><button type="button" data-o="1" data-f="A paridade simples só detecta número ímpar de erros.">O erro passa sem ser visto</button><p class="fb" role="status"></p></div>
+<div class="quiz"><p class="q">Um quadro Ethernet chega com CRC errado. O que o switch faz?</p><button type="button" data-o="0" data-f="O Ethernet não tem reenvio.">Pede reenvio ao vizinho</button><button type="button" data-o="1" data-f="Quem percebe a falta é uma camada superior.">Descarta sem avisar</button><button type="button" data-o="0" data-f="O CRC do Ethernet só é usado para detectar.">Corrige o bit</button><p class="fb" role="status"></p></div>
+<div class="quiz"><p class="q">O gerador tem 17 bits. Quantos bits tem o CRC?</p><button type="button" data-o="1" data-f="O resto tem sempre um bit a menos que o gerador.">16</button><button type="button" data-o="0" data-f="O resto é menor que o divisor.">17</button><button type="button" data-o="0" data-f="Seria com um gerador de 33 bits.">32</button><p class="fb" role="status"></p></div>
+    <div class="caixa fato"><p class="tit">📚 Para ler</p><p>Kurose e Ross, 8ª ed., seções 6.1 e 6.2. Tanenbaum, 6ª ed., seções 3.1 e 3.2.</p></div>
+    <nav class="prox" aria-label="Outros encontros"><a href="e10.html">← E10 · Laboratório da camada física</a><a href="e12.html">E12 · Acesso múltiplo: quem fala agora? →</a></nav>
+    </article>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-container">
+      <p class="footer-brand">Redes de Computadores I · Profª Angelita Rettore de Araujo</p>
+      <p class="footer-pill">IFC Campus Videira</p>
+      <p class="footer-year">© 2027 · Bacharelado em Ciência da Computação</p>
+    </div>
+  </footer>
+  <script src="../js/icones.js"></script>
+  <script src="../js/redes1.js"></script>
+  <script src="../js/glossario.js"></script>
+</body>
+</html>

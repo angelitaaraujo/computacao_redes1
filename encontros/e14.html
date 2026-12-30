@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ethernet e switches — Redes de Computadores I</title>
+  <meta name="description" content="Como o switch sabe em qual porta está cada máquina, se ninguém contou?">
+  <link rel="icon" href="../index_files/logotipo.png">
+  <link rel="stylesheet" href="../css/basecoat.css">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/animacoes.css">
+  <script src="../js/tema.js"></script>
+  <link rel="stylesheet" href="../css/acessibilidade.css">
+  <link rel="stylesheet" href="../css/redes1.css">
+  <script src="../js/acessibilidade.js" defer></script>
+  <script src="../js/visao.js" defer></script>
+</head>
+<body>
+  <a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
+  <header class="futuristic-header" role="banner">
+    <div class="top-bar-flex">
+      <div class="brand-title"><span>🔀 Ethernet e switches</span><span class="brand-badge">E14</span></div>
+      <div class="control-group" role="group" aria-label="Controles da página">
+        <a class="btn-icon" href="index.html" aria-label="Voltar para Encontros">← Voltar</a>
+        <button type="button" id="btn-som" class="btn-icon" aria-pressed="true" title="Ativar ou desativar o som"><span id="som-icone">🔊 Som ativo</span></button>
+        <div class="zoom-group" role="group" aria-label="Zoom">
+          <button type="button" id="zoom-menos" class="btn-icon" aria-label="Diminuir o zoom" title="Diminuir">−</button>
+          <button type="button" id="zoom-reset" class="btn-icon">🔍 100%</button>
+          <button type="button" id="zoom-mais" class="btn-icon" aria-label="Aumentar o zoom" title="Aumentar">+</button>
+        </div>
+        <button type="button" id="theme-toggle" class="btn-icon" aria-label="Alternar tema claro e escuro">🌓 Tema</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="anim-main" id="conteudo">
+    <nav class="anim-breadcrumb" aria-label="Você está em"><a href="../index.html">Início</a> › <a href="index.html">Encontros</a> › Ethernet e switches</nav>
+    <div class="anim-titulo"><h2>Ethernet e switches</h2><span class="quadradinhos" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></div>
+    <p><span class="selo e">Encontro 14</span><span class="selo">Módulo 2 · Enlace: Ethernet, VLAN e Wi-Fi</span><span class="selo">Degrau: 2 Empresa</span></p>
+    <p class="so-simples">🔀 O switch olha de quem veio cada quadro e anota a porta. Assim ele aprende.</p>
+    <article class="aula-corpo">
+    <div class="decisao"><b>Pergunta do encontro</b>Como o switch sabe em qual porta está cada máquina, se ninguém contou?</div>
+    <div class="caixa fato"><p class="tit">Ao final você consegue</p><ul><li>identificar os campos do quadro Ethernet</li><li>calcular o rendimento máximo do Ethernet</li><li>executar o autoaprendizado de um switch</li><li>separar domínio de colisão e domínio de difusão</li><li>comparar switch e roteador</li></ul></div>
+<h3>Ver primeiro</h3>
+<a class="ver-anim" href="../animacoes/switch-aprende.html"><span class="ic" aria-hidden="true">🔀</span><span><b>O switch aprende sozinho</b><small>Escolha quem envia e para quem. Preveja as portas e veja a tabela se encher.</small></span></a>
+<h3>O quadro Ethernet</h3>
+<div class="tab-rola"><table class="tab">
+<thead>
+<tr>
+<th>Campo</th>
+<th>Bytes</th>
+<th>Para que serve</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Preâmbulo e início</td>
+<td>8</td>
+<td>acertar o relógio do receptor</td>
+</tr>
+<tr>
+<td>MAC de destino</td>
+<td>6</td>
+<td>quem deve receber</td>
+</tr>
+<tr>
+<td>MAC de origem</td>
+<td>6</td>
+<td>quem enviou, e é com ele que o switch aprende</td>
+</tr>
+<tr>
+<td>Tipo (EtherType)</td>
+<td>2</td>
+<td>o que vem dentro: <code>0800</code> IPv4, <code>86DD</code> IPv6, <code>0806</code> ARP</td>
+</tr>
+<tr>
+<td>Dados</td>
+<td>46 a 1.500</td>
+<td>o datagrama, com enchimento se for curto</td>
+</tr>
+<tr>
+<td>FCS (CRC-32)</td>
+<td>4</td>
+<td>detectar erros</td>
+</tr>
+</tbody>
+</table></div>
+<p>O <strong>MTU</strong> do Ethernet é 1.500 bytes: o maior datagrama que cabe. O quadro vai de 64 a 1.518 bytes. Entre quadros há 12 bytes de silêncio.</p>
+<p>O serviço é <strong>sem conexão</strong> e <strong>não confiável</strong>: não há aperto de mão nem confirmação.</p>
+<div class="caixa conta"><p class="tit">🧮 Conta · Quanto sobra para os dados?</p><p>Quadro cheio no fio: 8 + 14 + 1.500 + 4 + 12 = 1.538 bytes. Dentro dos 1.500 vão 20 do IP e 20 do TCP: sobram 1.460.</p>
+<p>Rendimento = 1.460 ÷ 1.538 = <strong>94,9%</strong>. Em 1 Gb/s, o melhor teste possível dá cerca de <strong>949 Mb/s</strong>. Quem mede 940 está com a rede perfeita.</p>
+<p>Com quadros mínimos: 64 + 8 + 12 = 84 bytes = 672 bits. São 10⁹ ÷ 672 = <strong>1,49 milhão de quadros por segundo</strong> em 1 Gb/s.</p></div>
+<h3>Switch: aprender, filtrar, encaminhar</h3>
+<p>A <strong>tabela de comutação</strong> guarda MAC, porta e hora. Ela começa vazia. Para cada quadro que chega:</p>
+<ol>
+<li><strong>Aprende:</strong> anota o MAC de <strong>origem</strong> na porta de entrada.</li>
+<li>Procura o MAC de <strong>destino</strong>:
+   - achou, em outra porta: <strong>encaminha</strong> só para ela;
+   - achou, na mesma porta de entrada: <strong>filtra</strong> (descarta);
+   - não achou, ou é difusão: <strong>inunda</strong> todas as outras portas.</li>
+<li><strong>Esquece</strong> o que não vê há algum tempo (5 minutos é o comum).</li>
+</ol>
+<p>Ninguém configura isso. O switch é <em>plug and play</em>, e os PCs nem sabem que ele existe.</p>
+<h3>Domínios</h3>
+<div class="tab-rola"><table class="tab">
+<thead>
+<tr>
+<th>Equipamento</th>
+<th>Separa colisão?</th>
+<th>Separa difusão?</th>
+<th>Olha até a camada</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hub</td>
+<td>não</td>
+<td>não</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Switch</td>
+<td>sim, por porta</td>
+<td>não</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Switch com VLANs</td>
+<td>sim</td>
+<td>sim, por VLAN</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Roteador</td>
+<td>sim</td>
+<td>sim, por interface</td>
+<td>3</td>
+</tr>
+</tbody>
+</table></div>
+<div class="caixa conta"><p class="tit">🧮 Conta · Difusão demais</p><p>Uma rede tem 600 máquinas. Cada uma gera em média 2 quadros de difusão por segundo (ARP, descoberta de impressora, compartilhamentos). <strong>Toda</strong> máquina recebe e processa cerca de 1.200 por segundo. Dividida em 6 redes de 100, cada uma vê 200.</p></div>
+<h3>Switch ou roteador?</h3>
+<div class="tab-rola"><table class="tab">
+<thead>
+<tr>
+<th></th>
+<th>Switch</th>
+<th>Roteador</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tabela com</td>
+<td>MACs, um por máquina</td>
+<td>prefixos, um por rede</td>
+</tr>
+<tr>
+<td>Como preenche</td>
+<td>aprendendo sozinho</td>
+<td>configuração ou protocolo de roteamento</td>
+</tr>
+<tr>
+<td>Laço na topologia</td>
+<td>precisa do STP</td>
+<td>o TTL limita o estrago</td>
+</tr>
+<tr>
+<td>Isola difusão</td>
+<td>não</td>
+<td>sim</td>
+</tr>
+<tr>
+<td>Configuração</td>
+<td>nenhuma</td>
+<td>endereços e rotas</td>
+</tr>
+</tbody>
+</table></div>
+<p>Um <strong>switch de camada 3</strong> faz os dois trabalhos em hardware. É comum no núcleo de redes de empresa.</p>
+<div class="caixa decidir"><p class="tit">🏢 Decidir na AngelCorp · Estudo de caso</p><p>A AngelCorp tem 40 pessoas e um switch de 48 portas. Vai crescer para 150 pessoas em 3 andares.</p>
+<p>Desenhem duas soluções: tudo numa rede só, ou uma rede por andar com roteador no centro. Comparem difusão, custo, cabo entre andares e o que cai se um equipamento falhar.</p></div>
+<div class="caixa seguranca"><p class="tit">🔒 Segurança · Inundar a tabela</p><p>A tabela tem tamanho fixo. Um programa que envia milhares de quadros com MACs de origem falsos <strong>enche a tabela</strong>. O switch passa a inundar tudo, e o atacante ouve o tráfego dos outros.</p>
+<p><strong>Defesa:</strong> <em>port security</em>, que limita quantos MACs cada porta aprende e desliga a porta que passar do limite. Melhor ainda é o <strong>802.1X</strong>, que só libera a porta depois de autenticar o usuário.</p></div>
+<div class="caixa aula"><p class="tit">🧪 Em aula · No simulador</p><p>Na <a href="https://angelitaaraujo.github.io/bancada/">Bancada</a>, abra <strong>Switch aprendendo os MACs</strong>. Antes de cada envio, escreva em quais portas o quadro vai sair. Depois confira.</p></div>
+<h3>Teste rápido</h3>
+<div class="quiz"><p class="q">O switch recebe na porta 2 um quadro para um MAC que ele aprendeu na porta 2. O que faz?</p><button type="button" data-o="0" data-f="O destino é conhecido.">Inunda</button><button type="button" data-o="1" data-f="O destino já ouviu, está do mesmo lado.">Descarta</button><button type="button" data-o="0" data-f="Um switch nunca devolve pela porta de entrada.">Devolve pela porta 2</button><p class="fb" role="status"></p></div>
+<div class="quiz"><p class="q">Com qual campo o switch aprende?</p><button type="button" data-o="0" data-f="Ele usa o destino para encaminhar.">MAC de destino</button><button type="button" data-o="1" data-f="A origem prova que aquela máquina está naquela porta.">MAC de origem</button><button type="button" data-o="0" data-f="O switch de camada 2 não lê o IP.">IP de origem</button><p class="fb" role="status"></p></div>
+<div class="quiz"><p class="q">Um switch de 24 portas sem VLAN, todas em uso. Quantos domínios de colisão e de difusão?</p><button type="button" data-o="0" data-f="Está trocado.">1 e 24</button><button type="button" data-o="1" data-f="Cada porta separa colisão, e a difusão vai para todas.">24 e 1</button><button type="button" data-o="0" data-f="Para isso seria preciso uma VLAN por porta.">24 e 24</button><p class="fb" role="status"></p></div>
+    <div class="caixa fato"><p class="tit">📚 Para ler</p><p>Kurose e Ross, 8ª ed., seções 6.4.2 e 6.4.3.</p></div>
+    <nav class="prox" aria-label="Outros encontros"><a href="e13.html">← E13 · Endereço MAC e ARP</a><a href="e15.html">E15 · VLAN, tronco e STP →</a></nav>
+    </article>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-container">
+      <p class="footer-brand">Redes de Computadores I · Profª Angelita Rettore de Araujo</p>
+      <p class="footer-pill">IFC Campus Videira</p>
+      <p class="footer-year">© 2027 · Bacharelado em Ciência da Computação</p>
+    </div>
+  </footer>
+  <script src="../js/icones.js"></script>
+  <script src="../js/redes1.js"></script>
+  <script src="../js/glossario.js"></script>
+</body>
+</html>

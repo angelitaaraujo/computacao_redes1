@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSMA/CA e o terminal escondido — Redes de Computadores I</title>
+  <meta name="description" content="DIFS, recuo, SIFS e ACK numa linha do tempo. E o que muda com RTS/CTS.">
+  <link rel="icon" href="../index_files/logotipo.png">
+  <link rel="stylesheet" href="../css/basecoat.css">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/animacoes.css">
+  <script src="../js/tema.js"></script>
+  <link rel="stylesheet" href="../css/acessibilidade.css">
+  <link rel="stylesheet" href="../css/redes1.css">
+  <script src="../js/acessibilidade.js" defer></script>
+  <script src="../js/visao.js" defer></script>
+</head>
+<body>
+  <a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
+  <header class="futuristic-header" role="banner">
+    <div class="top-bar-flex">
+      <div class="brand-title"><span>📶 CSMA/CA e o terminal escondido</span><span class="brand-badge">E17</span></div>
+      <div class="control-group" role="group" aria-label="Controles da página">
+        <a class="btn-icon" href="index.html" aria-label="Voltar para Animações">← Voltar</a>
+        <button type="button" id="btn-som" class="btn-icon" aria-pressed="true" title="Ativar ou desativar o som"><span id="som-icone">🔊 Som ativo</span></button>
+        <div class="zoom-group" role="group" aria-label="Zoom">
+          <button type="button" id="zoom-menos" class="btn-icon" aria-label="Diminuir o zoom" title="Diminuir">−</button>
+          <button type="button" id="zoom-reset" class="btn-icon">🔍 100%</button>
+          <button type="button" id="zoom-mais" class="btn-icon" aria-label="Aumentar o zoom" title="Aumentar">+</button>
+        </div>
+        <button type="button" id="theme-toggle" class="btn-icon" aria-label="Alternar tema claro e escuro">🌓 Tema</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="anim-main" id="conteudo">
+    <nav class="anim-breadcrumb" aria-label="Você está em"><a href="../index.html">Início</a> › <a href="index.html">Animações</a> › CSMA/CA e o terminal escondido</nav>
+    <div class="anim-titulo"><h2>CSMA/CA e o terminal escondido</h2><span class="quadradinhos" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></div>
+    <p class="anim-sub">Escolha uma situação e avance. Cada linha é uma estação. Os blocos mostram quem está no ar.</p>
+    <p class="so-simples">📶 Escute, espere um tempo sorteado e só então fale. Depois espere o OK.</p>
+    <div class="pref-bar" role="group" aria-label="Preferências de leitura"><button type="button" class="pref-btn" id="pref-movimento" aria-pressed="false">✋ Sem movimento</button></div>
+    <details class="theory-details">
+      <summary class="theory-summary"><span>📖 Teoria em resumo</span><span class="seta" aria-hidden="true">▼</span></summary>
+      <div class="theory-grid">
+        <div class="theory-card"><strong>DIFS</strong>Espera obrigatória com o canal livre, antes do recuo.</div>
+        <div class="theory-card"><strong>Recuo</strong>Contador sorteado. Só anda com o canal livre e congela se alguém fala.</div>
+        <div class="theory-card"><strong>SIFS</strong>Espera curta antes do ACK e do CTS. Por ser menor, ninguém entra na frente.</div>
+        <div class="theory-card"><strong>NAV</strong>Tempo de silêncio anunciado no RTS e no CTS. Quem ouve, espera.</div>
+      </div>
+    </details>
+<section class="ac-card">
+<div class="ajustes"><label>Situação<select id="k"><option value="0">Uma estação só</option><option value="1">Duas disputam: o recuo congela</option><option value="2">Terminal escondido: colisão no AP</option><option value="3">Terminal escondido com RTS/CTS</option></select></label></div>
+<p id="mapa"></p><div class="rola" id="t"></div><div id="ctl"></div><p class="ac-explica" id="ex" aria-live="polite" style="min-height:5rem"></p></section>
+<section class="ac-card"><h3>Quanto sobra para os dados?</h3><div class="ajustes"><label>Tamanho do quadro: <span id="lo"></span><input type="range" id="l" min="50" max="1500" step="50" value="1500"></label><label>Taxa do rádio<select id="r"><option value="6">6 Mb/s</option><option value="24">24 Mb/s</option><option value="54" selected>54 Mb/s</option></select></label></div><div id="ns"></div><p class="ac-dica">Tempos do 802.11a: DIFS 34 µs, slot 9 µs, recuo médio de 7,5 slots, SIFS 16 µs. Não inclui colisões.</p></section>
+    <nav class="prox" aria-label="Voltar ao texto"><a href="../encontros/e17.html">Texto do encontro 17</a></nav>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-container">
+      <p class="footer-brand">Redes de Computadores I · Profª Angelita Rettore de Araujo</p>
+      <p class="footer-pill">IFC Campus Videira</p>
+      <p class="footer-year">© 2027 · Bacharelado em Ciência da Computação</p>
+    </div>
+  </footer>
+  <script src="../js/icones.js"></script>
+  <script src="../js/redes1.js"></script>
+  <script>
+(function () {
+'use strict';
+var $ = R1.$, ST = ['A', 'AP', 'C'];
+/* bloco: [linha, inicio, duracao, rotulo, tipo] tipo: e espera, b recuo, d dado, c controle, k ack, x colisao, n nav */
+var C = [
+  { m: 'A e C ouvem o AP e ouvem uma à outra. Só A tem dados.', p: [
+    { b: [[0, 0, 8, 'DIFS', 'e']], x: 'A tem um quadro. O canal está livre. Ela espera um DIFS inteiro.' },
+    { b: [[0, 8, 12, 'recuo 3', 'b']], x: 'Sorteia um recuo, aqui 3 slots, e conta até zero com o canal livre.' },
+    { b: [[0, 20, 40, 'DADOS', 'd']], x: 'Transmite o quadro inteiro. Não dá para ouvir uma colisão enquanto fala.' },
+    { b: [[1, 60, 4, 'S', 'e'], [1, 64, 12, 'ACK', 'k']], x: 'O AP confere o CRC, espera um SIFS (S) e confirma com ACK. Só agora A sabe que deu certo.' }] },
+  { m: 'A e C se ouvem. As duas têm dados.', p: [
+    { b: [[0, 0, 8, 'DIFS', 'e'], [2, 0, 8, 'DIFS', 'e']], x: 'As duas esperam o DIFS juntas. Se transmitissem agora, colidiriam.' },
+    { b: [[0, 8, 8, 'recuo 2', 'b'], [2, 8, 8, '5 → 3', 'b']], x: 'A sorteou 2 e C sorteou 5. As duas contam juntas. A chega a zero primeiro.' },
+    { b: [[0, 16, 26, 'DADOS', 'd'], [2, 16, 26, 'congelado em 3', 'n']], x: 'A transmite. C ouve o canal ocupado e congela o contador em 3.' },
+    { b: [[1, 42, 4, 'S', 'e'], [1, 46, 10, 'ACK', 'k'], [2, 42, 14, 'espera', 'n']], x: 'O AP confirma para A. O SIFS é curto, então C não consegue entrar antes do ACK.' },
+    { b: [[2, 56, 8, 'DIFS', 'e'], [2, 64, 10, '3 → 0', 'b']], x: 'Novo DIFS. C retoma de onde parou, em 3. Quem esperou mais tem vantagem.' },
+    { b: [[2, 74, 18, 'DADOS', 'd'], [1, 92, 3, '', 'e'], [1, 95, 5, 'ACK', 'k']], x: 'C transmite e recebe o ACK. Nenhuma colisão.' }] },
+  { m: 'A e C ouvem o AP, mas há uma parede entre as duas: uma não ouve a outra.', p: [
+    { b: [[0, 0, 8, 'DIFS', 'e'], [0, 8, 8, 'recuo', 'b']], x: 'A espera e começa a contar.' },
+    { b: [[0, 16, 44, 'DADOS', 'd']], x: 'A começa a transmitir. O AP ouve. C não ouve nada.' },
+    { b: [[2, 20, 8, 'DIFS', 'e'], [2, 28, 6, 'recuo', 'b'], [2, 34, 40, 'DADOS', 'd']], x: 'Para C, o canal parece livre. Ela também transmite.' },
+    { b: [[1, 34, 26, '✕ colisão', 'x']], x: 'No AP os dois sinais se somam. Os dois quadros se perdem. A e C não percebem nada enquanto falam.' },
+    { b: [[0, 60, 24, 'sem ACK', 'n'], [2, 74, 24, 'sem ACK', 'n']], x: 'Nenhum ACK chega. As duas dobram o intervalo de sorteio e tentam de novo. Todo o tempo do quadro grande foi perdido.' }] },
+  { m: 'A mesma parede, agora com pedido de vez.', p: [
+    { b: [[0, 0, 8, 'DIFS', 'e'], [0, 8, 6, 'recuo', 'b'], [0, 14, 8, 'RTS', 'c']], x: 'A envia um RTS, um pedido curto que diz quanto tempo vai precisar. C não ouve o RTS.' },
+    { b: [[1, 22, 3, '', 'e'], [1, 25, 8, 'CTS', 'c']], x: 'O AP responde com CTS. Este C ouve, porque ouve o AP.' },
+    { b: [[2, 33, 55, 'NAV: silêncio', 'n']], x: 'O CTS traz a duração. C marca o NAV e fica quieta, mesmo sem ouvir A.' },
+    { b: [[0, 36, 38, 'DADOS', 'd']], x: 'A transmite sem disputa.' },
+    { b: [[1, 74, 3, '', 'e'], [1, 77, 11, 'ACK', 'k']], x: 'O ACK chega. Se dois RTS colidissem, o prejuízo seria pequeno. Em troca, gastou-se tempo com RTS e CTS.' }] }];
+var F = { e: ['fc', 0.35], b: ['fb2', 0.55], d: ['fa', 0.9], c: ['fd', 0.75], k: ['fb2', 0.95], n: ['', 1], x: ['', 1] };
+function muda() {
+  var c = C[+$('#k').value]; $('#mapa').textContent = c.m;
+  R1.passos('#ctl', { n: c.p.length, ver: function (i) {
+    var W = 900, L = 60, u = 8.2, s = R1.quadro('#t', W, 250, 'Linha do tempo de A, AP e C');
+    s.innerHTML += '<defs><pattern id="hz" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#fff"/><rect width="4" height="8" fill="#c2410c"/></pattern></defs>';
+    ST.forEach(function (n, k) { s.appendChild(R1.el('text', { x: 14, y: k * 74 + 50, 'font-size': 17, 'font-weight': 700 }, n)); s.appendChild(R1.el('line', { x1: L, x2: W - 10, y1: k * 74 + 66, y2: k * 74 + 66, class: 'eixo' })); });
+    c.p.slice(0, i + 1).forEach(function (p, j) { p.b.forEach(function (b) { var x = L + b[1] * u, w = b[2] * u - 2, y = b[0] * 74 + 24, a = { x: x, y: y, width: w, height: 42 }; if (b[4] === 'x') { a.fill = 'url(#hz)'; a.stroke = '#9a3412'; } else if (b[4] === 'n') { a.fill = 'none'; a.stroke = 'currentColor'; a['stroke-dasharray'] = '5 4'; } else { a.class = F[b[4]][0]; a.opacity = F[b[4]][1]; } if (j === i && b[4] !== 'n') { a.stroke = 'currentColor'; a['stroke-width'] = 2.5; } s.appendChild(R1.el('rect', a)); s.appendChild(R1.el('text', { x: x + w / 2, y: y + 26, 'text-anchor': 'middle', 'font-size': w < 45 ? 11 : 14, 'font-weight': 700, style: b[4] === 'n' ? '' : 'fill:#111;paint-order:stroke;stroke:#fff;stroke-width:3.5px' }, b[3])); }); });
+    s.appendChild(R1.el('text', { x: L, y: 244, 'font-size': 12 }, 'tempo →  (fora de escala)')); $('#ex').textContent = c.p[i].x; } });
+}
+$('#k').onchange = muda; muda();
+function ef() { var L = +$('#l').value, R = +$('#r').value, sim = function (B, r) { return 20 + 4 * Math.ceil((22 + 8 * B) / (4 * r)); }, d = sim(L + 36, R), a = sim(14, Math.min(24, R)), T = 34 + 67.5 + d + 16 + a, v = L * 8 / T; $('#lo').textContent = R1.n(L) + ' bytes'; R1.nums('#ns', [['Quadro no ar', R1.n(d) + ' µs'], ['Esperas e ACK', R1.n(T - d, 1) + ' µs'], ['Vazão útil', R1.n(v, 1) + ' Mb/s', 1], ['Aproveitamento', R1.n(v / R * 100, 0) + '%']]); }
+$('#l').oninput = ef; $('#r').onchange = ef; ef();
+})();
+  </script>
+</body>
+</html>

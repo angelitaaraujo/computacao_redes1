@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ALOHA e CSMA: a disputa pelo canal — Redes de Computadores I</title>
+  <meta name="description" content="Mude quantos querem falar e veja o canal ir de vazio a engarrafado.">
+  <link rel="icon" href="../index_files/logotipo.png">
+  <link rel="stylesheet" href="../css/basecoat.css">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/animacoes.css">
+  <script src="../js/tema.js"></script>
+  <link rel="stylesheet" href="../css/acessibilidade.css">
+  <link rel="stylesheet" href="../css/redes1.css">
+  <script src="../js/acessibilidade.js" defer></script>
+  <script src="../js/visao.js" defer></script>
+</head>
+<body>
+  <a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
+  <header class="futuristic-header" role="banner">
+    <div class="top-bar-flex">
+      <div class="brand-title"><span>🗣️ ALOHA e CSMA: a disputa pelo canal</span><span class="brand-badge">E12</span></div>
+      <div class="control-group" role="group" aria-label="Controles da página">
+        <a class="btn-icon" href="index.html" aria-label="Voltar para Animações">← Voltar</a>
+        <button type="button" id="btn-som" class="btn-icon" aria-pressed="true" title="Ativar ou desativar o som"><span id="som-icone">🔊 Som ativo</span></button>
+        <div class="zoom-group" role="group" aria-label="Zoom">
+          <button type="button" id="zoom-menos" class="btn-icon" aria-label="Diminuir o zoom" title="Diminuir">−</button>
+          <button type="button" id="zoom-reset" class="btn-icon">🔍 100%</button>
+          <button type="button" id="zoom-mais" class="btn-icon" aria-label="Aumentar o zoom" title="Aumentar">+</button>
+        </div>
+        <button type="button" id="theme-toggle" class="btn-icon" aria-label="Alternar tema claro e escuro">🌓 Tema</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="anim-main" id="conteudo">
+    <nav class="anim-breadcrumb" aria-label="Você está em"><a href="../index.html">Início</a> › <a href="index.html">Animações</a> › ALOHA e CSMA: a disputa pelo canal</nav>
+    <div class="anim-titulo"><h2>ALOHA e CSMA: a disputa pelo canal</h2><span class="quadradinhos" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></div>
+    <p class="anim-sub">Cada linha é uma estação. Mude a quantidade de estações e a chance de transmitir. Procure o ponto em que o canal rende mais.</p>
+    <p class="so-simples">🗣️ Verde deu certo. Listrado bateu. Mude os valores e compare.</p>
+    <div class="pref-bar" role="group" aria-label="Preferências de leitura"><button type="button" class="pref-btn" id="pref-movimento" aria-pressed="false">✋ Sem movimento</button></div>
+    <details class="theory-details">
+      <summary class="theory-summary"><span>📖 Teoria em resumo</span><span class="seta" aria-hidden="true">▼</span></summary>
+      <div class="theory-grid">
+        <div class="theory-card"><strong>Vazão (S)</strong>Fração do tempo com quadros entregues sem colisão.</div>
+        <div class="theory-card"><strong>Carga (G)</strong>Média de transmissões tentadas em cada tempo de quadro.</div>
+        <div class="theory-card"><strong>Máximos</strong>18,4% no ALOHA puro, com G = 0,5. 36,8% com slots, com G = 1.</div>
+        <div class="theory-card"><strong>CSMA</strong>Ouve antes. Aqui, quem encontra o canal ocupado sorteia outro momento. As colisões que sobram vêm da propagação.</div>
+      </div>
+    </details>
+<section class="ac-card">
+<div class="ajustes"><label>Protocolo<select id="k"><option value="p">ALOHA puro</option><option value="s" selected>ALOHA com slots</option><option value="c">CSMA (ouve antes)</option></select></label><label>Estações: <span id="no"></span><input type="range" id="n" min="1" max="10" value="4"></label><label>Chance por tempo de quadro: <span id="po"></span><input type="range" id="p" min="2" max="80" value="25"></label><button type="button" class="ac-btn" id="nv">🎲 Outra rodada</button></div>
+<div class="rola" id="t"></div><div id="ns"></div><p class="ac-explica" id="ex" aria-live="polite" style="min-height:4rem"></p></section>
+<section class="ac-card"><h3>Vazão conforme a carga</h3><div id="gr"></div></section>
+    <nav class="prox" aria-label="Voltar ao texto"><a href="../encontros/e12.html">Texto do encontro 12</a></nav>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-container">
+      <p class="footer-brand">Redes de Computadores I · Profª Angelita Rettore de Araujo</p>
+      <p class="footer-pill">IFC Campus Videira</p>
+      <p class="footer-year">© 2027 · Bacharelado em Ciência da Computação</p>
+    </div>
+  </footer>
+  <script src="../js/icones.js"></script>
+  <script src="../js/redes1.js"></script>
+  <script>
+(function () {
+'use strict';
+var $ = R1.$, sem = 7, Q = 10;
+function simula(k, n, p, T, seed) {
+  var g = R1.rng(seed), tx = [], oc = [], livre = new Array(n).fill(0), pt = p / Q, t, i;
+  if (k === 's') { for (t = 0; t < T; t++) for (i = 0; i < n; i++) if (g() < p) tx.push({ i: i, t: t * Q }); }
+  else for (t = 0; t < T * Q; t++) { var com = tx.filter(function (x) { return x.t <= t - 1 && x.t + Q > t - 0; }).length > 0; for (i = 0; i < n; i++) { if (t < livre[i]) continue; if (g() < pt) { if (k === 'c' && com) continue; tx.push({ i: i, t: t }); livre[i] = t + Q; } } if (tx.length > 60) oc = tx; }
+  tx.sort(function (a, b) { return a.t - b.t; });
+  for (i = 0; i < tx.length; i++) for (var j = i + 1; j < tx.length && tx[j].t < tx[i].t + Q; j++) tx[i].b = tx[j].b = true;
+  return tx;
+}
+function des() {
+  var k = $('#k').value, n = +$('#n').value, p = +$('#p').value / 100, T = 24; $('#no').textContent = n; $('#po').textContent = $('#p').value + '%';
+  var tx = simula(k, n, p, T, sem), W = 860, L = 70, u = (W - L - 10) / (T * Q), H = n * 30 + 34, s = R1.quadro('#t', W, H, 'Linha do tempo das transmissões de ' + n + ' estações');
+  s.innerHTML += '<defs><pattern id="hx" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#fff"/><rect width="3.5" height="7" fill="#c2410c"/></pattern></defs>';
+  for (var t = 0; t <= T; t++) s.appendChild(R1.el('line', { x1: L + t * Q * u, x2: L + t * Q * u, y1: 4, y2: n * 30 + 6, class: 'grade' }));
+  for (var i = 0; i < n; i++) s.appendChild(R1.el('text', { x: 4, y: i * 30 + 25, 'font-size': 13, 'font-weight': 700 }, 'Est. ' + (i + 1)));
+  tx.forEach(function (x) { if (x.t >= T * Q) return; var w = Math.min(Q, T * Q - x.t) * u - 1.5; s.appendChild(R1.el('rect', x.b ? { x: L + x.t * u, y: x.i * 30 + 9, width: w, height: 22, fill: 'url(#hx)', stroke: '#9a3412' } : { x: L + x.t * u, y: x.i * 30 + 9, width: w, height: 22, class: 'fa' })); s.appendChild(R1.el('text', { x: L + x.t * u + w / 2, y: x.i * 30 + 25, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700, style: x.b ? 'fill:#111;paint-order:stroke;stroke:#fff;stroke-width:3px' : 'fill:#fff' }, x.b ? '✕' : '✔')); });
+  s.appendChild(R1.el('text', { x: L, y: H - 6, 'font-size': 12 }, 'tempo, em quadros →'));
+  var lg = simula(k, n, p, 600, sem + 1), bons = lg.filter(function (x) { return !x.b; }).length / 600, G = lg.length / 600;
+  R1.nums('#ns', [['Carga G (medida em 600 tempos)', R1.n(G, 2)], ['Vazão S', R1.n(bons * 100, 1) + '%', 1], ['Transmissões que bateram', lg.length ? R1.n((1 - bons * 600 / lg.length) * 100, 0) + '%' : '0%']]);
+  $('#ex').textContent = n === 1 ? 'Uma estação só nunca bate. O limite é a vontade dela de transmitir.' : k === 'c' ? 'Ouvir antes derruba a maior parte das colisões. As que sobram começaram quase juntas, antes de o sinal de uma chegar à outra.' : k === 's' && Math.abs(p * n - 1) < 0.15 ? 'Você está perto do ponto ideal: em média, uma tentativa por slot. Mesmo assim, o canal rende pouco mais de um terço.' : p * n > 1 ? 'Carga alta demais: quase tudo colide. Diminua a chance de transmitir.' : 'Carga baixa: poucas colisões, mas muito tempo vazio.';
+  var a = [], b = [], c = []; for (var x = 0; x <= 4.001; x += 0.1) { a.push([x, x * Math.exp(-2 * x) * 100]); b.push([x, x * Math.exp(-x) * 100]); }
+  [0.02, 0.05, 0.1, 0.18, 0.3, 0.5, 0.8].forEach(function (pp) { var l = simula('c', 6, pp, 500, 3); c.push([pp * 6 > 4 ? 4 : pp * 6, l.filter(function (z) { return !z.b; }).length / 5]); }); 
+  R1.grafico('#gr', { rot: 'Vazão em função da carga', x: [0, 4], y: [0, 100], ex: 'tentativas por tempo de quadro', ey: 'vazão (%)', series: [{ nome: 'ALOHA puro', pts: a, c: 'lb' }, { nome: 'ALOHA com slots', pts: b, c: 'la' }, { nome: 'CSMA (simulado, 6 estações)', pts: c, c: 'lc' }] });
+}
+['n', 'p', 'k'].forEach(function (i) { $('#' + i).addEventListener('input', des); }); $('#nv').onclick = function () { sem += 13; des(); }; des();
+})();
+  </script>
+</body>
+</html>

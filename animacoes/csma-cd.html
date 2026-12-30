@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSMA/CD e o quadro mínimo — Redes de Computadores I</title>
+  <meta name="description" content="Um diagrama de espaço e tempo mostra se o emissor percebe a colisão.">
+  <link rel="icon" href="../index_files/logotipo.png">
+  <link rel="stylesheet" href="../css/basecoat.css">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/animacoes.css">
+  <script src="../js/tema.js"></script>
+  <link rel="stylesheet" href="../css/acessibilidade.css">
+  <link rel="stylesheet" href="../css/redes1.css">
+  <script src="../js/acessibilidade.js" defer></script>
+  <script src="../js/visao.js" defer></script>
+</head>
+<body>
+  <a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
+  <header class="futuristic-header" role="banner">
+    <div class="top-bar-flex">
+      <div class="brand-title"><span>💥 CSMA/CD e o quadro mínimo</span><span class="brand-badge">E12</span></div>
+      <div class="control-group" role="group" aria-label="Controles da página">
+        <a class="btn-icon" href="index.html" aria-label="Voltar para Animações">← Voltar</a>
+        <button type="button" id="btn-som" class="btn-icon" aria-pressed="true" title="Ativar ou desativar o som"><span id="som-icone">🔊 Som ativo</span></button>
+        <div class="zoom-group" role="group" aria-label="Zoom">
+          <button type="button" id="zoom-menos" class="btn-icon" aria-label="Diminuir o zoom" title="Diminuir">−</button>
+          <button type="button" id="zoom-reset" class="btn-icon">🔍 100%</button>
+          <button type="button" id="zoom-mais" class="btn-icon" aria-label="Aumentar o zoom" title="Aumentar">+</button>
+        </div>
+        <button type="button" id="theme-toggle" class="btn-icon" aria-label="Alternar tema claro e escuro">🌓 Tema</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="anim-main" id="conteudo">
+    <nav class="anim-breadcrumb" aria-label="Você está em"><a href="../index.html">Início</a> › <a href="index.html">Animações</a> › CSMA/CD e o quadro mínimo</nav>
+    <div class="anim-titulo"><h2>CSMA/CD e o quadro mínimo</h2><span class="quadradinhos" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></div>
+    <p class="anim-sub">A está na esquerda e B na direita. O tempo desce. Mude o cabo, a taxa e o quadro, e veja se A ainda está transmitindo quando a colisão volta.</p>
+    <p class="so-simples">💥 Se A termina antes de o aviso voltar, ela nem sabe que bateu.</p>
+    <div class="pref-bar" role="group" aria-label="Preferências de leitura"><button type="button" class="pref-btn" id="pref-movimento" aria-pressed="false">✋ Sem movimento</button></div>
+    <details class="theory-details">
+      <summary class="theory-summary"><span>📖 Teoria em resumo</span><span class="seta" aria-hidden="true">▼</span></summary>
+      <div class="theory-grid">
+        <div class="theory-card"><strong>Faixa inclinada</strong>O sinal leva tempo para atravessar o cabo. Quanto mais longo, mais inclinada.</div>
+        <div class="theory-card"><strong>Colisão</strong>O ponto onde as duas faixas se encontram.</div>
+        <div class="theory-card"><strong>Regra</strong>O quadro precisa durar pelo menos uma ida e volta: t_trans ≥ 2 × t_prop.</div>
+        <div class="theory-card"><strong>Recuo</strong>Depois da colisão, cada um sorteia quanto espera. O intervalo dobra a cada batida.</div>
+      </div>
+    </details>
+<section class="ac-card">
+<div class="ajustes"><label>Cabo: <span id="do"></span><input type="range" id="d" min="100" max="5000" step="100" value="2500"></label><label>Taxa<select id="r"><option value="10">10 Mb/s</option><option value="100">100 Mb/s</option><option value="1000">1 Gb/s</option></select></label><label>Quadro: <span id="lo"></span><input type="range" id="l" min="8" max="1518" value="64"></label><label>B começa em: <span id="bo"></span><input type="range" id="b" min="0" max="99" value="90"></label></div>
+<div class="rola" id="q"></div><div id="ns"></div><p class="ac-explica" id="ex" aria-live="polite" style="min-height:5rem"></p></section>
+<section class="ac-card"><h3>Recuo exponencial</h3><p>Cada botão simula mais uma colisão seguida, a 10 Mb/s.</p><div class="ac-controles"><button type="button" class="ac-btn primario" id="col">💥 Mais uma colisão</button><button type="button" class="ac-btn" id="zer">⏮ Recomeçar</button></div><div id="rc" aria-live="polite"></div></section>
+    <nav class="prox" aria-label="Voltar ao texto"><a href="../encontros/e12.html">Texto do encontro 12</a></nav>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-container">
+      <p class="footer-brand">Redes de Computadores I · Profª Angelita Rettore de Araujo</p>
+      <p class="footer-pill">IFC Campus Videira</p>
+      <p class="footer-year">© 2027 · Bacharelado em Ciência da Computação</p>
+    </div>
+  </footer>
+  <script src="../js/icones.js"></script>
+  <script src="../js/redes1.js"></script>
+  <script>
+(function () {
+'use strict';
+var $ = R1.$;
+function des() {
+  var d = +$('#d').value, R = +$('#r').value * 1e6, L = +$('#l').value * 8, f = +$('#b').value / 100, tp = d / 2e8, tt = L / R, tb = f * tp, tdA = tb + tp, tdB = tp, ok = tt >= tdA, min = 2 * tp * R;
+  $('#do').textContent = R1.n(d) + ' m'; $('#lo').textContent = R1.n(L / 8) + ' bytes'; $('#bo').textContent = $('#b').value + '% da propagação';
+  var fimA = ok ? tdA : tt, fimB = Math.min(tb + tt, Math.max(tdB, tb)), Tm = Math.max(tdA + tp * 0.4, Math.min(tt, 3 * tp), fimA + tp * 0.4), W = 720, H = 430, x0 = 150, x1 = 570, y0 = 40, k = (H - y0 - 20) / Tm, Y = function (t) { return y0 + Math.min(t, Tm) * k; };
+  var s = R1.quadro('#q', W, H, 'Diagrama de espaço e tempo da colisão');
+  s.innerHTML += '<defs><pattern id="pb" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#e95a22" opacity=".25"/><rect width="3" height="8" fill="#c2410c" opacity=".75"/></pattern><clipPath id="cp"><rect x="' + x0 + '" y="' + y0 + '" width="' + (x1 - x0) + '" height="' + (H - y0 - 20) + '"/></clipPath></defs>';
+  var g = R1.el('g', { 'clip-path': 'url(#cp)' }); s.appendChild(g); var yy = function (t) { return y0 + t * k; };
+  g.appendChild(R1.el('polygon', { points: [[x0, yy(0)], [x1, yy(tp)], [x1, yy(fimA + tp)], [x0, yy(fimA)]].join(' '), class: 'fa', opacity: 0.55 }));
+  g.appendChild(R1.el('polygon', { points: [[x1, yy(tb)], [x0, yy(tb + tp)], [x0, yy(fimB + tp)], [x1, yy(fimB)]].join(' '), fill: 'url(#pb)' }));
+  [x0, x1].forEach(function (x, i) { s.appendChild(R1.el('line', { x1: x, x2: x, y1: y0, y2: H - 20, class: 'eixo', 'stroke-width': 2 })); s.appendChild(R1.el('text', { x: x, y: 26, 'text-anchor': 'middle', 'font-size': 16, 'font-weight': 700 }, 'AB'[i])); });
+  var xc = x0 + (x1 - x0) * (tb + tp) / (2 * tp), yc = yy((tb + tp) / 2); s.appendChild(R1.el('circle', { cx: xc, cy: yc, r: 11, fill: '#fff', stroke: '#9a3412', 'stroke-width': 3 })); s.appendChild(R1.el('text', { x: xc, y: yc + 5, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 700, style: 'fill:#9a3412' }, '✕'));
+  function marca(x, t, tx, a) { if (t > Tm) return; s.appendChild(R1.el('line', { x1: x - 6, x2: x + 6, y1: Y(t), y2: Y(t), class: 'eixo', 'stroke-width': 3 })); s.appendChild(R1.el('text', { x: x + (a === 'end' ? -12 : 12), y: Y(t) + 5, 'text-anchor': a, 'font-size': 13 }, tx)); }
+  marca(x0, 0, 'A começa', 'end'); if (!ok) marca(x0, tt, 'A termina', 'end'); if (Math.abs(tdA - tt) * k > 16 || ok) marca(x0, tdA, ok ? 'A percebe' : 'colisão chega', 'end');
+  marca(x1, tb, 'B começa', 'start'); if ((tdB - tb) * k > 16) marca(x1, tdB, 'B percebe', 'start');
+  s.appendChild(R1.el('text', { x: 12, y: H - 6, 'font-size': 12 }, '↓ tempo')); 
+  R1.nums('#ns', [['Transmissão do quadro', R1.tempo(tt)], ['Ida e volta no cabo', R1.tempo(2 * tp)], ['Quadro mínimo para este cabo', R1.n(Math.ceil(min / 8)) + ' bytes', 1], ['Eficiência aproximada', R1.n(100 / (1 + 5 * tp / tt), 0) + '%']]);
+  $('#ex').textContent = ok ? (tt >= 2 * tp ? '✔ A ainda transmite quando a colisão chega. Ela para, avisa e tenta de novo. O quadro dura mais que uma ida e volta, então isso vale para qualquer momento em que B comece.' : 'Desta vez A percebeu, mas o quadro dura menos que uma ida e volta. Atrase o começo de B e a colisão passa sem ser vista.') : '✕ A terminou antes de a colisão voltar. Para ela, deu tudo certo, e o quadro se perdeu. Aumente o quadro, encurte o cabo ou diminua a taxa.';
+}
+['d', 'r', 'l', 'b'].forEach(function (i) { $('#' + i).addEventListener('input', des); }); des();
+var n = 0, g = R1.rng(11), hist = [];
+function rc() { $('#rc').innerHTML = hist.length ? R1.tabela({ cols: ['Colisão', 'Sorteio', 'K sorteado por A', 'Espera (K × 51,2 µs)'], lin: hist.slice(-6) }) + (n >= 16 ? '<p>✕ 16 tentativas: a placa desiste e avisa a camada de cima.</p>' : '') : '<p>Nenhuma colisão ainda.</p>'; $('#col').disabled = n >= 16; }
+$('#col').onclick = function () { n++; var m = Math.pow(2, Math.min(n, 10)), k = g.int(0, m - 1); hist.push([n + 'ª', 'de 0 a ' + R1.n(m - 1), k, R1.tempo(k * 51.2e-6)]); rc(); }; $('#zer').onclick = function () { n = 0; hist = []; rc(); }; rc();
+})();
+  </script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Revisão para a Prova 1 — Redes de Computadores I</title>
+  <meta name="description" content="Perguntas por assunto, com a página para rever. Sem respostas: a ideia é você se testar.">
+  <link rel="icon" href="../index_files/logotipo.png">
+  <link rel="stylesheet" href="../css/basecoat.css">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/animacoes.css">
+  <script src="../js/tema.js"></script>
+  <link rel="stylesheet" href="../css/acessibilidade.css">
+  <link rel="stylesheet" href="../css/redes1.css">
+  <script src="../js/acessibilidade.js" defer></script>
+  <script src="../js/visao.js" defer></script>
+</head>
+<body>
+  <a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
+  <header class="futuristic-header" role="banner">
+    <div class="top-bar-flex">
+      <div class="brand-title"><span>📝 Revisão para a Prova 1</span><span class="brand-badge">E1 a E18</span></div>
+      <div class="control-group" role="group" aria-label="Controles da página">
+        <a class="btn-icon" href="index.html" aria-label="Voltar para Revisão">← Voltar</a>
+        <button type="button" id="btn-som" class="btn-icon" aria-pressed="true" title="Ativar ou desativar o som"><span id="som-icone">🔊 Som ativo</span></button>
+        <div class="zoom-group" role="group" aria-label="Zoom">
+          <button type="button" id="zoom-menos" class="btn-icon" aria-label="Diminuir o zoom" title="Diminuir">−</button>
+          <button type="button" id="zoom-reset" class="btn-icon">🔍 100%</button>
+          <button type="button" id="zoom-mais" class="btn-icon" aria-label="Aumentar o zoom" title="Aumentar">+</button>
+        </div>
+        <button type="button" id="theme-toggle" class="btn-icon" aria-label="Alternar tema claro e escuro">🌓 Tema</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="anim-main" id="conteudo">
+    <nav class="anim-breadcrumb" aria-label="Você está em"><a href="../index.html">Início</a> › <a href="index.html">Revisão</a> › Revisão para a Prova 1</nav>
+    <div class="anim-titulo"><h2>Revisão para a Prova 1</h2><span class="quadradinhos" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></div>
+    <p class="so-simples">📝 Tente responder sem olhar. Travou? Abra o encontro indicado.</p>
+    <article class="aula-corpo">
+<h3>Como usar esta lista</h3>
+<ol>
+<li>Escolha um bloco. Responda <strong>no papel</strong>, sem consultar.</li>
+<li>Confira na página indicada ou na animação.</li>
+<li>Marque o que errou e refaça <strong>dois dias depois</strong>. Errar e refazer fixa mais do que reler.</li>
+</ol>
+<div class="caixa aula"><p class="tit">🧪 Em aula · Se você tem só uma hora</p><p>Faça as contas dos blocos 1, 3 e 4, e siga o quadro no bloco 5. São as que juntam mais assuntos.</p></div>
+<h3>1. Internet, atraso e perda (E1 a E4)</h3>
+<ol>
+<li>Diferencie comutação de pacotes e de circuitos. Dê um caso em que o circuito ganha. (<a href="../encontros/e02.html">E2</a>)</li>
+<li>Um pacote de 1.000 bytes atravessa dois enlaces de 5 Mb/s, cada um com 400 km de fibra, com um roteador no meio. Calcule o atraso total sem fila. (<a href="../encontros/e03.html">E3</a>)</li>
+<li>Mude só a taxa do segundo enlace para 50 Mb/s. Quanto tempo cai? E se, em vez disso, a distância cair pela metade? (<a href="../encontros/e03.html">E3</a>)</li>
+<li>A intensidade de tráfego vai de 0,5 para 0,95. O que acontece com a fila, e por quê? (<a href="../encontros/e03.html">E3</a>)</li>
+<li>Um servidor sai a 1 Gb/s, o provedor entrega 200 Mb/s e o Wi-Fi dá 80 Mb/s úteis. Qual a vazão? O que muda se o plano dobrar? (<a href="../encontros/e04.html">E4</a>)</li>
+</ol>
+<h3>2. Camadas (E5)</h3>
+<ol>
+<li>Liste as cinco camadas e a unidade de dados de cada uma.</li>
+<li>Que camadas existem num switch, num roteador e num PC?</li>
+<li>Uma mensagem de 200 bytes desce com TCP, IPv4 e Ethernet, sem opções. Quantos bytes vão para o fio, sem o preâmbulo? Qual a porcentagem de cabeçalho? (<a href="../encontros/e05.html">E5</a>)</li>
+</ol>
+<h3>3. Sinais e capacidade (E6 a E8)</h3>
+<ol>
+<li>Um canal tem 20 MHz e SNR de 25 dB. Calcule o limite de Shannon. Depois diga quantos níveis o Nyquist pediria para chegar perto dele. (<a href="../encontros/e07.html">E7</a>)</li>
+<li>Dobrar a banda ou dobrar a potência do sinal: o que rende mais num canal que já tem SNR alta? (<a href="../encontros/e07.html">E7</a>)</li>
+<li>Desenhe <code>1100101</code> em NRZ-L, NRZI e Manchester. (<a href="../encontros/e08.html">E8</a>)</li>
+<li>Quantos bits por símbolo leva o 64-QAM? Que taxa ele dá a 10 Mbaud? (<a href="../encontros/e08.html">E8</a>)</li>
+<li>Por que uma placa troca de 256-QAM para QPSK quando o sinal piora? (<a href="../encontros/e08.html">E8</a>)</li>
+</ol>
+<h3>4. Meios e acesso (E9 e E10)</h3>
+<ol>
+<li>Escolha o meio para: 80 m a 10 Gb/s dentro do prédio; 2 km entre prédios; um sítio sem fibra. Justifique. (<a href="../encontros/e09.html">E9</a>)</li>
+<li>Calcule o atraso de ida e volta, só de propagação, para um satélite a 1.200 km. (<a href="../encontros/e09.html">E9</a>)</li>
+<li>No trace do NS2, como se separa o atraso de transmissão do de propagação? (<a href="../encontros/e10.html">E10</a>)</li>
+</ol>
+<h3>5. Enlace e Ethernet (E11 a E14)</h3>
+<ol>
+<li>Calcule o CRC de <code>110101</code> com o gerador <code>1011</code>. Depois inverta o segundo bit do quadro e mostre que o receptor percebe. (<a href="../encontros/e11.html">E11</a>)</li>
+<li>Dê um exemplo de erro que passa pela paridade simples e outro que passa pela dupla. (<a href="../encontros/e11.html">E11</a>)</li>
+<li>Por que o CSMA/CD exige quadro mínimo? Calcule-o para 100 Mb/s e ida e volta de 5 µs. (<a href="../encontros/e12.html">E12</a>)</li>
+<li>Um PC acessa um site. Escreva os endereços MAC e IP em cada trecho até o roteador de casa e depois dele. (<a href="../encontros/e13.html">E13</a>)</li>
+<li>Um switch de 4 portas acabou de ligar. A envia a B, B responde, C envia a A. Escreva a tabela depois de cada quadro e por onde cada um saiu. (<a href="../encontros/e14.html">E14</a>)</li>
+</ol>
+<h3>6. VLAN e Wi-Fi (E15 a E18)</h3>
+<ol>
+<li>Três setores, dois switches, um roteador. Desenhe portas de acesso, troncos e sub-redes. (<a href="../encontros/e15.html">E15</a>)</li>
+<li>O que acontece com uma única difusão num triângulo de switches sem STP? Como o STP decide qual porta bloqueia? (<a href="../encontros/e15.html">E15</a>)</li>
+<li>Por que o Wi-Fi usa CSMA/CA e não CSMA/CD? (<a href="../encontros/e17.html">E17</a>)</li>
+<li>Desenhe a linha do tempo do RTS/CTS com um terminal escondido. (<a href="../encontros/e17.html">E17</a>)</li>
+<li>Um auditório tem 90 pessoas, 60% ativas, 4 Mb/s cada. Quantos APs, com 120 Mb/s úteis por rádio? (<a href="../encontros/e18.html">E18</a>)</li>
+<li>O que o WPA3 corrige em relação ao WPA2-Pessoal? (<a href="../encontros/e18.html">E18</a>)</li>
+</ol>
+<h3>7. Segurança pelo caminho</h3>
+<p>Para cada ataque, escreva <strong>em que camada</strong> ele acontece e <strong>uma</strong> defesa: escuta em cabo de cobre, ARP falso, inundação da tabela do switch, salto de VLAN, AP gêmeo.</p>
+    </article>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-container">
+      <p class="footer-brand">Redes de Computadores I · Profª Angelita Rettore de Araujo</p>
+      <p class="footer-pill">IFC Campus Videira</p>
+      <p class="footer-year">© 2027 · Bacharelado em Ciência da Computação</p>
+    </div>
+  </footer>
+  <script src="../js/icones.js"></script>
+  <script src="../js/redes1.js"></script>
+  <script src="../js/glossario.js"></script>
+</body>
+</html>

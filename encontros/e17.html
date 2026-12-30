@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wi-Fi 1: canal, disputa e quadro — Redes de Computadores I</title>
+  <meta name="description" content="Por que o Wi-Fi de 1.200 Mb/s do anúncio entrega 500 no teste?">
+  <link rel="icon" href="../index_files/logotipo.png">
+  <link rel="stylesheet" href="../css/basecoat.css">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/animacoes.css">
+  <script src="../js/tema.js"></script>
+  <link rel="stylesheet" href="../css/acessibilidade.css">
+  <link rel="stylesheet" href="../css/redes1.css">
+  <script src="../js/acessibilidade.js" defer></script>
+  <script src="../js/visao.js" defer></script>
+</head>
+<body>
+  <a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
+  <header class="futuristic-header" role="banner">
+    <div class="top-bar-flex">
+      <div class="brand-title"><span>📶 Wi-Fi 1: canal, disputa e quadro</span><span class="brand-badge">E17</span></div>
+      <div class="control-group" role="group" aria-label="Controles da página">
+        <a class="btn-icon" href="index.html" aria-label="Voltar para Encontros">← Voltar</a>
+        <button type="button" id="btn-som" class="btn-icon" aria-pressed="true" title="Ativar ou desativar o som"><span id="som-icone">🔊 Som ativo</span></button>
+        <div class="zoom-group" role="group" aria-label="Zoom">
+          <button type="button" id="zoom-menos" class="btn-icon" aria-label="Diminuir o zoom" title="Diminuir">−</button>
+          <button type="button" id="zoom-reset" class="btn-icon">🔍 100%</button>
+          <button type="button" id="zoom-mais" class="btn-icon" aria-label="Aumentar o zoom" title="Aumentar">+</button>
+        </div>
+        <button type="button" id="theme-toggle" class="btn-icon" aria-label="Alternar tema claro e escuro">🌓 Tema</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="anim-main" id="conteudo">
+    <nav class="anim-breadcrumb" aria-label="Você está em"><a href="../index.html">Início</a> › <a href="index.html">Encontros</a> › Wi-Fi 1: canal, disputa e quadro</nav>
+    <div class="anim-titulo"><h2>Wi-Fi 1: canal, disputa e quadro</h2><span class="quadradinhos" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></div>
+    <p><span class="selo e">Encontro 17</span><span class="selo">Módulo 2 · Enlace: Ethernet, VLAN e Wi-Fi</span><span class="selo">Degrau: 2 Empresa</span></p>
+    <p class="so-simples">📶 No Wi-Fi todos dividem o mesmo ar. Um fala, os outros esperam.</p>
+    <article class="aula-corpo">
+    <div class="decisao"><b>Pergunta do encontro</b>Por que o Wi-Fi de 1.200 Mb/s do anúncio entrega 500 no teste?</div>
+    <div class="caixa fato"><p class="tit">Ao final você consegue</p><ul><li>explicar por que o rádio é diferente do cabo</li><li>escolher canais que não se sobrepõem</li><li>descrever o CSMA/CA com DIFS, SIFS e ACK</li><li>explicar o terminal escondido e o RTS/CTS</li><li>ler os endereços de um quadro 802.11</li></ul></div>
+<h3>Ver primeiro</h3>
+<a class="ver-anim" href="../animacoes/csma-ca.html"><span class="ic" aria-hidden="true">📶</span><span><b>CSMA/CA e o terminal escondido</b><small>DIFS, recuo, SIFS e ACK numa linha do tempo. E o que muda com RTS/CTS.</small></span></a>
+<a class="ver-anim" href="../animacoes/canais-wifi.html"><span class="ic" aria-hidden="true">📻</span><span><b>Planejar canais Wi-Fi</b><small>Quatro pontos de acesso, poucos canais. Ache a combinação sem interferência.</small></span></a>
+<h3>O ar não é um cabo</h3>
+<ul>
+<li><strong>O sinal enfraquece</strong> com a distância e com cada parede. Dobrar a distância em campo aberto custa 6 dB.</li>
+<li><strong>Há interferência</strong>: vizinhos, micro-ondas, Bluetooth.</li>
+<li><strong>Há reflexões</strong>: o mesmo sinal chega por vários caminhos, em tempos diferentes.</li>
+<li><strong>Ninguém ouve tudo</strong>: A ouve o AP, C ouve o AP, mas A não ouve C.</li>
+</ul>
+<p>A taxa cai junto com a relação sinal-ruído. A placa troca de modulação sozinha (encontro 8), de 1024-QAM perto do AP até BPSK no limite do alcance.</p>
+<h3>Faixas e canais</h3>
+<div class="tab-rola"><table class="tab">
+<thead>
+<tr>
+<th>Faixa</th>
+<th>Alcance</th>
+<th>Canais de 20 MHz sem sobreposição</th>
+<th>Situação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2,4 GHz</td>
+<td>maior, atravessa melhor</td>
+<td>3 (use 1, 6 e 11)</td>
+<td>lotada</td>
+</tr>
+<tr>
+<td>5 GHz</td>
+<td>médio</td>
+<td>cerca de 24, conforme o país</td>
+<td>boa. Parte exige desviar de radar (DFS)</td>
+</tr>
+<tr>
+<td>6 GHz</td>
+<td>menor</td>
+<td>dezenas</td>
+<td>nova, só Wi-Fi 6E e 7</td>
+</tr>
+</tbody>
+</table></div>
+<p>Os canais de 2,4 GHz ficam a 5 MHz um do outro, e cada um ocupa cerca de 20 MHz. Os canais 1 e 3 se atrapalham.</p>
+<div class="caixa conta"><p class="tit">🧮 Conta · Largura de canal: mais nem sempre é melhor</p><p>Um canal de 80 MHz dá cerca de 4 vezes a taxa de um de 20 MHz. Mas ocupa <strong>quatro</strong> canais. Com 8 pontos de acesso próximos, é melhor ter 8 canais de 20 ou 40 MHz sem disputa do que 80 MHz com vizinhos colidindo. Dobrar a largura também dobra o ruído recebido: custa <strong>3 dB</strong> de SNR.</p></div>
+<h3>CSMA/CA: evitar, porque não dá para detectar</h3>
+<p>No rádio, o próprio sinal é milhões de vezes mais forte que o do outro. Não dá para ouvir enquanto se fala. Então a regra é <strong>evitar</strong> a colisão e <strong>confirmar</strong> a entrega.</p>
+<ol>
+<li>Canal livre por um tempo <strong>DIFS</strong>? Espere um recuo <strong>sorteado</strong> antes de transmitir.</li>
+<li>O contador do recuo só anda com o canal livre. Se alguém fala, ele <strong>congela</strong>.</li>
+<li>Chegou a zero: transmita o quadro <strong>inteiro</strong>.</li>
+<li>O receptor confere o CRC, espera um <strong>SIFS</strong> (menor que o DIFS, por isso ele tem prioridade) e envia o <strong>ACK</strong>.</li>
+<li>Sem ACK: houve colisão ou erro. Dobre o intervalo de sorteio e tente de novo.</li>
+</ol>
+<h4>Terminal escondido e RTS/CTS</h4>
+<p>A e C não se ouvem e colidem no AP. Com <strong>RTS/CTS</strong>, A pede a vez com um quadro curto. O AP responde com um CTS que <strong>todos os que ouvem o AP</strong> escutam. O CTS diz por quanto tempo ficar quieto (<strong>NAV</strong>). Se houver colisão, é entre RTS curtos. Como custa tempo, usa-se só para quadros grandes.</p>
+<div class="caixa conta"><p class="tit">🧮 Conta · Para onde vai a taxa?</p><p>Dados do 802.11a, para ver a ordem de grandeza. Um quadro de 1.500 B a 54 Mb/s leva cerca de 248 µs, já com o preâmbulo. A cada quadro somam-se DIFS (34 µs), recuo médio (7,5 × 9 = 67,5 µs), SIFS (16 µs) e ACK (cerca de 28 µs).</p>
+<p>Total: 248 + 34 + 67,5 + 16 + 28 ≈ <strong>394 µs</strong>. Vazão: 12.000 bits ÷ 394 µs ≈ <strong>30 Mb/s</strong>, só 56% dos 54 anunciados.</p>
+<p>Por isso o Wi-Fi moderno <strong>agrega</strong> vários quadros numa transmissão só. Mesmo assim, conte com 50% a 65% da taxa do rádio.</p></div>
+<h3>O quadro 802.11 tem mais endereços</h3>
+<p>O AP faz a ponte entre rádio e cabo. O quadro precisa dizer quem fala no rádio <strong>e</strong> quem está do outro lado.</p>
+<div class="tab-rola"><table class="tab">
+<thead>
+<tr>
+<th>Do PC para a Internet, no ar</th>
+<th>Conteúdo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Endereço 1</td>
+<td>quem recebe pelo rádio: o AP (BSSID)</td>
+</tr>
+<tr>
+<td>Endereço 2</td>
+<td>quem transmite pelo rádio: o PC</td>
+</tr>
+<tr>
+<td>Endereço 3</td>
+<td>o destino além do AP: o roteador</td>
+</tr>
+</tbody>
+</table></div>
+<p>Ao passar para o cabo, o AP monta um quadro Ethernet comum: origem PC, destino roteador. O <strong>AP some</strong>, e o roteador nem sabe que ele existe. O quarto endereço só é usado entre APs, em malha.</p>
+<p>Há ainda o <strong>número de sequência</strong>, para o receptor descartar repetidos quando o ACK se perde, e a <strong>duração</strong>, que alimenta o NAV.</p>
+<div class="caixa seguranca"><p class="tit">🔒 Segurança · Todos ouvem</p><p>No ar não existe porta de switch: qualquer placa perto recebe os quadros. Sem cifra, lê o conteúdo. <strong>Com</strong> cifra, ainda vê os MACs, os horários e o volume. Por isso os celulares sorteiam o MAC, e o próximo encontro trata de WPA2 e WPA3.</p></div>
+<div class="caixa decidir"><p class="tit">🏢 Decidir na AngelCorp · Estudo de caso</p><p>Uma sala com 35 notebooks tem um AP em 2,4 GHz, canal 4, "porque o 6 estava cheio". Todos reclamam de lentidão.</p>
+<p>Apontem <strong>dois</strong> erros e proponham a correção. Digam que medida provaria que melhorou.</p></div>
+<h3>Teste rápido</h3>
+<div class="quiz"><p class="q">Por que o Wi-Fi confirma cada quadro e o Ethernet não?</p><button type="button" data-o="0" data-f="Não é questão de idade.">O Wi-Fi é mais novo</button><button type="button" data-o="1" data-f="Sem ACK, o emissor não saberia que falhou.">O rádio erra muito mais e não detecta colisão</button><button type="button" data-o="0" data-f="Ele não tem ACK.">O Ethernet também confirma</button><p class="fb" role="status"></p></div>
+<div class="quiz"><p class="q">Três APs vizinhos em 2,4 GHz. Qual plano é melhor?</p><button type="button" data-o="0" data-f="Todos se sobrepõem.">1, 3 e 5</button><button type="button" data-o="1" data-f="São os três que não se sobrepõem.">1, 6 e 11</button><button type="button" data-o="0" data-f="Não há sobreposição parcial, mas os três dividem o mesmo tempo de ar.">6, 6 e 6</button><p class="fb" role="status"></p></div>
+<div class="quiz"><p class="q">No quadro que sai do PC pelo rádio, o que vai no endereço 1?</p><button type="button" data-o="1" data-f="É quem recebe pelo rádio.">O MAC do AP</button><button type="button" data-o="0" data-f="Esse vai no endereço 3.">O MAC do roteador</button><button type="button" data-o="0" data-f="O quadro usa MACs.">O IP do servidor</button><p class="fb" role="status"></p></div>
+    <div class="caixa fato"><p class="tit">📚 Para ler</p><p>Kurose e Ross, 8ª ed., seções 7.1 a 7.3. Laboratório Wireshark: 802.11.</p></div>
+    <nav class="prox" aria-label="Outros encontros"><a href="e16.html">← E16 · Laboratório: rede segmentada</a><a href="e18.html">E18 · Wi-Fi 2: projeto, roaming e WPA3 →</a></nav>
+    </article>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-container">
+      <p class="footer-brand">Redes de Computadores I · Profª Angelita Rettore de Araujo</p>
+      <p class="footer-pill">IFC Campus Videira</p>
+      <p class="footer-year">© 2027 · Bacharelado em Ciência da Computação</p>
+    </div>
+  </footer>
+  <script src="../js/icones.js"></script>
+  <script src="../js/redes1.js"></script>
+  <script src="../js/glossario.js"></script>
+</body>
+</html>
