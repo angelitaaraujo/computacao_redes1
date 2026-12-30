@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DHCP, NAT, CGNAT e a fibra do provedor — Redes de Computadores I</title>
+  <meta name="description" content="O que é meu e o que é da operadora, e quem está vendo a minha rede?">
+  <link rel="icon" href="../index_files/logotipo.png">
+  <link rel="stylesheet" href="../css/basecoat.css">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/animacoes.css">
+  <script src="../js/tema.js"></script>
+  <link rel="stylesheet" href="../css/acessibilidade.css">
+  <link rel="stylesheet" href="../css/redes1.css">
+  <script src="../js/acessibilidade.js" defer></script>
+  <script src="../js/visao.js" defer></script>
+</head>
+<body>
+  <a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
+  <header class="futuristic-header" role="banner">
+    <div class="top-bar-flex">
+      <div class="brand-title"><span>🏠 DHCP, NAT, CGNAT e a fibra do provedor</span><span class="brand-badge">E24</span></div>
+      <div class="control-group" role="group" aria-label="Controles da página">
+        <a class="btn-icon" href="index.html" aria-label="Voltar para Encontros">← Voltar</a>
+        <button type="button" id="btn-som" class="btn-icon" aria-pressed="true" title="Ativar ou desativar o som"><span id="som-icone">🔊 Som ativo</span></button>
+        <div class="zoom-group" role="group" aria-label="Zoom">
+          <button type="button" id="zoom-menos" class="btn-icon" aria-label="Diminuir o zoom" title="Diminuir">−</button>
+          <button type="button" id="zoom-reset" class="btn-icon">🔍 100%</button>
+          <button type="button" id="zoom-mais" class="btn-icon" aria-label="Aumentar o zoom" title="Aumentar">+</button>
+        </div>
+        <button type="button" id="theme-toggle" class="btn-icon" aria-label="Alternar tema claro e escuro">🌓 Tema</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="anim-main" id="conteudo">
+    <nav class="anim-breadcrumb" aria-label="Você está em"><a href="../index.html">Início</a> › <a href="index.html">Encontros</a> › DHCP, NAT, CGNAT e a fibra do provedor</nav>
+    <div class="anim-titulo"><h2>DHCP, NAT, CGNAT e a fibra do provedor</h2><span class="quadradinhos" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></div>
+    <p><span class="selo e">Encontro 24</span><span class="selo">Módulo 3 · Rede: IP e endereçamento</span><span class="selo">Degrau: 3 Acesso</span></p>
+    <p class="so-simples">🏠 O DHCP entrega o endereço. O NAT faz a casa inteira usar um endereço só.</p>
+    <article class="aula-corpo">
+    <div class="decisao"><b>Pergunta do encontro</b>O que é meu e o que é da operadora, e quem está vendo a minha rede?</div>
+    <div class="caixa fato"><p class="tit">Ao final você consegue</p><ul><li>descrever a troca DORA do DHCP</li><li>montar uma tabela NAT com portas</li><li>explicar o que o CGNAT impede</li><li>dizer como o GPON divide a fibra</li><li>escrever regras simples de firewall de borda</li></ul></div>
+<h3>Ver primeiro</h3>
+<a class="ver-anim" href="../animacoes/dhcp.html"><span class="ic" aria-hidden="true">🙋</span><span><b>DHCP: quatro mensagens até o endereço</b><small>Descobrir, oferecer, pedir e confirmar. E o que faz um servidor falso.</small></span></a>
+<a class="ver-anim" href="../animacoes/nat.html"><span class="ic" aria-hidden="true">🎭</span><span><b>NAT e publicação de porta</b><small>Dois aparelhos, um endereço público. Siga a tabela e tente entrar de fora.</small></span></a>
+<a class="ver-anim" href="../animacoes/gpon-cgnat.html"><span class="ic" aria-hidden="true">🌲</span><span><b>Da central à sua casa: GPON e CGNAT</b><small>A luz desce para todos, sobe com hora marcada e sai para a Internet por um IP dividido.</small></span></a>
+<a class="ver-anim" href="../animacoes/firewall-borda.html"><span class="ic" aria-hidden="true">🧱</span><span><b>Firewall: a ordem das regras</b><small>Monte a lista, mude a ordem e veja quais pacotes passam.</small></span></a>
+<h3>DHCP: chegou, recebeu</h3>
+<p>O PC não tem endereço, então grita. São quatro mensagens, que formam a sigla <strong>DORA</strong>:</p>
+<div class="tab-rola"><table class="tab">
+<thead>
+<tr>
+<th>Mensagem</th>
+<th>De → para</th>
+<th>Quer dizer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>Discover</em></td>
+<td><code>0.0.0.0</code> → <code>255.255.255.255</code></td>
+<td>tem algum servidor DHCP aí?</td>
+</tr>
+<tr>
+<td><em>Offer</em></td>
+<td>servidor → cliente</td>
+<td>ofereço este endereço</td>
+</tr>
+<tr>
+<td><em>Request</em></td>
+<td><code>0.0.0.0</code> → <code>255.255.255.255</code></td>
+<td>aceito o do servidor tal</td>
+</tr>
+<tr>
+<td><em>Ack</em></td>
+<td>servidor → cliente</td>
+<td>combinado, por tanto tempo</td>
+</tr>
+</tbody>
+</table></div>
+<p>Vêm juntos: máscara, gateway, DNS e o <strong>tempo de concessão</strong>. Na metade do tempo, o cliente renova.</p>
+<p><strong>Por que o Request também é difusão?</strong> Pode haver mais de um servidor. Assim, os que não foram escolhidos devolvem a oferta à fila.</p>
+<p>O pedido é difusão, então não atravessa roteador. Para um servidor central atender várias VLANs, o roteador faz papel de <strong>retransmissor</strong> (<code>ip helper-address</code>).</p>
+<h3>NAT: um endereço público, muitos aparelhos</h3>
+<p>O roteador de casa troca o endereço privado pelo público e <strong>a porta</strong> por uma livre, e anota.</p>
+<div class="tab-rola"><table class="tab">
+<thead>
+<tr>
+<th>Lado da rede local</th>
+<th>Lado da Internet</th>
+<th>Destino</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>192.168.0.12:51000</td>
+<td>203.0.113.7:40001</td>
+<td>198.51.100.9:443</td>
+</tr>
+<tr>
+<td>192.168.0.15:51000</td>
+<td>203.0.113.7:40002</td>
+<td>198.51.100.9:443</td>
+</tr>
+</tbody>
+</table></div>
+<p>Os dois aparelhos usam a mesma porta de origem. A porta pública diferente diz quem é quem na volta. Como a porta tem 16 bits, cabem dezenas de milhares de conexões por endereço.</p>
+<p><strong>O que o NAT quebra:</strong> de fora ninguém começa uma conexão, porque não há linha na tabela. Para um servidor em casa, é preciso <strong>publicar a porta</strong> (<em>port forwarding</em>). Também mistura camadas: um equipamento de rede altera a porta, que é da camada de transporte.</p>
+<h3>CGNAT: NAT em cima de NAT</h3>
+<p>Faltam endereços IPv4. O provedor entrega ao seu roteador um endereço de <code>100.64.0.0/10</code> e faz <strong>outro</strong> NAT na rede dele. Dezenas de casas saem com o mesmo IP público.</p>
+<div class="caixa conta"><p class="tit">🧮 Conta · Quantas casas por endereço?</p><p>Das 65.536 portas, sobram 64.512 acima de 1.023. Reservando 1.024 para cada casa: 64.512 ÷ 1.024 = <strong>63 casas</strong> por IP público.</p>
+<p>Uma página moderna abre dezenas de conexões. Com vários aparelhos, 1.024 portas podem acabar, e sites começam a falhar sem explicação.</p></div>
+<p><strong>Como saber se você está atrás de CGNAT:</strong> compare o IP da WAN, na página do roteador, com o que um site de "qual é meu IP" mostra. São diferentes? Há outro NAT no caminho. Publicar porta no seu roteador <strong>não vai adiantar</strong>. As saídas são IPv6, IP público contratado ou uma VPN.</p>
+<h3>Do poste ao roteador: GPON</h3>
+<ul>
+<li><strong>OLT:</strong> equipamento na central do provedor. Uma porta atende dezenas de casas.</li>
+<li><strong>Divisor óptico:</strong> passivo, divide a luz. Não usa energia.</li>
+<li><strong>ONT:</strong> na sua casa, converte luz em Ethernet. Muitas já trazem roteador e Wi-Fi.</li>
+</ul>
+<p>Na <strong>descida</strong> (2,488 Gb/s), a luz chega a <strong>todas</strong> as ONTs. Cada uma só aceita o que é dela, e o conteúdo vai cifrado. Na <strong>subida</strong> (1,244 Gb/s), a OLT dá um horário para cada ONT falar (<strong>TDMA</strong>), corrigindo a distância de cada uma.</p>
+<div class="caixa conta"><p class="tit">🧮 Conta · A luz dividida por 64</p><p>Cada divisão ao meio custa 3 dB. Dividir por 64 são seis divisões: <strong>18 dB</strong> no ideal, cerca de 20 dB na prática.</p>
+<p>Em 10 km de fibra, some 0,35 × 10 = 3,5 dB na subida (1.310 nm), mais uns 1,5 dB de emendas e conectores: 25 dB. Um GPON classe B+ aceita até <strong>28 dB</strong>. Sobra pouco: um conector sujo derruba o cliente.</p>
+<p>Se todos baixam ao mesmo tempo: 2.488 ÷ 64 = <strong>39 Mb/s</strong> cada. Os planos funcionam porque nem todos usam juntos.</p></div>
+<p>Alguns provedores usam <strong>PPPoE</strong>: a casa se autentica com usuário e senha e ganha o IP pela sessão. Custa 8 bytes por quadro, então o MTU cai para <strong>1.492</strong>. É por isso que o TCP costuma ter o tamanho de segmento ajustado no roteador.</p>
+<h4>Onde termina o meu?</h4>
+<div class="tab-rola"><table class="tab">
+<thead>
+<tr>
+<th>Sintoma</th>
+<th>Provável responsável</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ONT com luz vermelha de sinal óptico (LOS)</td>
+<td>provedor: fibra</td>
+</tr>
+<tr>
+<td>ONT normal, roteador sem IP na WAN</td>
+<td>provedor: autenticação ou configuração</td>
+</tr>
+<tr>
+<td>Cabo funciona, Wi-Fi não</td>
+<td>você: canal, posição, senha</td>
+</tr>
+<tr>
+<td>Abre por IP, não abre por nome</td>
+<td>DNS, de qualquer um dos dois</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Firewall de borda</h3>
+<ul>
+<li><strong>Sem estado:</strong> olha cada pacote sozinho. Rápido, mas precisa de regra para a ida e para a volta.</li>
+<li><strong>Com estado:</strong> lembra das conexões que saíram e deixa a resposta entrar. É o que existe até em roteador doméstico.</li>
+</ul>
+<p>As regras são lidas <strong>de cima para baixo</strong>, e vale a primeira que combina. A última deve ser "negar tudo".</p>
+<div class="caixa seguranca"><p class="tit">🔒 Segurança · NAT não é firewall</p><p>O NAT barra conexões de fora por <strong>efeito colateral</strong>, e não por decisão. Com IPv6 não há NAT, e cada aparelho tem endereço público: sem regra de firewall, ficam todos à mostra. Desligue também o <strong>UPnP</strong>, que deixa qualquer programa da casa abrir portas sozinho, e troque a senha de fábrica do roteador.</p></div>
+<div class="caixa decidir"><p class="tit">🏢 Decidir na AngelCorp · Estudo de caso</p><p>A AngelCorp quer acessar as câmeras de fora. Três propostas: publicar a porta da câmera, usar o aplicativo na nuvem do fabricante, ou montar uma VPN.</p>
+<p>Comparem o que cada uma expõe, quem precisa ser confiável e o que acontece se o provedor usar CGNAT.</p></div>
+<div class="caixa aula"><p class="tit">🧪 Em aula · No laboratório</p><p>Com o Wireshark no filtro <code>dhcp</code>, solte e renove o endereço (<code>ipconfig /release</code> e <code>/renew</code> no Windows). Ache as quatro mensagens e o tempo de concessão. Depois abra na <a href="https://angelitaaraujo.github.io/bancada/">Bancada</a> o exemplo <strong>Casa: DHCP e NAT</strong> e siga um pacote antes e depois do roteador.</p></div>
+<h3>Teste rápido</h3>
+<div class="quiz"><p class="q">A porta está publicada no roteador de casa, mas o jogo não aceita conexão de fora. O IP da WAN é 100.72.3.9. Por quê?</p><button type="button" data-o="0" data-f="Pode ser, mas o endereço já explica.">A porta está errada</button><button type="button" data-o="1" data-f="100.64.0.0/10 é do provedor. A conexão para antes de chegar à sua casa.">Há CGNAT no provedor</button><button type="button" data-o="0" data-f="Então o endereço seria 169.254.x.x.">O DHCP falhou</button><p class="fb" role="status"></p></div>
+<div class="quiz"><p class="q">Na descida do GPON, por que o vizinho não lê o seu tráfego?</p><button type="button" data-o="0" data-f="Chega, o divisor manda para todos.">A luz não chega à casa dele</button><button type="button" data-o="1" data-f="A ONT dele também descarta o que não é dela.">O conteúdo vai cifrado para cada ONT</button><button type="button" data-o="0" data-f="Ele é passivo, só divide a luz.">O divisor filtra</button><p class="fb" role="status"></p></div>
+<div class="quiz"><p class="q">O firewall tem "permitir tudo" na linha 1 e "negar Telnet" na linha 2. O Telnet passa?</p><button type="button" data-o="1" data-f="Vale a primeira regra que combina.">Passa</button><button type="button" data-o="0" data-f="A segunda nunca é lida.">Não passa</button><button type="button" data-o="0" data-f="A primeira aceita qualquer porta.">Depende da porta</button><p class="fb" role="status"></p></div>
+    <div class="caixa fato"><p class="tit">📚 Para ler</p><p>Kurose e Ross, 8ª ed., seções 4.3.3 e 8.9. Laboratório Wireshark: DHCP.</p></div>
+    <nav class="prox" aria-label="Outros encontros"><a href="e23.html">← E23 · Laboratório: plano de endereçamento</a><a href="e25.html">E25 · IPv6 →</a></nav>
+    </article>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-container">
+      <p class="footer-brand">Redes de Computadores I · Profª Angelita Rettore de Araujo</p>
+      <p class="footer-pill">IFC Campus Videira</p>
+      <p class="footer-year">© 2027 · Bacharelado em Ciência da Computação</p>
+    </div>
+  </footer>
+  <script src="../js/icones.js"></script>
+  <script src="../js/redes1.js"></script>
+  <script src="../js/glossario.js"></script>
+</body>
+</html>

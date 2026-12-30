@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DHCP: quatro mensagens até o endereço — Redes de Computadores I</title>
+  <meta name="description" content="Descobrir, oferecer, pedir e confirmar. E o que faz um servidor falso.">
+  <link rel="icon" href="../index_files/logotipo.png">
+  <link rel="stylesheet" href="../css/basecoat.css">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/animacoes.css">
+  <script src="../js/tema.js"></script>
+  <link rel="stylesheet" href="../css/acessibilidade.css">
+  <link rel="stylesheet" href="../css/redes1.css">
+  <script src="../js/acessibilidade.js" defer></script>
+  <script src="../js/visao.js" defer></script>
+</head>
+<body>
+  <a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
+  <header class="futuristic-header" role="banner">
+    <div class="top-bar-flex">
+      <div class="brand-title"><span>🙋 DHCP: quatro mensagens até o endereço</span><span class="brand-badge">E24</span></div>
+      <div class="control-group" role="group" aria-label="Controles da página">
+        <a class="btn-icon" href="index.html" aria-label="Voltar para Animações">← Voltar</a>
+        <button type="button" id="btn-som" class="btn-icon" aria-pressed="true" title="Ativar ou desativar o som"><span id="som-icone">🔊 Som ativo</span></button>
+        <div class="zoom-group" role="group" aria-label="Zoom">
+          <button type="button" id="zoom-menos" class="btn-icon" aria-label="Diminuir o zoom" title="Diminuir">−</button>
+          <button type="button" id="zoom-reset" class="btn-icon">🔍 100%</button>
+          <button type="button" id="zoom-mais" class="btn-icon" aria-label="Aumentar o zoom" title="Aumentar">+</button>
+        </div>
+        <button type="button" id="theme-toggle" class="btn-icon" aria-label="Alternar tema claro e escuro">🌓 Tema</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="anim-main" id="conteudo">
+    <nav class="anim-breadcrumb" aria-label="Você está em"><a href="../index.html">Início</a> › <a href="index.html">Animações</a> › DHCP: quatro mensagens até o endereço</nav>
+    <div class="anim-titulo"><h2>DHCP: quatro mensagens até o endereço</h2><span class="quadradinhos" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></div>
+    <p class="anim-sub">Um notebook sem endereço chega à rede. Acompanhe os endereços de cada mensagem.</p>
+    <p class="so-simples">🙋 O notebook pede. O servidor oferece. O notebook aceita. O servidor confirma.</p>
+    <div class="pref-bar" role="group" aria-label="Preferências de leitura"><button type="button" class="pref-btn" id="pref-movimento" aria-pressed="false">✋ Sem movimento</button></div>
+    <details class="theory-details">
+      <summary class="theory-summary"><span>📖 Teoria em resumo</span><span class="seta" aria-hidden="true">▼</span></summary>
+      <div class="theory-grid">
+        <div class="theory-card"><strong>DORA</strong>Discover, Offer, Request, Ack.</div>
+        <div class="theory-card"><strong>0.0.0.0</strong>O cliente ainda não tem endereço, então usa zeros na origem.</div>
+        <div class="theory-card"><strong>Concessão</strong>O endereço é emprestado por um tempo. Na metade, o cliente renova.</div>
+        <div class="theory-card"><strong>DHCP Snooping</strong>O switch só aceita ofertas vindas da porta do servidor verdadeiro.</div>
+      </div>
+    </details>
+<section class="ac-card"><div id="cena"></div></section>
+    <nav class="prox" aria-label="Voltar ao texto"><a href="../encontros/e24.html">Texto do encontro 24</a></nav>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-container">
+      <p class="footer-brand">Redes de Computadores I · Profª Angelita Rettore de Araujo</p>
+      <p class="footer-pill">IFC Campus Videira</p>
+      <p class="footer-year">© 2027 · Bacharelado em Ciência da Computação</p>
+    </div>
+  </footer>
+  <script src="../js/icones.js"></script>
+  <script src="../js/redes1.js"></script>
+  <script>
+(function () {
+'use strict';
+var q = function (t, o, d, c) { return [{ titulo: 'Mensagem', cols: ['Tipo', 'IP origem', 'IP destino', 'Diz'], lin: [[t, o, d, c]] }]; };
+R1.cena({ w: 900, h: 340, rot: 'Notebook, switch, dois servidores DHCP', nos: { n: { x: 100, y: 160, i: 'notebook', r: 'Notebook', s: 'MAC 3C:52' }, s: { x: 400, y: 160, i: 'switch', r: 'Switch' }, d: { x: 760, y: 80, i: 'servidor', r: 'Servidor DHCP', s: '192.168.10.2' }, x: { x: 760, y: 240, i: 'pc', r: 'Outro servidor', s: '192.168.10.3' } }, elos: [['n', 's'], ['s', 'd'], ['s', 'x']],
+  passos: [
+    { t: 'Sem endereço', x: 'O notebook acabou de conectar. Ele não sabe nem quem é o servidor.', on: ['n'], notas: { n: 'IP: nenhum' } },
+    { t: '1. Discover', x: 'Ele pergunta para todos: tem um servidor DHCP aí?', p: [{ v: ['n', 's'], r: 'Discover', k: 'ctrl' }, { v: ['s', 'd'], r: 'Discover', k: 'ctrl' }, { v: ['s', 'x'], r: 'Discover', k: 'ctrl' }], tab: q('Discover', '0.0.0.0', '255.255.255.255', 'sou o MAC 3C:52, preciso de um endereço') },
+    { t: '2. Offer', x: 'Os dois servidores respondem com uma oferta. O notebook costuma aceitar a primeira.', p: [{ v: ['d', 's', 'n'], r: 'oferta: .57', k: 'resp', dy: -18 }, { v: ['x', 's', 'n'], r: 'oferta: .80', k: 'resp', dy: 18 }], tab: q('Offer', '192.168.10.2', '255.255.255.255', 'ofereço 192.168.10.57 por 8 horas') },
+    { t: '3. Request', x: 'O notebook avisa **a todos** qual oferta aceitou. O outro servidor ouve e devolve o .80 à fila dele.'.replace(/\*\*/g, ''), p: [{ v: ['n', 's'], r: 'Request .57', k: 'ctrl' }, { v: ['s', 'd'], r: 'Request .57', k: 'ctrl' }, { v: ['s', 'x'], r: 'Request .57', k: 'ctrl' }], tab: q('Request', '0.0.0.0', '255.255.255.255', 'aceito o .57 do servidor 192.168.10.2') },
+    { t: '4. Ack', x: 'O servidor confirma. Só agora o notebook pode usar o endereço.', p: [{ v: ['d', 's', 'n'], r: 'Ack .57', k: 'resp' }], notas: { n: 'IP: 192.168.10.57' }, tab: [{ titulo: 'O que o notebook recebeu', cols: ['Item', 'Valor', 'Para que serve'], lin: [['Endereço', '192.168.10.57', 'identificar o notebook'], ['Máscara', '255.255.255.0', 'saber quem é vizinho'], ['Gateway', '192.168.10.1', 'sair da rede'], ['DNS', '192.168.10.2', 'trocar nome por IP'], ['Concessão', '8 horas', 'quando devolver']] }] },
+    { t: 'Metade do tempo: renovar', x: 'Depois de 4 horas, o notebook pede renovação direto ao servidor. Se ele não responder, tenta todos quando chegar a 7 horas.', p: [{ v: ['n', 's', 'd'], r: 'renova .57' }] },
+    { t: '⚠ E se o outro for falso?', x: 'Um roteador ligado por engano, ou um atacante, pode responder antes. Ele entrega o próprio IP como gateway e como DNS, e vê todo o tráfego.', p: [{ v: ['x', 's', 'n'], r: 'gateway: sou eu', k: 'mal' }], tab: [{ titulo: 'Oferta falsa', cols: ['Item', 'Valor'], lin: [['Gateway', '192.168.10.3  ⚠'], ['DNS', '192.168.10.3  ⚠']] }] },
+    { t: 'Defesa: DHCP Snooping', x: 'O switch só aceita Offer e Ack vindos da porta marcada como confiável. A resposta falsa morre na entrada.', p: [{ v: ['x', 's'], r: 'Offer', k: 'mal', perde: true }], notas: { s: 'porta do servidor: confiável', n: 'IP: 192.168.10.57' }, tab: [] }] });
+})();
+  </script>
+</body>
+</html>

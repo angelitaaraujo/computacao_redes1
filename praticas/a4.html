@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plano de endereçamento da AngelCorp — Redes de Computadores I</title>
+  <meta name="description" content="Um bloco só seu, seis redes, um plano com erros para corrigir e uma filial que vai crescer.">
+  <link rel="icon" href="../index_files/logotipo.png">
+  <link rel="stylesheet" href="../css/basecoat.css">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/animacoes.css">
+  <script src="../js/tema.js"></script>
+  <link rel="stylesheet" href="../css/acessibilidade.css">
+  <link rel="stylesheet" href="../css/redes1.css">
+  <script src="../js/acessibilidade.js" defer></script>
+  <script src="../js/visao.js" defer></script>
+</head>
+<body>
+  <a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
+  <header class="futuristic-header" role="banner">
+    <div class="top-bar-flex">
+      <div class="brand-title"><span>✂️ Plano de endereçamento da AngelCorp</span><span class="brand-badge">A4</span></div>
+      <div class="control-group" role="group" aria-label="Controles da página">
+        <a class="btn-icon" href="index.html" aria-label="Voltar para Práticas">← Voltar</a>
+        <button type="button" id="btn-som" class="btn-icon" aria-pressed="true" title="Ativar ou desativar o som"><span id="som-icone">🔊 Som ativo</span></button>
+        <div class="zoom-group" role="group" aria-label="Zoom">
+          <button type="button" id="zoom-menos" class="btn-icon" aria-label="Diminuir o zoom" title="Diminuir">−</button>
+          <button type="button" id="zoom-reset" class="btn-icon">🔍 100%</button>
+          <button type="button" id="zoom-mais" class="btn-icon" aria-label="Aumentar o zoom" title="Aumentar">+</button>
+        </div>
+        <button type="button" id="theme-toggle" class="btn-icon" aria-label="Alternar tema claro e escuro">🌓 Tema</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="anim-main" id="conteudo">
+    <nav class="anim-breadcrumb" aria-label="Você está em"><a href="../index.html">Início</a> › <a href="index.html">Práticas</a> › Plano de endereçamento da AngelCorp</nav>
+    <div class="anim-titulo"><h2>A4 · Plano de endereçamento da AngelCorp</h2><span class="quadradinhos" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></div>
+    <p><span class="selo e">A4</span><span class="selo">Encontro 23</span><span class="selo">Papel, depois Packet Tracer ou Bancada</span></p>
+    <p class="so-simples">✂️ Divida o bloco. Confira. Monte e teste.</p>
+    <article class="aula-corpo">
+    <div class="decisao"><b>Missão</b>Você recebeu um bloco de endereços e seis redes para atender. Entregue um plano sem sobreposição, monte uma parte dele e ache os erros no plano que um fornecedor deixou.</div>
+<h3>Como a atividade funciona</h3>
+<ul>
+<li>Cada pessoa tem bloco, quantidades e plano com defeito próprios.</li>
+<li>O plano é feito <strong>no papel</strong>, sem calculadora de sub-rede. Depois você confere no simulador.</li>
+<li>A entrega é no Moodle, sem foto: digite a tabela e anexe o arquivo do simulador.</li>
+<li>Conta para a nota: o plano, a rede funcionando, os erros achados e as justificativas.</li>
+</ul>
+    <section class="ac-card" id="matricula-caixa" aria-label="Matrícula"></section>
+    <section id="valores" hidden>
+<section class="ac-card"><h3>Seu bloco e suas redes</h3><div id="tv"></div></section>
+<section class="ac-card"><h3>Plano do fornecedor (tem dois erros)</h3><div id="te"></div></section>
+    </section>
+<h3>Passo 1. Planejar</h3>
+<p>Para cada rede: prefixo, endereço de rede, primeiro e último host, difusão e máscara. Some <strong>1 gateway</strong> às quantidades da tabela, exceto nos enlaces.</p>
+<p>Passe o plano pelas cinco perguntas do <a href="../encontros/e23.html">encontro 23</a>.</p>
+<h3>Passo 2. Montar</h3>
+<ol>
+<li>Monte dois roteadores ligados pelo Enlace 1, com a maior rede de um lado e a segunda maior do outro.</li>
+<li>Gateway no <strong>primeiro</strong> endereço de host. PC no <strong>último</strong>.</li>
+<li>Crie as rotas estáticas, uma em cada roteador.</li>
+<li>Teste PC a PC. Guarde o resultado de <code>show ip route</code> dos dois.</li>
+</ol>
+<h3>Passo 3. Achar os erros do fornecedor</h3>
+<p>O plano da segunda tabela tem <strong>dois</strong> erros. Para cada um: diga qual é, mostre a conta que prova e escreva o valor corrigido.</p>
+<h3>Passo 4. Crescer</h3>
+<p>A empresa vai abrir mais uma rede, com a quantidade indicada na última linha da sua tabela. Cabe no que sobrou, sem mexer no que já existe? Mostre onde.</p>
+<h3>O que entregar</h3>
+<ul>
+<li>A tabela do Passo 1 e o que sobrou do bloco.</li>
+<li>O arquivo do simulador e as duas tabelas de rotas.</li>
+<li>Os dois erros, com a prova.</li>
+<li>A resposta do Passo 4 e uma frase: o que teria acontecido se você tivesse alocado as redes na ordem em que elas aparecem na tabela?</li>
+</ul>
+    <nav class="prox"><a href="../encontros/e23.html">← Texto do encontro 23</a></nav>
+    </article>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-container">
+      <p class="footer-brand">Redes de Computadores I · Profª Angelita Rettore de Araujo</p>
+      <p class="footer-pill">IFC Campus Videira</p>
+      <p class="footer-year">© 2027 · Bacharelado em Ciência da Computação</p>
+    </div>
+  </footer>
+  <script src="../js/icones.js"></script>
+  <script src="../js/redes1.js"></script>
+  <script src="../js/glossario.js"></script>
+  <script>
+(function () {
+'use strict';
+R1.atividade('A4', function (g) {
+  var I = R1.ip, base = g.de([10 * 16777216 + g.int(1, 254) * 65536, (172 * 256 + g.int(16, 31)) * 65536]) + g.int(1, 60) * 1024;
+  var nec = g.mistura([['Produção', g.int(140, 240)], ['Escritório', g.int(70, 118)], ['Laboratório', g.int(34, 58)], ['Câmeras', g.int(17, 28)]]).concat([['Enlace 1 (entre roteadores)', 2], ['Enlace 2 (entre roteadores)', 2]]), cr = g.int(26, 48) * 10;
+  R1.$('#tv').innerHTML = R1.tabela({ cols: ['Item', 'Valor'], lin: [['<b>Bloco</b>', '<b>' + I.txt(base) + '/22</b>']].concat(nec.map(function (n) { return [n[0], n[1] + (n[1] > 2 ? ' equipamentos, mais o gateway' : ' endereços')]; })).concat([['Rede nova do Passo 4', cr + ' equipamentos, mais o gateway']]) });
+  var f = (192 * 256 + 168) * 65536 + g.int(10, 200) * 256, sob = g.de([144, 160, 176]), d = g.de([16, 48]), nm = g.mistura(['Vendas', 'Estoque', 'Suporte', 'Telefones', 'Visitantes']);
+  var P = [[f, 25], [f + 128, 26], [f + sob, 28], [f + 192 + d, 27], [f + 192 + (d === 16 ? 48 : 0), 28]];
+  R1.$('#te').innerHTML = R1.tabela({ cols: ['Rede', 'Endereço no plano'], lin: P.map(function (p, i) { return [nm[i], I.txt(p[0]) + '/' + p[1]]; }) });
+});
+})();
+  </script>
+</body>
+</html>

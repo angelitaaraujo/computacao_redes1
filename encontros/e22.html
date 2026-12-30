@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sub-redes e VLSM — Redes de Computadores I</title>
+  <meta name="description" content="Como dividir um bloco entre redes de tamanhos bem diferentes sem desperdício?">
+  <link rel="icon" href="../index_files/logotipo.png">
+  <link rel="stylesheet" href="../css/basecoat.css">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/animacoes.css">
+  <script src="../js/tema.js"></script>
+  <link rel="stylesheet" href="../css/acessibilidade.css">
+  <link rel="stylesheet" href="../css/redes1.css">
+  <script src="../js/acessibilidade.js" defer></script>
+  <script src="../js/visao.js" defer></script>
+</head>
+<body>
+  <a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
+  <header class="futuristic-header" role="banner">
+    <div class="top-bar-flex">
+      <div class="brand-title"><span>✂️ Sub-redes e VLSM</span><span class="brand-badge">E22</span></div>
+      <div class="control-group" role="group" aria-label="Controles da página">
+        <a class="btn-icon" href="index.html" aria-label="Voltar para Encontros">← Voltar</a>
+        <button type="button" id="btn-som" class="btn-icon" aria-pressed="true" title="Ativar ou desativar o som"><span id="som-icone">🔊 Som ativo</span></button>
+        <div class="zoom-group" role="group" aria-label="Zoom">
+          <button type="button" id="zoom-menos" class="btn-icon" aria-label="Diminuir o zoom" title="Diminuir">−</button>
+          <button type="button" id="zoom-reset" class="btn-icon">🔍 100%</button>
+          <button type="button" id="zoom-mais" class="btn-icon" aria-label="Aumentar o zoom" title="Aumentar">+</button>
+        </div>
+        <button type="button" id="theme-toggle" class="btn-icon" aria-label="Alternar tema claro e escuro">🌓 Tema</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="anim-main" id="conteudo">
+    <nav class="anim-breadcrumb" aria-label="Você está em"><a href="../index.html">Início</a> › <a href="index.html">Encontros</a> › Sub-redes e VLSM</nav>
+    <div class="anim-titulo"><h2>Sub-redes e VLSM</h2><span class="quadradinhos" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></div>
+    <p><span class="selo e">Encontro 22</span><span class="selo">Módulo 3 · Rede: IP e endereçamento</span><span class="selo">Degrau: 3 Acesso</span></p>
+    <p class="so-simples">✂️ Corte primeiro o pedaço maior. Depois corte os menores no que sobrou.</p>
+    <article class="aula-corpo">
+    <div class="decisao"><b>Pergunta do encontro</b>Como dividir um bloco entre redes de tamanhos bem diferentes sem desperdício?</div>
+    <div class="caixa fato"><p class="tit">Ao final você consegue</p><ul><li>dividir um bloco em sub-redes iguais</li><li>escolher o prefixo pela quantidade de hosts</li><li>montar um plano VLSM alinhado e sem sobreposição</li><li>achar erros em um plano pronto</li><li>deixar espaço para crescer</li></ul></div>
+<h3>Ver primeiro</h3>
+<a class="ver-anim" href="../animacoes/vlsm.html"><span class="ic" aria-hidden="true">✂️</span><span><b>Repartir um bloco com VLSM</b><small>Aloque da maior para a menor, ou fora de ordem, e veja os buracos aparecerem.</small></span></a>
+<h3>Dividir em partes iguais</h3>
+<p>Cada bit emprestado do host <strong>dobra</strong> a quantidade de sub-redes e <strong>divide ao meio</strong> o tamanho.</p>
+<div class="caixa conta"><p class="tit">🧮 Conta · 192.168.20.0/24 em 8 partes</p><p>2³ = 8, então empreste 3 bits: <strong>/27</strong>. Cada uma tem 32 endereços e 30 hosts.</p>
+<p><code>.0</code>, <code>.32</code>, <code>.64</code>, <code>.96</code>, <code>.128</code>, <code>.160</code>, <code>.192</code>, <code>.224</code></p></div>
+<h3>Quantos bits para N hosts?</h3>
+<p>Procure o menor <em>h</em> em que 2ʰ − 2 ≥ N. O prefixo é 32 − h.</p>
+<div class="tab-rola"><table class="tab">
+<thead>
+<tr>
+<th>Hosts</th>
+<th>Prefixo</th>
+<th>Endereços</th>
+<th>Utilizáveis</th>
+<th>Máscara</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>até 2</td>
+<td>/30</td>
+<td>4</td>
+<td>2</td>
+<td>255.255.255.252</td>
+</tr>
+<tr>
+<td>até 6</td>
+<td>/29</td>
+<td>8</td>
+<td>6</td>
+<td>255.255.255.248</td>
+</tr>
+<tr>
+<td>até 14</td>
+<td>/28</td>
+<td>16</td>
+<td>14</td>
+<td>255.255.255.240</td>
+</tr>
+<tr>
+<td>até 30</td>
+<td>/27</td>
+<td>32</td>
+<td>30</td>
+<td>255.255.255.224</td>
+</tr>
+<tr>
+<td>até 62</td>
+<td>/26</td>
+<td>64</td>
+<td>62</td>
+<td>255.255.255.192</td>
+</tr>
+<tr>
+<td>até 126</td>
+<td>/25</td>
+<td>128</td>
+<td>126</td>
+<td>255.255.255.128</td>
+</tr>
+<tr>
+<td>até 254</td>
+<td>/24</td>
+<td>256</td>
+<td>254</td>
+<td>255.255.255.0</td>
+</tr>
+<tr>
+<td>até 510</td>
+<td>/23</td>
+<td>512</td>
+<td>510</td>
+<td>255.255.254.0</td>
+</tr>
+</tbody>
+</table></div>
+<p>Não esqueça de contar o <strong>gateway</strong>, impressoras, APs e telefones.</p>
+<h3>VLSM: cada rede do seu tamanho</h3>
+<p>Com partes iguais, um enlace entre dois roteadores ocuparia o mesmo que o maior setor. Com máscaras variáveis, cada um recebe o que precisa.</p>
+<p><strong>Receita:</strong></p>
+<ol>
+<li>Liste as redes e a quantidade de hosts, já com o crescimento.</li>
+<li>Ache o prefixo de cada uma.</li>
+<li><strong>Ordene da maior para a menor.</strong></li>
+<li>Aloque em sequência. Cada bloco começa num múltiplo do próprio tamanho.</li>
+<li>Anote o que sobrou.</li>
+</ol>
+<div class="caixa conta"><p class="tit">🧮 Conta · AngelCorp: 192.168.40.0/22</p><div class="tab-rola"><table class="tab">
+<thead>
+<tr>
+<th>Rede</th>
+<th>Precisa</th>
+<th>Prefixo</th>
+<th>Bloco</th>
+<th>Faixa de hosts</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Produção</td>
+<td>200</td>
+<td>/24</td>
+<td>192.168.40.0</td>
+<td>.40.1 a .40.254</td>
+</tr>
+<tr>
+<td>Escritório</td>
+<td>100</td>
+<td>/25</td>
+<td>192.168.41.0</td>
+<td>.41.1 a .41.126</td>
+</tr>
+<tr>
+<td>Visitantes</td>
+<td>50</td>
+<td>/26</td>
+<td>192.168.41.128</td>
+<td>.41.129 a .41.190</td>
+</tr>
+<tr>
+<td>Câmeras</td>
+<td>25</td>
+<td>/27</td>
+<td>192.168.41.192</td>
+<td>.41.193 a .41.222</td>
+</tr>
+<tr>
+<td>Enlace 1</td>
+<td>2</td>
+<td>/30</td>
+<td>192.168.41.224</td>
+<td>.41.225 e .41.226</td>
+</tr>
+<tr>
+<td>Enlace 2</td>
+<td>2</td>
+<td>/30</td>
+<td>192.168.41.228</td>
+<td>.41.229 e .41.230</td>
+</tr>
+</tbody>
+</table></div>
+<p>Usados: 256 + 128 + 64 + 32 + 4 + 4 = 488. O bloco <code>192.168.42.0/23</code> ficou inteiro livre: cabe uma rede de 510 hosts.</p></div>
+<h4>Por que da maior para a menor?</h4>
+<p>Um bloco de 128 só pode começar em 0 ou 128. Se você põe um /30 em <code>.0</code>, o /25 é empurrado para <code>.128</code>, e sobra um buraco no meio. Começar pelo maior mantém tudo alinhado sem pensar.</p>
+<h3>Três erros que se repetem</h3>
+<ol>
+<li><strong>Desalinhado:</strong> <code>10.0.0.48/27</code> não existe como rede. 48 não é múltiplo de 32. O endereço pertence à rede <code>10.0.0.32/27</code>.</li>
+<li><strong>Sobreposto:</strong> <code>10.0.0.64/26</code> vai até <code>.127</code>, então engole <code>10.0.0.96/27</code>. Os roteadores mandam parte do tráfego para o lado errado, e o defeito parece aleatório.</li>
+<li><strong>Justo demais:</strong> 30 pessoas em um /27, com gateway e impressora, já não cabem.</li>
+</ol>
+<div class="caixa decidir"><p class="tit">🏢 Decidir na AngelCorp · Estudo de caso</p><p>Um bloco /24 deve atender: 4 filiais com 20 pessoas cada, previsão de dobrar em dois anos, e 4 enlaces ponto a ponto.</p>
+<p>Façam o plano <strong>para hoje</strong> e <strong>para daqui a dois anos</strong>. Cabe? O que vocês pediriam de diferente?</p></div>
+<div class="caixa seguranca"><p class="tit">🔒 Segurança · Endereço ajuda a regra</p><p>Um plano por função permite uma regra só: "tudo de <code>10.8.64.0/18</code> são câmeras e não sai para a Internet". Se câmeras, PCs e servidores estão misturados, a regra vira uma lista de centenas de linhas, e alguém esquece uma. <strong>Planejar endereço é planejar o firewall.</strong></p></div>
+<div class="caixa aula"><p class="tit">🧪 Em aula · No quadro, em dupla</p><p>Peguem o bloco <code>172.20.8.0/22</code> e as necessidades 300, 120, 60, 12 e dois enlaces. Um faz o plano. O outro procura erro. Depois confiram na animação e troquem.</p></div>
+<h3>Teste rápido</h3>
+<div class="quiz"><p class="q">Uma rede precisa de 60 PCs, 2 impressoras e 1 gateway. Qual o menor prefixo?</p><button type="button" data-o="0" data-f="Tem 62 utilizáveis, e são 63 equipamentos.">/26</button><button type="button" data-o="1" data-f="126 utilizáveis. Os 63 não cabem em um /26.">/25</button><button type="button" data-o="0" data-f="Cabe, mas não é o menor.">/24</button><p class="fb" role="status"></p></div>
+<div class="quiz"><p class="q">Qual destes é um endereço de rede válido?</p><button type="button" data-o="0" data-f="40 não é múltiplo de 32.">192.168.1.40/27</button><button type="button" data-o="1" data-f="96 = 3 × 32.">192.168.1.96/27</button><button type="button" data-o="0" data-f="96 não é múltiplo de 64.">192.168.1.96/26</button><p class="fb" role="status"></p></div>
+<div class="quiz"><p class="q">Por que alocar primeiro a maior rede?</p><button type="button" data-o="1" data-f="Cada bloco menor cabe na sequência do anterior.">Para os blocos ficarem alinhados, sem buracos</button><button type="button" data-o="0" data-f="Não tem relação com importância.">Porque ela é mais importante</button><button type="button" data-o="0" data-f="O roteador aceita qualquer ordem.">Porque o roteador exige</button><p class="fb" role="status"></p></div>
+    <div class="caixa fato"><p class="tit">📚 Para ler</p><p>Kurose e Ross, 8ª ed., seção 4.3.2.</p></div>
+    <nav class="prox" aria-label="Outros encontros"><a href="e21.html">← E21 · IPv4: datagrama, fragmentação e CIDR</a><a href="e23.html">E23 · Laboratório: plano de endereçamento →</a></nav>
+    </article>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-container">
+      <p class="footer-brand">Redes de Computadores I · Profª Angelita Rettore de Araujo</p>
+      <p class="footer-pill">IFC Campus Videira</p>
+      <p class="footer-year">© 2027 · Bacharelado em Ciência da Computação</p>
+    </div>
+  </footer>
+  <script src="../js/icones.js"></script>
+  <script src="../js/redes1.js"></script>
+  <script src="../js/glossario.js"></script>
+</body>
+</html>

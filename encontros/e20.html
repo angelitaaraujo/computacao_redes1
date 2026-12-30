@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A camada de rede e o roteador por dentro — Redes de Computadores I</title>
+  <meta name="description" content="O que um roteador faz com um pacote em menos de 100 bilionésimos de segundo?">
+  <link rel="icon" href="../index_files/logotipo.png">
+  <link rel="stylesheet" href="../css/basecoat.css">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/animacoes.css">
+  <script src="../js/tema.js"></script>
+  <link rel="stylesheet" href="../css/acessibilidade.css">
+  <link rel="stylesheet" href="../css/redes1.css">
+  <script src="../js/acessibilidade.js" defer></script>
+  <script src="../js/visao.js" defer></script>
+</head>
+<body>
+  <a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
+  <header class="futuristic-header" role="banner">
+    <div class="top-bar-flex">
+      <div class="brand-title"><span>🧭 A camada de rede e o roteador por dentro</span><span class="brand-badge">E20</span></div>
+      <div class="control-group" role="group" aria-label="Controles da página">
+        <a class="btn-icon" href="index.html" aria-label="Voltar para Encontros">← Voltar</a>
+        <button type="button" id="btn-som" class="btn-icon" aria-pressed="true" title="Ativar ou desativar o som"><span id="som-icone">🔊 Som ativo</span></button>
+        <div class="zoom-group" role="group" aria-label="Zoom">
+          <button type="button" id="zoom-menos" class="btn-icon" aria-label="Diminuir o zoom" title="Diminuir">−</button>
+          <button type="button" id="zoom-reset" class="btn-icon">🔍 100%</button>
+          <button type="button" id="zoom-mais" class="btn-icon" aria-label="Aumentar o zoom" title="Aumentar">+</button>
+        </div>
+        <button type="button" id="theme-toggle" class="btn-icon" aria-label="Alternar tema claro e escuro">🌓 Tema</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="anim-main" id="conteudo">
+    <nav class="anim-breadcrumb" aria-label="Você está em"><a href="../index.html">Início</a> › <a href="index.html">Encontros</a> › A camada de rede e o roteador por dentro</nav>
+    <div class="anim-titulo"><h2>A camada de rede e o roteador por dentro</h2><span class="quadradinhos" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></div>
+    <p><span class="selo e">Encontro 20</span><span class="selo">Módulo 3 · Rede: IP e endereçamento</span><span class="selo">Degrau: 3 Acesso</span></p>
+    <p class="so-simples">🧭 O roteador olha o destino do pacote, escolhe a porta certa e manda.</p>
+    <article class="aula-corpo">
+    <div class="decisao"><b>Pergunta do encontro</b>O que um roteador faz com um pacote em menos de 100 bilionésimos de segundo?</div>
+    <div class="caixa fato"><p class="tit">Ao final você consegue</p><ul><li>diferenciar encaminhamento e roteamento</li><li>separar plano de dados e plano de controle</li><li>descrever as partes de um roteador</li><li>explicar onde se formam filas</li><li>comparar FIFO, prioridade e fila justa com pesos</li></ul></div>
+<h3>Ver primeiro</h3>
+<a class="ver-anim" href="../animacoes/filas-roteador.html"><span class="ic" aria-hidden="true">🚦</span><span><b>Quem sai primeiro do roteador?</b><small>Os mesmos 12 pacotes, quatro regras de saída. Compare quem esperou mais.</small></span></a>
+<h3>O que a camada de rede promete</h3>
+<p>Levar um datagrama de <strong>qualquer</strong> rede para <strong>qualquer</strong> outra. Ela existe em todos os hosts e em todos os roteadores do caminho.</p>
+<p>A Internet oferece <strong>melhor esforço</strong>: tenta entregar. Não garante entrega, ordem, atraso nem banda. Parece pouco, mas é o que a deixa simples no meio e fácil de crescer. As pontas completam o que falta.</p>
+<h3>Duas funções, dois planos</h3>
+<div class="tab-rola"><table class="tab">
+<thead>
+<tr>
+<th></th>
+<th>Encaminhamento</th>
+<th>Roteamento</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pergunta</td>
+<td>por qual porta sai <strong>este</strong> pacote?</td>
+<td>qual é o caminho até <strong>cada</strong> rede?</td>
+</tr>
+<tr>
+<td>Alcance</td>
+<td>um roteador</td>
+<td>a rede toda</td>
+</tr>
+<tr>
+<td>Tempo</td>
+<td>nanossegundos</td>
+<td>segundos</td>
+</tr>
+<tr>
+<td>Onde</td>
+<td>hardware</td>
+<td>software</td>
+</tr>
+<tr>
+<td>Plano</td>
+<td>de dados</td>
+<td>de controle</td>
+</tr>
+<tr>
+<td>Lembra</td>
+<td>escolher a saída da rotatória</td>
+<td>planejar a viagem no mapa</td>
+</tr>
+</tbody>
+</table></div>
+<p>O resultado do roteamento é a <strong>tabela de encaminhamento</strong>. Há dois jeitos de montar o plano de controle:</p>
+<ul>
+<li><strong>Tradicional:</strong> cada roteador roda o algoritmo e conversa com os vizinhos (encontros 27 a 31).</li>
+<li><strong>SDN:</strong> um controlador calcula tudo e instala as regras nos equipamentos (encontros 33 a 35).</li>
+</ul>
+<h3>O roteador por dentro</h3>
+<ol>
+<li><strong>Porta de entrada:</strong> recebe os bits, confere o quadro e consulta uma <strong>cópia</strong> da tabela, ali mesmo.</li>
+<li><strong>Malha de comutação:</strong> leva o pacote até a saída. Pode ser pela memória, por um barramento ou por uma malha com vários caminhos em paralelo.</li>
+<li><strong>Porta de saída:</strong> guarda na fila, escolhe o próximo e monta o quadro novo.</li>
+<li><strong>Processador de roteamento:</strong> roda os protocolos e a gerência. Pacotes comuns não passam por ele.</li>
+</ol>
+<div class="caixa conta"><p class="tit">🧮 Conta · Quanto tempo há para decidir?</p><p>Porta de 10 Gb/s com quadros mínimos: 84 bytes no fio = 672 bits. 672 ÷ 10¹⁰ = <strong>67 ns</strong> por pacote.</p>
+<p>Um acesso à memória comum leva uns 60 a 100 ns. Não dá tempo nem de olhar uma vez. Por isso se usa memória especial, a <strong>TCAM</strong>, que compara todas as linhas da tabela ao mesmo tempo.</p></div>
+<h3>Onde nascem as filas</h3>
+<ul>
+<li><strong>Na saída:</strong> duas entradas querem a mesma porta. A malha entrega mais rápido do que o enlace escoa. É o caso mais comum, e quando a memória acaba, há <strong>perda</strong>.</li>
+<li><strong>Na entrada:</strong> se a malha é lenta, um pacote parado na frente segura os de trás, mesmo que a saída deles esteja livre. É o <strong>bloqueio de cabeça de fila</strong> (HOL).</li>
+</ul>
+<div class="caixa conta"><p class="tit">🧮 Conta · Fila grande demais também é ruim</p><p>A regra antiga pedia memória para RTT × C. Para 250 ms e 10 Gb/s: 2,5 Gb.</p>
+<p>Com muitos fluxos (N), basta RTT × C ÷ √N. Para N = 10.000, são <strong>25 Mb</strong>, cem vezes menos.</p>
+<p>Num roteador de casa, uma fila enorme em um enlace lento faz o ping subir para segundos durante um envio. Isso se chama <em>bufferbloat</em>.</p></div>
+<h3>Quem sai primeiro?</h3>
+<div class="tab-rola"><table class="tab">
+<thead>
+<tr>
+<th>Disciplina</th>
+<th>Regra</th>
+<th>Cuidado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FIFO</td>
+<td>ordem de chegada</td>
+<td>quem manda mais ocupa mais</td>
+</tr>
+<tr>
+<td>Prioridade</td>
+<td>a classe alta sempre passa na frente</td>
+<td>a classe baixa pode nunca sair</td>
+</tr>
+<tr>
+<td>Rodízio (RR)</td>
+<td>um de cada classe</td>
+<td>trata todas iguais</td>
+</tr>
+<tr>
+<td>Fila justa com pesos (WFQ)</td>
+<td>rodízio, com fatia proporcional ao peso</td>
+<td>é preciso escolher bem os pesos</td>
+</tr>
+</tbody>
+</table></div>
+<p>No WFQ, a classe <em>i</em> recebe <strong>pelo menos</strong> R × w<sub>i</sub> ÷ soma dos pesos. Se outra classe está vazia, a sobra é dividida.</p>
+<div class="caixa decidir"><p class="tit">🏢 Decidir na AngelCorp · Estudo de caso</p><p>O enlace de Internet da AngelCorp tem 100 Mb/s e leva voz (5 Mb/s), sistema de vendas (30 Mb/s) e backup (o que sobrar).</p>
+<p>Escolham a disciplina e os pesos. Digam o que acontece com cada classe às 10h, com tudo cheio, e às 3h, só com backup.</p></div>
+<div class="caixa fato"><p class="tit">Neutralidade</p><p>O Marco Civil da Internet (Lei 12.965/2014) obriga o <strong>provedor</strong> a tratar os pacotes de forma igual, sem distinguir conteúdo, origem, destino, serviço ou aplicação, com exceções técnicas. Dentro da <strong>sua</strong> empresa, você pode priorizar à vontade.</p></div>
+<div class="caixa seguranca"><p class="tit">🔒 Segurança · O plano de controle é o alvo</p><p>O hardware aguenta milhões de pacotes por segundo. O processador, não. Um ataque que manda pacotes <strong>para o próprio roteador</strong> (ping, tentativas de senha, TTL que expira) sobrecarrega o cérebro e derruba os protocolos.</p>
+<p><strong>Defesa:</strong> limitar a taxa de pacotes que sobem ao processador, aceitar gerência só de uma rede própria, usar SSH e nunca Telnet.</p></div>
+<h3>Teste rápido</h3>
+<div class="quiz"><p class="q">Trocar uma rota por causa de um cabo rompido é trabalho de qual plano?</p><button type="button" data-o="0" data-f="Ele só usa a tabela pronta.">De dados</button><button type="button" data-o="1" data-f="Ele calcula o caminho novo e atualiza a tabela.">De controle</button><button type="button" data-o="0" data-f="Ela só avisa que o enlace caiu.">Da camada de enlace</button><p class="fb" role="status"></p></div>
+<div class="quiz"><p class="q">Voz em prioridade máxima e backup em prioridade baixa, com voz ocupando 100% do enlace. O que acontece com o backup?</p><button type="button" data-o="1" data-f="A prioridade estrita deixa a classe baixa sem vez.">Para</button><button type="button" data-o="0" data-f="Isso seria com pesos iguais.">Fica com metade</button><button type="button" data-o="0" data-f="A fila não muda a regra.">Passa na frente quando a fila enche</button><p class="fb" role="status"></p></div>
+<div class="quiz"><p class="q">WFQ com pesos 5, 3 e 2 num enlace de 100 Mb/s. Quanto a classe de peso 3 tem garantido?</p><button type="button" data-o="0" data-f="O peso é relativo à soma.">3 Mb/s</button><button type="button" data-o="1" data-f="100 × 3 ÷ 10.">30 Mb/s</button><button type="button" data-o="0" data-f="Seria com pesos iguais.">33 Mb/s</button><p class="fb" role="status"></p></div>
+    <div class="caixa fato"><p class="tit">📚 Para ler</p><p>Kurose e Ross, 8ª ed., seções 4.1 e 4.2.</p></div>
+    <nav class="prox" aria-label="Outros encontros"><a href="e18.html">← E18 · Wi-Fi 2: projeto, roaming e WPA3</a><a href="e21.html">E21 · IPv4: datagrama, fragmentação e CIDR →</a></nav>
+    </article>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-container">
+      <p class="footer-brand">Redes de Computadores I · Profª Angelita Rettore de Araujo</p>
+      <p class="footer-pill">IFC Campus Videira</p>
+      <p class="footer-year">© 2027 · Bacharelado em Ciência da Computação</p>
+    </div>
+  </footer>
+  <script src="../js/icones.js"></script>
+  <script src="../js/redes1.js"></script>
+  <script src="../js/glossario.js"></script>
+</body>
+</html>

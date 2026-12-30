@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Da central à sua casa: GPON e CGNAT — Redes de Computadores I</title>
+  <meta name="description" content="A luz desce para todos, sobe com hora marcada e sai para a Internet por um IP dividido.">
+  <link rel="icon" href="../index_files/logotipo.png">
+  <link rel="stylesheet" href="../css/basecoat.css">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/animacoes.css">
+  <script src="../js/tema.js"></script>
+  <link rel="stylesheet" href="../css/acessibilidade.css">
+  <link rel="stylesheet" href="../css/redes1.css">
+  <script src="../js/acessibilidade.js" defer></script>
+  <script src="../js/visao.js" defer></script>
+</head>
+<body>
+  <a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
+  <header class="futuristic-header" role="banner">
+    <div class="top-bar-flex">
+      <div class="brand-title"><span>🌲 Da central à sua casa: GPON e CGNAT</span><span class="brand-badge">E24</span></div>
+      <div class="control-group" role="group" aria-label="Controles da página">
+        <a class="btn-icon" href="index.html" aria-label="Voltar para Animações">← Voltar</a>
+        <button type="button" id="btn-som" class="btn-icon" aria-pressed="true" title="Ativar ou desativar o som"><span id="som-icone">🔊 Som ativo</span></button>
+        <div class="zoom-group" role="group" aria-label="Zoom">
+          <button type="button" id="zoom-menos" class="btn-icon" aria-label="Diminuir o zoom" title="Diminuir">−</button>
+          <button type="button" id="zoom-reset" class="btn-icon">🔍 100%</button>
+          <button type="button" id="zoom-mais" class="btn-icon" aria-label="Aumentar o zoom" title="Aumentar">+</button>
+        </div>
+        <button type="button" id="theme-toggle" class="btn-icon" aria-label="Alternar tema claro e escuro">🌓 Tema</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="anim-main" id="conteudo">
+    <nav class="anim-breadcrumb" aria-label="Você está em"><a href="../index.html">Início</a> › <a href="index.html">Animações</a> › Da central à sua casa: GPON e CGNAT</nav>
+    <div class="anim-titulo"><h2>Da central à sua casa: GPON e CGNAT</h2><span class="quadradinhos" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></div>
+    <p class="anim-sub">Três casas dividem uma fibra e um endereço público. Veja o que cada uma recebe e por que a porta publicada não funciona.</p>
+    <p class="so-simples">🌲 Uma fibra atende muitas casas. O divisor reparte a luz.</p>
+    <div class="pref-bar" role="group" aria-label="Preferências de leitura"><button type="button" class="pref-btn" id="pref-movimento" aria-pressed="false">✋ Sem movimento</button></div>
+    <details class="theory-details">
+      <summary class="theory-summary"><span>📖 Teoria em resumo</span><span class="seta" aria-hidden="true">▼</span></summary>
+      <div class="theory-grid">
+        <div class="theory-card"><strong>OLT</strong>Equipamento do provedor. Coordena a subida.</div>
+        <div class="theory-card"><strong>Divisor</strong>Peça passiva, sem energia. Reparte a luz e soma as subidas.</div>
+        <div class="theory-card"><strong>TDMA</strong>Na subida, cada ONT tem um horário para não bater com a vizinha.</div>
+        <div class="theory-card"><strong>CGNAT</strong>Segundo NAT, no provedor. Muitas casas, um IP público.</div>
+      </div>
+    </details>
+<section class="ac-card"><div id="cena"></div></section>
+<section class="ac-card"><h3>Conta da luz e da banda</h3><div class="ajustes"><label>Casas por porta<select id="n"><option>8</option><option>16</option><option>32</option><option selected>64</option><option>128</option></select></label><label>Fibra: <span id="ko"></span><input type="range" id="k" min="1" max="30" value="10"></label><label>Portas por casa no CGNAT<select id="p"><option>512</option><option selected>1024</option><option>2048</option><option>4096</option></select></label></div><div id="ns"></div><p class="ac-explica" id="ex" aria-live="polite" style="min-height:4rem"></p></section>
+    <nav class="prox" aria-label="Voltar ao texto"><a href="../encontros/e24.html">Texto do encontro 24</a></nav>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-container">
+      <p class="footer-brand">Redes de Computadores I · Profª Angelita Rettore de Araujo</p>
+      <p class="footer-pill">IFC Campus Videira</p>
+      <p class="footer-year">© 2027 · Bacharelado em Ciência da Computação</p>
+    </div>
+  </footer>
+  <script src="../js/icones.js"></script>
+  <script src="../js/redes1.js"></script>
+  <script>
+(function () {
+'use strict';
+var $ = R1.$;
+R1.cena({ w: 960, h: 410, rot: 'Três casas, divisor óptico, OLT, CGNAT e Internet', nos: { a: { x: 90, y: 70, i: 'ont', r: 'Casa A', s: '100.72.3.9' }, b: { x: 90, y: 195, i: 'ont', r: 'Casa B', s: '100.72.3.10' }, c: { x: 90, y: 320, i: 'ont', r: 'Casa C', s: '100.72.3.11' }, d: { x: 320, y: 195, i: 'splitter', r: 'Divisor', s: 'passivo' }, o: { x: 520, y: 195, i: 'olt', r: 'OLT', s: 'central' }, n: { x: 710, y: 195, i: 'roteador', r: 'CGNAT', s: '203.0.113.50' }, i: { x: 885, y: 195, i: 'servidor', r: 'Internet' } }, elos: [['a', 'd', { k: 'fibra' }], ['b', 'd', { k: 'fibra' }], ['c', 'd', { k: 'fibra' }], ['d', 'o', { k: 'fibra', r: 'até 20 km', dy: 44 }], ['o', 'n'], ['n', 'i']],
+  passos: [
+    { t: 'Descida: a luz vai para todos', x: 'A OLT envia um quadro para a casa B. O divisor não escolhe: a luz chega às três.', p: [{ v: ['o', 'd'], r: 'para B' }, { v: ['d', 'a'], r: 'para B' }, { v: ['d', 'b'], r: 'para B' }, { v: ['d', 'c'], r: 'para B' }] },
+    { t: 'Só B aproveita', x: 'A e C descartam o que não é delas. E mesmo que tentassem ler, o conteúdo está cifrado com a chave da ONT de B.', on: ['b'], notas: { a: 'descarta', b: 'aceita', c: 'descarta' } },
+    { t: 'Subida: cada um na sua vez', x: 'Se duas ONTs transmitissem juntas, os sinais bateriam no divisor. A OLT distribui horários e mede a distância de cada casa para acertar o relógio.', p: [{ v: ['a', 'd'], r: 'vez 1' }], notas: { a: 'fala agora', b: 'espera', c: 'espera' }, tab: [{ titulo: 'Horários da subida', cols: ['Vez', 'Quem fala'], lin: [['1', 'Casa A'], ['2', 'Casa C (tem mais a enviar)'], ['3', 'Casa C'], ['4', 'Casa B']], sel: 0 }] },
+    { t: 'Na saída, outro NAT', x: 'A WAN da casa A tem 100.72.3.9, que não vale na Internet. O CGNAT troca por um IP público dividido.', p: [{ v: ['o', 'n'], r: '100.72.3.9' }, { v: ['n', 'i'], r: '203.0.113.50' }], notas: {}, tab: [{ titulo: 'Quem usa 203.0.113.50', cols: ['Casa', 'Faixa de portas'], lin: [['A', '1.024 a 2.047'], ['B', '2.048 a 3.071'], ['C', '3.072 a 4.095']] }] },
+    { t: 'A porta publicada não funciona', x: 'A casa A publicou uma porta no roteador dela. A conexão de fora chega ao CGNAT, que não conhece essa regra, e morre ali. A solução não está dentro da casa.', p: [{ v: ['i', 'n'], r: '→ câmera de A', k: 'mal', perde: true }] },
+    { t: 'Quem fez o quê?', x: 'Um site vê só 203.0.113.50 e a porta. Para saber qual casa foi, o provedor guarda o registro de portas e horários. Sem a porta, o registro não identifica ninguém.', on: ['n'] }] });
+function des() {
+  var n = +$('#n').value, k = +$('#k').value, p = +$('#p').value, div = { 8: 10.5, 16: 13.8, 32: 17.1, 64: 20.5, 128: 23.8 }[n], t = div + k * 0.35 + 1.5; $('#ko').textContent = k + ' km';
+  R1.nums('#ns', [['Descida, todos baixando', R1.n(2488 / n, 0) + ' Mb/s por casa'], ['Perda total da luz', R1.n(t, 1) + ' dB', 1], ['Folga até 28 dB', R1.n(28 - t, 1) + ' dB'], ['Casas por IP público', R1.n(Math.floor(64512 / p))]]);
+  $('#ex').textContent = t > 28 ? '✕ A perda passa do limite de 28 dB da classe B+. Menos casas por porta, fibra mais curta ou equipamento de classe maior.' : 28 - t < 3 ? '⚠ Funciona, mas a folga é menor que 3 dB. Um conector sujo ou uma dobra na fibra derruba clientes.' : '✔ Há folga para emendas e envelhecimento.';
+}
+['n', 'k', 'p'].forEach(function (i) { $('#' + i).addEventListener('input', des); }); des();
+})();
+  </script>
+</body>
+</html>

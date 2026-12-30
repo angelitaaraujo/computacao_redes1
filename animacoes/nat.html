@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NAT e publicação de porta — Redes de Computadores I</title>
+  <meta name="description" content="Dois aparelhos, um endereço público. Siga a tabela e tente entrar de fora.">
+  <link rel="icon" href="../index_files/logotipo.png">
+  <link rel="stylesheet" href="../css/basecoat.css">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/animacoes.css">
+  <script src="../js/tema.js"></script>
+  <link rel="stylesheet" href="../css/acessibilidade.css">
+  <link rel="stylesheet" href="../css/redes1.css">
+  <script src="../js/acessibilidade.js" defer></script>
+  <script src="../js/visao.js" defer></script>
+</head>
+<body>
+  <a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
+  <header class="futuristic-header" role="banner">
+    <div class="top-bar-flex">
+      <div class="brand-title"><span>🎭 NAT e publicação de porta</span><span class="brand-badge">E24</span></div>
+      <div class="control-group" role="group" aria-label="Controles da página">
+        <a class="btn-icon" href="index.html" aria-label="Voltar para Animações">← Voltar</a>
+        <button type="button" id="btn-som" class="btn-icon" aria-pressed="true" title="Ativar ou desativar o som"><span id="som-icone">🔊 Som ativo</span></button>
+        <div class="zoom-group" role="group" aria-label="Zoom">
+          <button type="button" id="zoom-menos" class="btn-icon" aria-label="Diminuir o zoom" title="Diminuir">−</button>
+          <button type="button" id="zoom-reset" class="btn-icon">🔍 100%</button>
+          <button type="button" id="zoom-mais" class="btn-icon" aria-label="Aumentar o zoom" title="Aumentar">+</button>
+        </div>
+        <button type="button" id="theme-toggle" class="btn-icon" aria-label="Alternar tema claro e escuro">🌓 Tema</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="anim-main" id="conteudo">
+    <nav class="anim-breadcrumb" aria-label="Você está em"><a href="../index.html">Início</a> › <a href="index.html">Animações</a> › NAT e publicação de porta</nav>
+    <div class="anim-titulo"><h2>NAT e publicação de porta</h2><span class="quadradinhos" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></div>
+    <p class="anim-sub">Acompanhe os endereços antes e depois do roteador, na ida e na volta.</p>
+    <p class="so-simples">🎭 O roteador troca o endereço na saída e destroca na volta.</p>
+    <div class="pref-bar" role="group" aria-label="Preferências de leitura"><button type="button" class="pref-btn" id="pref-movimento" aria-pressed="false">✋ Sem movimento</button></div>
+    <details class="theory-details">
+      <summary class="theory-summary"><span>📖 Teoria em resumo</span><span class="seta" aria-hidden="true">▼</span></summary>
+      <div class="theory-grid">
+        <div class="theory-card"><strong>Tradução</strong>Troca IP e porta de origem na saída, e de destino na volta.</div>
+        <div class="theory-card"><strong>Tabela</strong>Cada linha nasce de uma conexão que começou dentro.</div>
+        <div class="theory-card"><strong>Sem linha, sem entrada</strong>Quem começa de fora não acha tradução e é descartado.</div>
+        <div class="theory-card"><strong>Publicar porta</strong>Uma linha fixa, criada à mão, para um servidor interno.</div>
+      </div>
+    </details>
+<section class="ac-card"><div id="cena"></div></section>
+    <nav class="prox" aria-label="Voltar ao texto"><a href="../encontros/e24.html">Texto do encontro 24</a></nav>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-container">
+      <p class="footer-brand">Redes de Computadores I · Profª Angelita Rettore de Araujo</p>
+      <p class="footer-pill">IFC Campus Videira</p>
+      <p class="footer-year">© 2027 · Bacharelado em Ciência da Computação</p>
+    </div>
+  </footer>
+  <script src="../js/icones.js"></script>
+  <script src="../js/redes1.js"></script>
+  <script>
+(function () {
+'use strict';
+var T = function (l, s) { return { titulo: 'Tabela NAT do roteador', cols: ['Dentro', 'Fora', 'Destino'], lin: l.length ? l : [['(vazia)', '', '']], sel: s }; }, C = function (o, d) { return { titulo: 'Cabeçalho neste trecho', cols: ['Origem', 'Destino'], lin: [[o, d]] }; };
+var a = ['192.168.0.12:51000', '203.0.113.7:40001', '198.51.100.9:443'], b = ['192.168.0.15:51000', '203.0.113.7:40002', '198.51.100.9:443'], f = ['192.168.0.20:554 (fixa)', '203.0.113.7:8554', 'qualquer um'];
+R1.cena({ w: 920, h: 390, rot: 'Dois aparelhos, uma câmera, roteador doméstico e a Internet', nos: { a: { x: 95, y: 70, i: 'pc', r: 'PC', s: '192.168.0.12' }, b: { x: 95, y: 185, i: 'celular', r: 'Celular', s: '192.168.0.15' }, c: { x: 95, y: 300, i: 'servidor', r: 'Câmera', s: '192.168.0.20' }, r: { x: 430, y: 185, i: 'roteador-domestico', r: 'Roteador', s: 'dentro 192.168.0.1|fora 203.0.113.7' }, s: { x: 800, y: 95, i: 'servidor', r: 'Site', s: '198.51.100.9' }, z: { x: 800, y: 285, i: 'notebook', r: 'Alguém de fora', s: '192.0.2.44' } }, elos: [['a', 'r'], ['b', 'r'], ['c', 'r'], ['r', 's'], ['r', 'z']],
+  passos: [
+    { t: 'O PC abre um site', x: 'A origem é um endereço privado. Se saísse assim, a resposta não teria como voltar.', p: [{ v: ['a', 'r'], r: '.12:51000' }], tab: [T([]), C(a[0], a[2])] },
+    { t: 'O roteador traduz', x: 'Ele troca o IP e a porta de origem e anota a troca. Para o site, quem fala é 203.0.113.7.', p: [{ v: ['r', 's'], r: '203.0.113.7:40001' }], tab: [T([a], 0), C(a[1], a[2])] },
+    { t: 'O celular, na mesma porta', x: 'Por coincidência, o celular também escolheu a porta 51000. O roteador usa outra porta pública para não confundir.', p: [{ v: ['b', 'r', 's'], r: 'porta 40002' }], tab: [T([a, b], 1), C(b[1], b[2])] },
+    { t: 'A resposta chega', x: 'O site responde para a porta 40001. O roteador procura na tabela e acha o PC.', p: [{ v: ['s', 'r'], r: '→ :40001', k: 'resp' }], tab: [T([a, b], 0), C(a[2], a[1])] },
+    { t: 'Destroca e entrega', x: 'O destino volta a ser o endereço privado. O PC nem percebe que houve troca.', p: [{ v: ['r', 'a'], r: '→ .12:51000', k: 'resp' }], tab: [T([a, b], 0), C(a[2], a[0])] },
+    { t: 'Alguém de fora tenta a câmera', x: 'Chega um pacote para 203.0.113.7:8554. Nenhuma linha combina, e o roteador descarta. É efeito colateral, não proteção planejada.', p: [{ v: ['z', 'r'], r: '→ :8554', k: 'mal', perde: true }], tab: [T([a, b]), C('192.0.2.44:60100', '203.0.113.7:8554')] },
+    { t: 'Publicar a porta', x: 'O dono cria uma linha fixa: o que chegar na 8554 vai para a câmera, porta 554.', on: ['r'], tab: [T([a, b, f], 2)] },
+    { t: 'Agora entra. Quem?', x: 'Entra o dono, e entra qualquer pessoa do mundo que ache a porta. Robôs varrem a Internet inteira o dia todo. Uma VPN no lugar da porta aberta pede chave antes de mostrar a câmera.', p: [{ v: ['z', 'r', 'c'], r: '→ câmera', k: 'mal' }], tab: [T([a, b, f], 2), C('192.0.2.44:60100', '192.168.0.20:554')] }] });
+})();
+  </script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Laboratório: plano de endereçamento — Redes de Computadores I</title>
+  <meta name="description" content="O seu plano aguenta a empresa crescer sem renumerar tudo?">
+  <link rel="icon" href="../index_files/logotipo.png">
+  <link rel="stylesheet" href="../css/basecoat.css">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/animacoes.css">
+  <script src="../js/tema.js"></script>
+  <link rel="stylesheet" href="../css/acessibilidade.css">
+  <link rel="stylesheet" href="../css/redes1.css">
+  <script src="../js/acessibilidade.js" defer></script>
+  <script src="../js/visao.js" defer></script>
+</head>
+<body>
+  <a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
+  <header class="futuristic-header" role="banner">
+    <div class="top-bar-flex">
+      <div class="brand-title"><span>🗺️ Laboratório: plano de endereçamento</span><span class="brand-badge">E23</span></div>
+      <div class="control-group" role="group" aria-label="Controles da página">
+        <a class="btn-icon" href="index.html" aria-label="Voltar para Encontros">← Voltar</a>
+        <button type="button" id="btn-som" class="btn-icon" aria-pressed="true" title="Ativar ou desativar o som"><span id="som-icone">🔊 Som ativo</span></button>
+        <div class="zoom-group" role="group" aria-label="Zoom">
+          <button type="button" id="zoom-menos" class="btn-icon" aria-label="Diminuir o zoom" title="Diminuir">−</button>
+          <button type="button" id="zoom-reset" class="btn-icon">🔍 100%</button>
+          <button type="button" id="zoom-mais" class="btn-icon" aria-label="Aumentar o zoom" title="Aumentar">+</button>
+        </div>
+        <button type="button" id="theme-toggle" class="btn-icon" aria-label="Alternar tema claro e escuro">🌓 Tema</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="anim-main" id="conteudo">
+    <nav class="anim-breadcrumb" aria-label="Você está em"><a href="../index.html">Início</a> › <a href="index.html">Encontros</a> › Laboratório: plano de endereçamento</nav>
+    <div class="anim-titulo"><h2>Laboratório: plano de endereçamento</h2><span class="quadradinhos" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></div>
+    <p><span class="selo e">Encontro 23</span><span class="selo">Módulo 3 · Rede: IP e endereçamento</span><span class="selo">Degrau: 3 Acesso</span></p>
+    <p class="so-simples">🗺️ Hoje você divide o seu bloco e monta a rede com ele.</p>
+    <article class="aula-corpo">
+    <div class="decisao"><b>Pergunta do encontro</b>O seu plano aguenta a empresa crescer sem renumerar tudo?</div>
+    <div class="caixa fato"><p class="tit">Ao final você consegue</p><ul><li>produzir um plano VLSM completo</li><li>configurar o plano em roteadores e PCs</li><li>achar o erro no plano de outra pessoa</li><li>justificar o espaço deixado para crescer</li></ul></div>
+<h3>A atividade</h3>
+<a class="ver-anim" href="../praticas/a4.html"><span class="ic" aria-hidden="true">✂️</span><span><b>A4 · Plano de endereçamento da AngelCorp</b><small>Um bloco só seu, seis redes, um plano com erros para corrigir e uma filial que vai crescer.</small></span></a>
+<h3>Conferir sem gabarito</h3>
+<p>Um plano certo passa em cinco perguntas:</p>
+<ol>
+<li>Cada rede começa num múltiplo do próprio tamanho?</li>
+<li>A difusão de uma é <strong>menor</strong> que o começo da seguinte?</li>
+<li>Todas estão dentro do bloco original?</li>
+<li>Cabem os hosts, mais o gateway?</li>
+<li>O que sobrou está num bloco contínuo, ou em migalhas?</li>
+</ol>
+<p>Se as cinco respostas são sim, você não precisa que ninguém confirme. É assim que se trabalha de verdade.</p>
+<h3>Comandos no Packet Tracer</h3>
+<pre tabindex="0"><code>! ---- roteador ----
+interface gi0/0
+ ip address 192.168.40.1 255.255.255.0
+ no shutdown
+interface s0/0/0
+ ip address 192.168.41.225 255.255.255.252
+ no shutdown
+
+! rota para uma rede do outro lado (assunto do encontro 26)
+ip route 192.168.41.0 255.255.255.128 192.168.41.226
+
+! ---- conferir ----
+show ip interface brief
+show ip route
+ping 192.168.41.226
+</code></pre>
+<h3>Quando não funciona</h3>
+<div class="tab-rola"><table class="tab">
+<thead>
+<tr>
+<th>Sintoma</th>
+<th>Causa provável</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>% 192.168.41.0 overlaps with ...</code></td>
+<td>duas interfaces na mesma sub-rede: o plano tem sobreposição</td>
+</tr>
+<tr>
+<td><code>Bad mask /25 for address ...</code></td>
+<td>você usou o endereço de rede ou o de difusão no host</td>
+</tr>
+<tr>
+<td>O ping vai ao gateway, mas não passa dele</td>
+<td>falta rota, na ida <strong>ou na volta</strong></td>
+</tr>
+<tr>
+<td>Alguns PCs falam, outros não</td>
+<td>máscara diferente entre os PCs</td>
+</tr>
+</tbody>
+</table></div>
+<div class="caixa decidir"><p class="tit">🏢 Decidir na AngelCorp · Espaço para crescer: onde deixar?</p><p>Dois jeitos: deixar <strong>folga dentro</strong> de cada sub-rede, ou deixar <strong>um bloco livre</strong> no fim.</p>
+<p>A folga dentro evita mexer em máscara depois. O bloco livre serve a qualquer um que crescer, mas dá trabalho. Qual vocês escolheriam para a produção? E para as câmeras?</p></div>
+<div class="caixa seguranca"><p class="tit">🔒 Segurança · Documento de endereços é informação sensível</p><p>O plano mostra onde estão servidores, câmeras e gerência. Guarde com controle de acesso, e não em página pública nem em planilha aberta por link. O que se publica num trabalho da faculdade deve ser inventado, como o desta atividade.</p></div>
+<h3>Teste rápido</h3>
+<div class="quiz"><p class="q">O PC tem 192.168.41.130/26 e gateway 192.168.41.1. O que está errado?</p><button type="button" data-o="1" data-f="A rede do PC vai de .128 a .191.">O gateway está em outra sub-rede</button><button type="button" data-o="0" data-f="A difusão é .191.">O IP do PC é o de difusão</button><button type="button" data-o="0" data-f="O PC não consegue fazer ARP para um gateway de fora.">Nada</button><p class="fb" role="status"></p></div>
+<div class="quiz"><p class="q">Sobraram os blocos .240/29 e .252/30. Cabe uma rede de 10 hosts?</p><button type="button" data-o="0" data-f="Eles não são contínuos nem alinhados.">Sim, são 12 endereços</button><button type="button" data-o="1" data-f="Para 10 hosts é preciso um /28 inteiro e alinhado.">Não</button><button type="button" data-o="0" data-f="Dois pedaços separados não formam uma sub-rede.">Sim, usando os dois juntos</button><p class="fb" role="status"></p></div>
+    <div class="caixa fato"><p class="tit">📚 Para ler</p><p>Anotações dos encontros 21 e 22. Consulta rápida, tabela de máscaras.</p></div>
+    <nav class="prox" aria-label="Outros encontros"><a href="e22.html">← E22 · Sub-redes e VLSM</a><a href="e24.html">E24 · DHCP, NAT, CGNAT e a fibra do provedor →</a></nav>
+    </article>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-container">
+      <p class="footer-brand">Redes de Computadores I · Profª Angelita Rettore de Araujo</p>
+      <p class="footer-pill">IFC Campus Videira</p>
+      <p class="footer-year">© 2027 · Bacharelado em Ciência da Computação</p>
+    </div>
+  </footer>
+  <script src="../js/icones.js"></script>
+  <script src="../js/redes1.js"></script>
+  <script src="../js/glossario.js"></script>
+</body>
+</html>
