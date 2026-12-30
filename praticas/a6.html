@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Política de BGP — Redes de Computadores I</title>
+  <meta name="description" content="Mude o caminho da Internet com prepend e preferência local, e feche um vazamento de rotas.">
+  <link rel="icon" href="../index_files/logotipo.png">
+  <link rel="stylesheet" href="../css/basecoat.css">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/animacoes.css">
+  <script src="../js/tema.js"></script>
+  <link rel="stylesheet" href="../css/acessibilidade.css">
+  <link rel="stylesheet" href="../css/redes1.css">
+  <script src="../js/acessibilidade.js" defer></script>
+  <script src="../js/visao.js" defer></script>
+</head>
+<body>
+  <a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
+  <header class="futuristic-header" role="banner">
+    <div class="top-bar-flex">
+      <div class="brand-title"><span>⚖️ Política de BGP</span><span class="brand-badge">A6</span></div>
+      <div class="control-group" role="group" aria-label="Controles da página">
+        <a class="btn-icon" href="index.html" aria-label="Voltar para Práticas">← Voltar</a>
+        <button type="button" id="btn-som" class="btn-icon" aria-pressed="true" title="Ativar ou desativar o som"><span id="som-icone">🔊 Som ativo</span></button>
+        <div class="zoom-group" role="group" aria-label="Zoom">
+          <button type="button" id="zoom-menos" class="btn-icon" aria-label="Diminuir o zoom" title="Diminuir">−</button>
+          <button type="button" id="zoom-reset" class="btn-icon">🔍 100%</button>
+          <button type="button" id="zoom-mais" class="btn-icon" aria-label="Aumentar o zoom" title="Aumentar">+</button>
+        </div>
+        <button type="button" id="theme-toggle" class="btn-icon" aria-label="Alternar tema claro e escuro">🌓 Tema</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="anim-main" id="conteudo">
+    <nav class="anim-breadcrumb" aria-label="Você está em"><a href="../index.html">Início</a> › <a href="index.html">Práticas</a> › Política de BGP</nav>
+    <div class="anim-titulo"><h2>A6 · Política de BGP</h2><span class="quadradinhos" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></div>
+    <p><span class="selo e">A6</span><span class="selo">Encontro 32</span><span class="selo">Bancada</span></p>
+    <p class="so-simples">⚖️ Mude uma regra por vez. Preveja o caminho. Depois confira.</p>
+    <article class="aula-corpo">
+    <div class="decisao"><b>Missão</b>Você administra redes que se ligam a outras. Faça o tráfego seguir a sua política, descubra quem tem a última palavra e conserte um cliente que virou trânsito de graça.</div>
+<h3>Como a atividade funciona</h3>
+<ul>
+<li>A ferramenta é a <a href="https://angelitaaraujo.github.io/bancada/">Bancada</a>. Os cenários já vêm prontos nos exemplos.</li>
+<li>Cada pessoa tem valores e perguntas próprios.</li>
+<li>Escreva a previsão <strong>antes</strong> de rodar. Previsão errada bem explicada vale mais que resposta sem motivo.</li>
+<li>A entrega é o projeto salvo pela Bancada e um texto, no Moodle, sem foto.</li>
+</ul>
+    <section class="ac-card" id="matricula-caixa" aria-label="Matrícula"></section>
+    <section id="valores" hidden>
+<section class="ac-card"><h3>Seus valores</h3><div id="tv"></div></section>
+    </section>
+<h3>Parte 1. Cinco sistemas autônomos</h3>
+<p>Abra o exemplo <strong>BGP: cinco sistemas autônomos e um enlace que cai</strong>.</p>
+<p>O cenário já traz uma queda programada: o enlace R2–R4 cai aos 3 segundos. Nas previsões A, B e C, olhe o <strong>primeiro</strong> traceroute, que sai antes da queda.</p>
+<ol>
+<li><strong>Previsão A.</strong> Antes de rodar, escreva os dois AS-PATH que o AS 100 conhece até a rede do AS 400, e qual ele escolhe.</li>
+<li>Rode e confira no botão <strong>BGP</strong> e no traceroute.</li>
+<li><strong>Previsão B.</strong> No roteador do AS 400, ponha o seu valor de prepend para o vizinho AS 200. Escreva o AS-PATH novo e o caminho escolhido. Depois rode.</li>
+<li><strong>Previsão C.</strong> Mantenha o prepend. No AS 100, ponha a sua preferência local na rota que vem do AS 200. Quem vence, o prepend do AS 400 ou a preferência do AS 100? Rode.</li>
+<li><strong>Previsão D.</strong> Volte tudo ao original e derrube, no botão BGP, a sessão da sua tabela. O caminho entre AS 100 e AS 400 muda? Por quê?</li>
+</ol>
+<div class="tab-rola"><table class="tab">
+<thead>
+<tr>
+<th>Previsão</th>
+<th>O que escrevi antes</th>
+<th>O que aconteceu</th>
+<th>Por quê</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>B</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>C</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>D</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3>Parte 2. O cliente que virou trânsito</h3>
+<p>Abra o exemplo <strong>BGP: política de trânsito</strong>.</p>
+<ol>
+<li>Anote o caminho do PC de Q até o servidor de P.</li>
+<li>No roteador A, apague as duas relações e deixe "sem relação". Rode de novo. O que mudou, e <strong>por que Q prefere</strong> o caminho por A?</li>
+<li>Conserte <strong>sem</strong> recolocar as relações: use a lista de prefixos indicada na sua tabela. Mostre que o caminho voltou.</li>
+<li>Agora recoloque as relações. Qual das duas soluções você deixaria em uma empresa com 400 prefixos? Por quê?</li>
+</ol>
+<h3>O que entregar</h3>
+<ul>
+<li>A tabela de previsões.</li>
+<li>O projeto da Parte 2 com o conserto do item 3.</li>
+<li>As respostas dos itens 2 e 4.</li>
+<li>Um parágrafo: o que o RPKI teria evitado nesta atividade, e o que ele <strong>não</strong> evitaria.</li>
+</ul>
+    <nav class="prox"><a href="../encontros/e32.html">← Texto do encontro 32</a></nav>
+    </article>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-container">
+      <p class="footer-brand">Redes de Computadores I · Profª Angelita Rettore de Araujo</p>
+      <p class="footer-pill">IFC Campus Videira</p>
+      <p class="footer-year">© 2027 · Bacharelado em Ciência da Computação</p>
+    </div>
+  </footer>
+  <script src="../js/icones.js"></script>
+  <script src="../js/redes1.js"></script>
+  <script src="../js/glossario.js"></script>
+  <script>
+(function () {
+'use strict';
+R1.atividade('A6', function (g) {
+  var s = g.de([['AS 100 – AS 200'], ['AS 100 – AS 300'], ['AS 300 – AS 500'], ['AS 500 – AS 400'], ['AS 200 – AS 400']]);
+  R1.$('#tv').innerHTML = R1.tabela({ cols: ['Item', 'Seu valor'], lin: [['Previsão B: prepend do AS 400 para o AS 200', g.int(2, 5)], ['Previsão C: preferência local no AS 100, para o que vem do AS 200', g.int(11, 30) * 10], ['Previsão D: sessão que você derruba', s[0]], ['Parte 2, item 3: onde filtrar', g.de(['lista de <b>saída</b> em A, para o vizinho Q', 'lista de <b>entrada</b> em Q, vinda do vizinho A'])]] });
+});
+})();
+  </script>
+</body>
+</html>

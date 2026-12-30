@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Duas filiais, dois jeitos: MPLS e VPN — Redes de Computadores I</title>
+  <meta name="description" content="Siga o pacote com rótulos no provedor e com cifra pela Internet.">
+  <link rel="icon" href="../index_files/logotipo.png">
+  <link rel="stylesheet" href="../css/basecoat.css">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/animacoes.css">
+  <script src="../js/tema.js"></script>
+  <link rel="stylesheet" href="../css/acessibilidade.css">
+  <link rel="stylesheet" href="../css/redes1.css">
+  <script src="../js/acessibilidade.js" defer></script>
+  <script src="../js/visao.js" defer></script>
+</head>
+<body>
+  <a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
+  <header class="futuristic-header" role="banner">
+    <div class="top-bar-flex">
+      <div class="brand-title"><span>🚇 Duas filiais, dois jeitos: MPLS e VPN</span><span class="brand-badge">E29</span></div>
+      <div class="control-group" role="group" aria-label="Controles da página">
+        <a class="btn-icon" href="index.html" aria-label="Voltar para Animações">← Voltar</a>
+        <button type="button" id="btn-som" class="btn-icon" aria-pressed="true" title="Ativar ou desativar o som"><span id="som-icone">🔊 Som ativo</span></button>
+        <div class="zoom-group" role="group" aria-label="Zoom">
+          <button type="button" id="zoom-menos" class="btn-icon" aria-label="Diminuir o zoom" title="Diminuir">−</button>
+          <button type="button" id="zoom-reset" class="btn-icon">🔍 100%</button>
+          <button type="button" id="zoom-mais" class="btn-icon" aria-label="Aumentar o zoom" title="Aumentar">+</button>
+        </div>
+        <button type="button" id="theme-toggle" class="btn-icon" aria-label="Alternar tema claro e escuro">🌓 Tema</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="anim-main" id="conteudo">
+    <nav class="anim-breadcrumb" aria-label="Você está em"><a href="../index.html">Início</a> › <a href="index.html">Animações</a> › Duas filiais, dois jeitos: MPLS e VPN</nav>
+    <div class="anim-titulo"><h2>Duas filiais, dois jeitos: MPLS e VPN</h2><span class="quadradinhos" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></div>
+    <p class="anim-sub">O mesmo pacote entre as mesmas filiais. Compare o que é acrescentado e quem consegue ler.</p>
+    <p class="so-simples">🚇 No MPLS, o provedor cola uma etiqueta. Na VPN, você põe o pacote num envelope fechado.</p>
+    <div class="pref-bar" role="group" aria-label="Preferências de leitura"><button type="button" class="pref-btn" id="pref-movimento" aria-pressed="false">✋ Sem movimento</button></div>
+    <details class="theory-details">
+      <summary class="theory-summary"><span>📖 Teoria em resumo</span><span class="seta" aria-hidden="true">▼</span></summary>
+      <div class="theory-grid">
+        <div class="theory-card"><strong>Rótulo</strong>20 bits de número, dentro de 4 bytes. Vale só naquele enlace.</div>
+        <div class="theory-card"><strong>Dois rótulos</strong>O de fora leva até a borda certa. O de dentro diz de qual cliente é.</div>
+        <div class="theory-card"><strong>Túnel</strong>O pacote inteiro vira dado de outro pacote, com endereços públicos.</div>
+        <div class="theory-card"><strong>Quem lê?</strong>No MPLS, o provedor lê. Na VPN, só as duas pontas.</div>
+      </div>
+    </details>
+<section class="ac-card"><h3>1. MPLS do provedor</h3><div id="cena"></div></section>
+<section class="ac-card"><h3>2. VPN pela Internet</h3><div id="cena2"></div></section>
+    <nav class="prox" aria-label="Voltar ao texto"><a href="../encontros/e29.html">Texto do encontro 29</a></nav>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-container">
+      <p class="footer-brand">Redes de Computadores I · Profª Angelita Rettore de Araujo</p>
+      <p class="footer-pill">IFC Campus Videira</p>
+      <p class="footer-year">© 2027 · Bacharelado em Ciência da Computação</p>
+    </div>
+  </footer>
+  <script src="../js/icones.js"></script>
+  <script src="../js/redes1.js"></script>
+  <script>
+(function () {
+'use strict';
+var Q = function (l) { return [{ titulo: 'O que vai no fio neste trecho', cols: ['Rótulo de fora', 'Rótulo de dentro', 'IP origem → destino'], lin: [l] }]; }, ip = '10.8.0.5 → 10.8.4.9';
+R1.cena({ w: 960, h: 330, rot: 'Matriz, borda, miolo e borda do provedor, filial', nos: { a: { x: 80, y: 90, i: 'roteador', r: 'Matriz (CE)', s: 'AngelCorp' }, z: { x: 80, y: 235, i: 'roteador', r: 'Outra empresa', s: 'também 10.8.0.0/16' }, p: { x: 290, y: 160, i: 'pe', r: 'PE 1' }, m: { x: 480, y: 160, i: 'roteador', r: 'P (miolo)' }, q: { x: 670, y: 160, i: 'pe', r: 'PE 2' }, b: { x: 880, y: 160, i: 'roteador', r: 'Filial (CE)', s: 'AngelCorp' } }, elos: [['a', 'p'], ['z', 'p'], ['p', 'm'], ['m', 'q'], ['q', 'b']],
+  passos: [
+    { t: 'IP comum até a borda', x: 'A matriz envia um pacote normal. Ela não sabe que existe MPLS.', p: [{ v: ['a', 'p'], r: 'IP' }], tab: Q(['—', '—', ip]) },
+    { t: 'PE 1 põe dois rótulos', x: 'A porta por onde o pacote entrou diz de qual cliente ele é. PE 1 consulta a tabela daquele cliente e cola os rótulos.', on: ['p'], tab: [{ titulo: 'Tabelas separadas em PE 1', cols: ['Cliente', 'Destino', 'Vai para', 'Rótulo de dentro'], lin: [['AngelCorp', '10.8.4.0/24', 'PE 2', '101'], ['Outra empresa', '10.8.4.0/24', 'PE 3', '202']], sel: 0 }] },
+    { t: 'O miolo troca o de fora', x: 'O roteador P só olha o rótulo 17, troca por 23 e segue. Ele nem conhece as redes dos clientes.', p: [{ v: ['p', 'm'], r: '17 | 101 | IP' }], tab: Q(['17', '101', ip]) },
+    { t: 'Chega à outra borda', x: 'O rótulo de dentro continua 101. PE 2 sabe que 101 é da AngelCorp.', p: [{ v: ['m', 'q'], r: '23 | 101 | IP' }], tab: Q(['23', '101', ip]) },
+    { t: 'Sai IP comum', x: 'PE 2 tira os rótulos e entrega. A outra empresa, com os mesmos endereços, nunca se mistura.', p: [{ v: ['q', 'b'], r: 'IP' }], tab: Q(['—', '—', ip]) },
+    { t: '⚠ Separado não é secreto', x: 'O pacote atravessou o provedor em texto claro. Quem opera o miolo pode ler. Dado sensível pede cifra por cima.', on: ['m'], notas: { m: 'consegue ler' } }] });
+var V = function (l) { return [{ titulo: 'Cabeçalhos neste trecho', cols: ['Por fora', 'Por dentro', 'Dá para ler o de dentro?'], lin: [l] }]; };
+R1.cena({ alvo: '#cena2', teclado: false, w: 960, h: 300, rot: 'PC da matriz, roteador, Internet, roteador da filial, servidor', nos: { a: { x: 75, y: 130, i: 'pc', r: 'PC', s: '10.8.0.5' }, p: { x: 275, y: 130, i: 'roteador', r: 'Roteador matriz', s: '200.1.1.1' }, m: { x: 480, y: 130, i: 'lan-generica', r: 'Internet', s: 'vários provedores' }, q: { x: 685, y: 130, i: 'roteador', r: 'Roteador filial', s: '198.51.100.2' }, b: { x: 885, y: 130, i: 'servidor', r: 'Servidor', s: '10.8.4.9' } }, elos: [['a', 'p'], ['p', 'm'], ['m', 'q'], ['q', 'b']],
+  passos: [
+    { t: 'Os dois combinam as chaves', x: 'Antes dos dados, os roteadores se autenticam e combinam chaves novas. Sem isso, não há túnel.', p: [{ v: ['p', 'm', 'q'], r: 'chaves', k: 'ctrl' }] },
+    { t: 'O PC envia normalmente', x: 'O PC não sabe do túnel. O destino é privado e não existe na Internet.', p: [{ v: ['a', 'p'], r: ip.replace(/10\.8\./g, '.') }], tab: V(['10.8.0.5 → 10.8.4.9', '—', 'sim, aqui é a rede interna']) },
+    { t: 'Envelope fechado', x: 'O roteador cifra o pacote inteiro e põe outro cabeçalho IP, com os endereços públicos. Somou uns 60 a 75 bytes.', p: [{ v: ['p', 'm'], r: '🔒 cifrado' }], tab: V(['200.1.1.1 → 198.51.100.2', '10.8.0.5 → 10.8.4.9', 'não']) },
+    { t: 'No meio do caminho', x: 'Os provedores veem que as duas pontas conversam, quando e quanto. Não veem quem, nem o quê.', p: [{ v: ['m', 'q'], r: '🔒 cifrado' }], notas: { m: 'vê só as pontas' } },
+    { t: 'Abre e entrega', x: 'A filial confere, decifra e entrega o pacote original.', p: [{ v: ['q', 'b'], r: 'IP original' }], notas: {}, tab: V(['10.8.0.5 → 10.8.4.9', '—', 'sim, aqui é a rede interna']) }] });
+})();
+  </script>
+</body>
+</html>

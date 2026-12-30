@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OSPF, áreas, MPLS e VPN — Redes de Computadores I</title>
+  <meta name="description" content="Como o provedor liga duas filiais como se houvesse um cabo entre elas?">
+  <link rel="icon" href="../index_files/logotipo.png">
+  <link rel="stylesheet" href="../css/basecoat.css">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/animacoes.css">
+  <script src="../js/tema.js"></script>
+  <link rel="stylesheet" href="../css/acessibilidade.css">
+  <link rel="stylesheet" href="../css/redes1.css">
+  <script src="../js/acessibilidade.js" defer></script>
+  <script src="../js/visao.js" defer></script>
+</head>
+<body>
+  <a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
+  <header class="futuristic-header" role="banner">
+    <div class="top-bar-flex">
+      <div class="brand-title"><span>🛤️ OSPF, áreas, MPLS e VPN</span><span class="brand-badge">E29</span></div>
+      <div class="control-group" role="group" aria-label="Controles da página">
+        <a class="btn-icon" href="index.html" aria-label="Voltar para Encontros">← Voltar</a>
+        <button type="button" id="btn-som" class="btn-icon" aria-pressed="true" title="Ativar ou desativar o som"><span id="som-icone">🔊 Som ativo</span></button>
+        <div class="zoom-group" role="group" aria-label="Zoom">
+          <button type="button" id="zoom-menos" class="btn-icon" aria-label="Diminuir o zoom" title="Diminuir">−</button>
+          <button type="button" id="zoom-reset" class="btn-icon">🔍 100%</button>
+          <button type="button" id="zoom-mais" class="btn-icon" aria-label="Aumentar o zoom" title="Aumentar">+</button>
+        </div>
+        <button type="button" id="theme-toggle" class="btn-icon" aria-label="Alternar tema claro e escuro">🌓 Tema</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="anim-main" id="conteudo">
+    <nav class="anim-breadcrumb" aria-label="Você está em"><a href="../index.html">Início</a> › <a href="index.html">Encontros</a> › OSPF, áreas, MPLS e VPN</nav>
+    <div class="anim-titulo"><h2>OSPF, áreas, MPLS e VPN</h2><span class="quadradinhos" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></div>
+    <p><span class="selo e">Encontro 29</span><span class="selo">Módulo 4 · Roteamento, BGP e SDN</span><span class="selo">Degrau: 4 WAN e 5 Internet</span></p>
+    <p class="so-simples">🛤️ O OSPF acha o caminho dentro da empresa. O MPLS e a VPN levam os dados de uma filial à outra.</p>
+    <article class="aula-corpo">
+    <div class="decisao"><b>Pergunta do encontro</b>Como o provedor liga duas filiais como se houvesse um cabo entre elas?</div>
+    <div class="caixa fato"><p class="tit">Ao final você consegue</p><ul><li>explicar vizinhança, inundação e custo no OSPF</li><li>justificar a divisão em áreas</li><li>configurar OSPF em roteadores</li><li>seguir um pacote por uma rede MPLS</li><li>escolher entre link dedicado, MPLS e VPN</li></ul></div>
+<h3>Ver primeiro</h3>
+<a class="ver-anim" href="../animacoes/ospf-areas.html"><span class="ic" aria-hidden="true">🗺️</span><span><b>OSPF: vizinhos, inundação e áreas</b><small>Do Hello ao mapa completo. E por que um cabo ruim não deve incomodar a rede toda.</small></span></a>
+<a class="ver-anim" href="../animacoes/mpls-vpn.html"><span class="ic" aria-hidden="true">🚇</span><span><b>Duas filiais, dois jeitos: MPLS e VPN</b><small>Siga o pacote com rótulos no provedor e com cifra pela Internet.</small></span></a>
+<h3>OSPF: Dijkstra na vida real</h3>
+<p>Roda dentro de <strong>uma</strong> organização (IGP), direto sobre o IP (protocolo 89).</p>
+<ol>
+<li><strong>Hello</strong> a cada 10 s: acha e mantém vizinhos. Sem Hello por 40 s, o vizinho caiu.</li>
+<li>Os vizinhos <strong>sincronizam</strong> os mapas.</li>
+<li>Cada mudança vira um aviso (<strong>LSA</strong>) inundado na área, com confirmação.</li>
+<li>Todos rodam Dijkstra e atualizam a tabela.</li>
+</ol>
+<p>Se o cabo cai, a interface avisa na hora, e a rede se recompõe em um segundo ou menos. Os 40 s só valem para falhas silenciosas.</p>
+<div class="caixa conta"><p class="tit">🧮 Conta · Custo no OSPF</p><p>Custo = taxa de referência ÷ taxa do enlace. A referência padrão é <strong>100 Mb/s</strong>:</p>
+<ul>
+<li>10 Mb/s: custo 10</li>
+<li>100 Mb/s: custo 1</li>
+<li>1 Gb/s: 0,1, que vira <strong>1</strong></li>
+<li>10 Gb/s: também <strong>1</strong></li>
+</ul>
+<p>O OSPF não vê diferença entre 100 Mb/s e 10 Gb/s! Corrija em <strong>todos</strong> os roteadores: <code>auto-cost reference-bandwidth 10000</code>. Aí 1 Gb/s custa 10 e 10 Gb/s custa 1.</p></div>
+<p>Caminhos de <strong>mesmo custo</strong> são usados juntos (<strong>ECMP</strong>). O pacote de uma mesma conexão segue sempre o mesmo caminho, para não chegar fora de ordem.</p>
+<h4>Áreas</h4>
+<p>Com centenas de roteadores, cada cabo que oscila faz todos recalcularem. A saída é dividir:</p>
+<ul>
+<li><strong>Área 0</strong> (<em>backbone</em>): todas as outras se ligam a ela.</li>
+<li><strong>ABR</strong>: roteador na fronteira. Resume a área em poucas linhas para fora.</li>
+<li>O detalhe de um cabo da área 1 <strong>não sai</strong> da área 1.</li>
+</ul>
+<p>Isso só funciona bem se os endereços foram planejados para resumir (encontro 22).</p>
+<pre tabindex="0"><code>router ospf 1
+ router-id 1.1.1.1
+ auto-cost reference-bandwidth 1000
+ network 10.0.12.0 0.0.0.3 area 0       ! máscara curinga: 0 confere, 1 ignora
+ network 10.8.1.0 0.0.0.255 area 1
+ passive-interface gi0/2                ! não manda Hello para os PCs
+ area 1 range 10.8.0.0 255.255.252.0    ! só no ABR
+
+show ip ospf neighbor       ! procure FULL
+show ip route ospf          ! [110/custo]
+</code></pre>
+<h3>MPLS: trilhos dentro do provedor</h3>
+<p>O provedor cola um <strong>rótulo</strong> de 4 bytes entre o quadro e o IP. No miolo, os roteadores olham só o rótulo, trocam por outro e seguem. O caminho (<strong>LSP</strong>) foi combinado antes.</p>
+<div class="tab-rola"><table class="tab">
+<thead>
+<tr>
+<th>Papel</th>
+<th>Onde fica</th>
+<th>O que faz</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CE</td>
+<td>na empresa</td>
+<td>fala IP comum</td>
+</tr>
+<tr>
+<td>PE</td>
+<td>borda do provedor</td>
+<td>põe e tira rótulos, separa os clientes</td>
+</tr>
+<tr>
+<td>P</td>
+<td>miolo</td>
+<td>só troca rótulos</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Por que usar?</strong> Não é velocidade, porque o IP em hardware é igualmente rápido. É <strong>controle</strong>: escolher caminho por cliente, ter desvio pronto em 50 ms e separar clientes com <strong>endereços iguais</strong>. São dois rótulos: o de fora leva até o PE certo, o de dentro diz de qual cliente é.</p>
+<h3>VPN pela Internet</h3>
+<p>Um túnel <strong>IPsec</strong> ou WireGuard entre os roteadores das filiais. O pacote privado vai <strong>cifrado</strong>, dentro de outro com endereços públicos.</p>
+<div class="caixa conta"><p class="tit">🧮 Conta · O preço do túnel</p><p>O IPsec em modo túnel soma um IP novo (20 bytes), cabeçalho, vetor inicial, enchimento e autenticação: uns 60 a 75 bytes. Se o pacote já tinha 1.500, passa do MTU e fragmenta.</p>
+<p>Solução: reduzir o MTU do túnel para cerca de 1.400 e ajustar o tamanho de segmento do TCP.</p></div>
+<div class="tab-rola"><table class="tab">
+<thead>
+<tr>
+<th></th>
+<th>Link dedicado</th>
+<th>MPLS do provedor</th>
+<th>VPN pela Internet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Garantia de banda e atraso</td>
+<td>sim</td>
+<td>sim, em contrato</td>
+<td>não</td>
+</tr>
+<tr>
+<td>Preço</td>
+<td>alto, cresce com a distância</td>
+<td>médio a alto</td>
+<td>baixo</td>
+</tr>
+<tr>
+<td>Prazo para instalar</td>
+<td>semanas ou meses</td>
+<td>semanas</td>
+<td>horas</td>
+</tr>
+<tr>
+<td>Dados cifrados</td>
+<td>não</td>
+<td><strong>não</strong></td>
+<td>sim</td>
+</tr>
+<tr>
+<td>Muitas filiais</td>
+<td>caro</td>
+<td>simples</td>
+<td>dá trabalho manter</td>
+</tr>
+</tbody>
+</table></div>
+<p>A <strong>SD-WAN</strong> junta os dois mundos: usa vários acessos comuns, mede cada um e escolhe por aplicação, com um controlador central.</p>
+<div class="caixa seguranca"><p class="tit">🔒 Segurança · MPLS não cifra</p><p>"Rede privada" no MPLS quer dizer <strong>separada</strong>, não <strong>secreta</strong>. O provedor vê tudo, e um erro de configuração mistura clientes. Dado sensível pede IPsec <strong>por cima</strong> do MPLS.</p>
+<p>No OSPF: autenticação nas mensagens e interface passiva onde só há PCs.</p></div>
+<div class="caixa decidir"><p class="tit">🏢 Decidir na AngelCorp · Estudo de caso</p><p>A AngelCorp tem matriz em Videira e filiais em Joaçaba (voz e sistema o dia todo) e Manaus (3 pessoas, usam e-mail e planilhas).</p>
+<p>Escolham a ligação de cada uma. Onde pagar por garantia, e onde não?</p></div>
+<h3>Atividade</h3>
+<a class="ver-anim" href="../praticas/a5.html"><span class="ic" aria-hidden="true">🛤️</span><span><b>A5 · OSPF com custos seus</b><small>Cinco roteadores, seis custos sorteados. Faça o Dijkstra, configure e derrube um enlace.</small></span></a>
+<h3>Teste rápido</h3>
+<div class="quiz"><p class="q">Dois enlaces, de 1 Gb/s e de 10 Gb/s, com a referência padrão do OSPF. O que acontece?</p><button type="button" data-o="0" data-f="Os dois ficam com custo 1.">O de 10 Gb/s é preferido</button><button type="button" data-o="1" data-f="A referência de 100 Mb/s não distingue acima dela.">Os dois são tratados como iguais</button><button type="button" data-o="0" data-f="Funciona, mas divide mal a carga.">O OSPF não funciona</button><p class="fb" role="status"></p></div>
+<div class="quiz"><p class="q">Um cabo oscila dentro da área 2. Quem recalcula Dijkstra?</p><button type="button" data-o="0" data-f="É o que as áreas evitam.">Todos os roteadores</button><button type="button" data-o="1" data-f="Fora dela chega apenas o resumo.">Só os roteadores da área 2</button><button type="button" data-o="0" data-f="Todos da área precisam atualizar o mapa.">Só os dois vizinhos do cabo</button><p class="fb" role="status"></p></div>
+<div class="quiz"><p class="q">Duas empresas usam 192.168.0.0/24 e o mesmo provedor MPLS. Dá conflito?</p><button type="button" data-o="0" data-f="O PE mantém uma tabela por cliente.">Sim, uma precisa trocar</button><button type="button" data-o="1" data-f="O rótulo de dentro diz de qual cliente é o pacote.">Não</button><button type="button" data-o="0" data-f="O IPsec não muda isso.">Só se usarem IPsec</button><p class="fb" role="status"></p></div>
+    <div class="caixa fato"><p class="tit">📚 Para ler</p><p>Kurose e Ross, 8ª ed., seções 5.3, 6.5 e 8.7.</p></div>
+    <nav class="prox" aria-label="Outros encontros"><a href="e28.html">← E28 · Vetor de distância e RIP</a><a href="e30.html">E30 · BGP 1: como as redes se conhecem →</a></nav>
+    </article>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-container">
+      <p class="footer-brand">Redes de Computadores I · Profª Angelita Rettore de Araujo</p>
+      <p class="footer-pill">IFC Campus Videira</p>
+      <p class="footer-year">© 2027 · Bacharelado em Ciência da Computação</p>
+    </div>
+  </footer>
+  <script src="../js/icones.js"></script>
+  <script src="../js/redes1.js"></script>
+  <script src="../js/glossario.js"></script>
+</body>
+</html>

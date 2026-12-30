@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BGP 1: como as redes se conhecem — Redes de Computadores I</title>
+  <meta name="description" content="Como um pacote de Videira acha uma rede no Japão, se ninguém tem o mapa da Internet?">
+  <link rel="icon" href="../index_files/logotipo.png">
+  <link rel="stylesheet" href="../css/basecoat.css">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/animacoes.css">
+  <script src="../js/tema.js"></script>
+  <link rel="stylesheet" href="../css/acessibilidade.css">
+  <link rel="stylesheet" href="../css/redes1.css">
+  <script src="../js/acessibilidade.js" defer></script>
+  <script src="../js/visao.js" defer></script>
+</head>
+<body>
+  <a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
+  <header class="futuristic-header" role="banner">
+    <div class="top-bar-flex">
+      <div class="brand-title"><span>🌍 BGP 1: como as redes se conhecem</span><span class="brand-badge">E30</span></div>
+      <div class="control-group" role="group" aria-label="Controles da página">
+        <a class="btn-icon" href="index.html" aria-label="Voltar para Encontros">← Voltar</a>
+        <button type="button" id="btn-som" class="btn-icon" aria-pressed="true" title="Ativar ou desativar o som"><span id="som-icone">🔊 Som ativo</span></button>
+        <div class="zoom-group" role="group" aria-label="Zoom">
+          <button type="button" id="zoom-menos" class="btn-icon" aria-label="Diminuir o zoom" title="Diminuir">−</button>
+          <button type="button" id="zoom-reset" class="btn-icon">🔍 100%</button>
+          <button type="button" id="zoom-mais" class="btn-icon" aria-label="Aumentar o zoom" title="Aumentar">+</button>
+        </div>
+        <button type="button" id="theme-toggle" class="btn-icon" aria-label="Alternar tema claro e escuro">🌓 Tema</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="anim-main" id="conteudo">
+    <nav class="anim-breadcrumb" aria-label="Você está em"><a href="../index.html">Início</a> › <a href="index.html">Encontros</a> › BGP 1: como as redes se conhecem</nav>
+    <div class="anim-titulo"><h2>BGP 1: como as redes se conhecem</h2><span class="quadradinhos" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></div>
+    <p><span class="selo e">Encontro 30</span><span class="selo">Módulo 4 · Roteamento, BGP e SDN</span><span class="selo">Degrau: 4 WAN e 5 Internet</span></p>
+    <p class="so-simples">🌍 Cada rede grande conta às vizinhas quais endereços alcança. É assim que a Internet se forma.</p>
+    <article class="aula-corpo">
+    <div class="decisao"><b>Pergunta do encontro</b>Como um pacote de Videira acha uma rede no Japão, se ninguém tem o mapa da Internet?</div>
+    <div class="caixa fato"><p class="tit">Ao final você consegue</p><ul><li>explicar o que é um sistema autônomo</li><li>descrever um anúncio BGP e seus atributos</li><li>seguir a propagação de um prefixo pelos sistemas autônomos</li><li>diferenciar eBGP e iBGP</li><li>explicar o papel do IX.br</li></ul></div>
+<h3>Ver primeiro</h3>
+<a class="ver-anim" href="../animacoes/bgp-anuncio.html"><span class="ic" aria-hidden="true">🌍</span><span><b>Um prefixo atravessa a Internet</b><small>O anúncio vai para um lado, o tráfego vem pelo outro. E um cabo cai.</small></span></a>
+<h3>Uma rede de redes</h3>
+<p>Um <strong>sistema autônomo</strong> (AS) é um conjunto de redes sob uma mesma administração, com um número único: um provedor, uma universidade, um banco, uma nuvem. São mais de 75 mil ativos. No Brasil, o <strong>NIC.br</strong> distribui os números e os blocos.</p>
+<p>Dentro do AS, o dono usa o que quiser, como o OSPF. <strong>Entre</strong> eles só existe um protocolo: o <strong>BGP</strong>. Ele é a cola da Internet.</p>
+<div class="tab-rola"><table class="tab">
+<thead>
+<tr>
+<th></th>
+<th>OSPF (dentro)</th>
+<th>BGP (entre)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Objetivo</td>
+<td>menor custo</td>
+<td>obedecer a acordos</td>
+</tr>
+<tr>
+<td>Confia nos vizinhos?</td>
+<td>sim, é a mesma empresa</td>
+<td>não</td>
+</tr>
+<tr>
+<td>Mostra</td>
+<td>todos os enlaces</td>
+<td>só o que quer mostrar</td>
+</tr>
+<tr>
+<td>Tamanho</td>
+<td>centenas de rotas</td>
+<td>cerca de 1 milhão de prefixos IPv4</td>
+</tr>
+<tr>
+<td>Transporte</td>
+<td>direto no IP</td>
+<td>TCP, porta 179</td>
+</tr>
+</tbody>
+</table></div>
+<h3>O que é um anúncio</h3>
+<p>"Para chegar a <code>203.0.113.0/24</code>, venha por mim. O caminho é AS 300, AS 500."</p>
+<p>Um anúncio é um <strong>prefixo</strong> mais <strong>atributos</strong>:</p>
+<ul>
+<li><strong>AS-PATH:</strong> a lista de sistemas autônomos do caminho. Serve para medir e para evitar laço: quem vê o <strong>próprio número</strong> na lista descarta.</li>
+<li><strong>NEXT-HOP:</strong> o endereço do roteador que é a porta de entrada do próximo AS.</li>
+<li><strong>Origem, MED, preferência local, comunidades:</strong> ajudam na escolha (encontro 31).</li>
+</ul>
+<p>Isso se chama <strong>vetor de caminho</strong>: como o vetor de distância, mas com o caminho inteiro à mostra. É por isso que o BGP não conta ao infinito.</p>
+<div class="caixa conta"><p class="tit">🧮 Conta · Seguindo um prefixo</p><p>O AS 400 anuncia <code>203.0.113.0/24</code>.</p>
+<ol>
+<li>AS 400 → AS 200: caminho <code>400</code>.</li>
+<li>AS 200 → AS 100: caminho <code>200 400</code>.</li>
+<li>AS 400 → AS 500 → AS 300 → AS 100: caminho <code>300 500 400</code>.</li>
+</ol>
+<p>O AS 100 conhece dois caminhos, com 2 e 3 saltos. Sem outra regra, usa o mais curto e <strong>só anuncia esse</strong> adiante.</p></div>
+<p>São só quatro mensagens: abrir (OPEN), anunciar ou retirar (UPDATE), manter vivo (KEEPALIVE) e erro (NOTIFICATION). Depois da carga inicial, só trafegam <strong>mudanças</strong>.</p>
+<h3>eBGP e iBGP</h3>
+<ul>
+<li><strong>eBGP:</strong> entre roteadores de AS diferentes, em geral no mesmo cabo.</li>
+<li><strong>iBGP:</strong> entre roteadores do <strong>mesmo</strong> AS, para que todos saibam o que as bordas aprenderam.</li>
+</ul>
+<p>Uma rota aprendida por iBGP <strong>não</strong> é repassada a outro iBGP, para evitar laço. Por isso todos precisam falar com todos, ou com um <strong>refletor de rotas</strong>.</p>
+<p>O roteador do miolo junta as duas peças: o BGP diz "para o Japão, saia pela borda 2", e o OSPF diz "para a borda 2, vá pela porta 3".</p>
+<h3>Trânsito, peering e IX.br</h3>
+<ul>
+<li><strong>Trânsito:</strong> você <strong>paga</strong> a um provedor para alcançar a Internet inteira.</li>
+<li><strong>Peering:</strong> dois AS trocam o tráfego <strong>entre os clientes deles</strong>, em geral sem pagar.</li>
+<li><strong>PTT ou IX:</strong> um lugar com switches onde centenas de AS se encontram. No Brasil, o <strong>IX.br</strong> tem dezenas de localidades, e a de São Paulo está entre as maiores do mundo.</li>
+</ul>
+<p>Sem um IX por perto, o tráfego entre dois provedores vizinhos pode ir a São Paulo, ou a Miami, e voltar.</p>
+<div class="caixa conta"><p class="tit">🧮 Conta · Vale a pena um IX local?</p><p>Dois provedores de Videira trocam tráfego em São Paulo: cerca de 700 km de fibra para ir e 700 para voltar, na ida <strong>e</strong> na resposta. São 2.800 km ÷ 2 × 10⁸ m/s = <strong>14 ms</strong> só de propagação. Num ponto local, menos de 1 ms. E ninguém paga transporte por esse tráfego.</p></div>
+<div class="caixa decidir"><p class="tit">🏢 Decidir na AngelCorp · Estudo de caso</p><p>A AngelCorp cresceu e tem dois provedores. Se um cai, os servidores dela somem, porque o IP é do provedor que caiu.</p>
+<p>O que muda se ela tiver um <strong>AS próprio</strong> e um <strong>bloco próprio</strong>? O que ela passa a ter que saber fazer? A partir de que tamanho isso vale a pena?</p></div>
+<div class="caixa seguranca"><p class="tit">🔒 Segurança · Tudo na base da confiança</p><p>O BGP acredita no que o vizinho diz. Em 2008, um provedor do Paquistão anunciou um pedaço dos endereços do YouTube para bloqueá-lo no país. O anúncio vazou, e o YouTube ficou fora do ar em boa parte do mundo por cerca de duas horas.</p>
+<p>O próximo encontro mostra por que isso funciona e o que já se faz contra.</p></div>
+<div class="caixa aula"><p class="tit">🧪 Em aula · Ver a Internet de verdade</p><p>Abra um serviço de consulta, como o <code>bgp.he.net</code> ou o <code>stat.ripe.net</code>. Procure o AS do IFC ou do provedor da sua casa. Anote: quantos prefixos anuncia, quem são os vizinhos e um AS-PATH até ele.</p></div>
+<h3>Teste rápido</h3>
+<div class="quiz"><p class="q">O AS 100 recebe um anúncio com o caminho "200.100.400". O que faz?</p><button type="button" data-o="1" data-f="O próprio número está no caminho: seria um laço.">Descarta</button><button type="button" data-o="0" data-f="Laço é descartado antes da comparação.">Aceita, é o mais curto</button><button type="button" data-o="0" data-f="Ninguém pode editar o caminho assim.">Remove o 100 e aceita</button><p class="fb" role="status"></p></div>
+<div class="quiz"><p class="q">Por que o BGP não escolhe pela menor latência?</p><button type="button" data-o="0" data-f="A escolha é de projeto.">Porque é antigo</button><button type="button" data-o="1" data-f="O AS-PATH só conta sistemas autônomos.">Porque as decisões seguem acordos e cada AS esconde o que tem dentro</button><button type="button" data-o="0" data-f="Não é esse o motivo.">Porque o TCP não permite medir</button><p class="fb" role="status"></p></div>
+<div class="quiz"><p class="q">Qual a diferença entre trânsito e peering?</p><button type="button" data-o="0" data-f="Muda o que cada um pode alcançar, e quem paga.">Nenhuma</button><button type="button" data-o="1" data-f="É a base da política do próximo encontro.">No trânsito se paga para alcançar tudo. No peering se trocam só os próprios clientes</button><button type="button" data-o="0" data-f="Pode ser num cabo direto.">Peering é só dentro de um IX</button><p class="fb" role="status"></p></div>
+    <div class="caixa fato"><p class="tit">📚 Para ler</p><p>Kurose e Ross, 8ª ed., seções 5.4.1 a 5.4.3. RFC 4271.</p></div>
+    <nav class="prox" aria-label="Outros encontros"><a href="e29.html">← E29 · OSPF, áreas, MPLS e VPN</a><a href="e31.html">E31 · BGP 2: política e segurança →</a></nav>
+    </article>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-container">
+      <p class="footer-brand">Redes de Computadores I · Profª Angelita Rettore de Araujo</p>
+      <p class="footer-pill">IFC Campus Videira</p>
+      <p class="footer-year">© 2027 · Bacharelado em Ciência da Computação</p>
+    </div>
+  </footer>
+  <script src="../js/icones.js"></script>
+  <script src="../js/redes1.js"></script>
+  <script src="../js/glossario.js"></script>
+</body>
+</html>

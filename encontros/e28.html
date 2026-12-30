@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vetor de distância e RIP — Redes de Computadores I</title>
+  <meta name="description" content="Dá para achar o melhor caminho sem ver o mapa?">
+  <link rel="icon" href="../index_files/logotipo.png">
+  <link rel="stylesheet" href="../css/basecoat.css">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/animacoes.css">
+  <script src="../js/tema.js"></script>
+  <link rel="stylesheet" href="../css/acessibilidade.css">
+  <link rel="stylesheet" href="../css/redes1.css">
+  <script src="../js/acessibilidade.js" defer></script>
+  <script src="../js/visao.js" defer></script>
+</head>
+<body>
+  <a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
+  <header class="futuristic-header" role="banner">
+    <div class="top-bar-flex">
+      <div class="brand-title"><span>📣 Vetor de distância e RIP</span><span class="brand-badge">E28</span></div>
+      <div class="control-group" role="group" aria-label="Controles da página">
+        <a class="btn-icon" href="index.html" aria-label="Voltar para Encontros">← Voltar</a>
+        <button type="button" id="btn-som" class="btn-icon" aria-pressed="true" title="Ativar ou desativar o som"><span id="som-icone">🔊 Som ativo</span></button>
+        <div class="zoom-group" role="group" aria-label="Zoom">
+          <button type="button" id="zoom-menos" class="btn-icon" aria-label="Diminuir o zoom" title="Diminuir">−</button>
+          <button type="button" id="zoom-reset" class="btn-icon">🔍 100%</button>
+          <button type="button" id="zoom-mais" class="btn-icon" aria-label="Aumentar o zoom" title="Aumentar">+</button>
+        </div>
+        <button type="button" id="theme-toggle" class="btn-icon" aria-label="Alternar tema claro e escuro">🌓 Tema</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="anim-main" id="conteudo">
+    <nav class="anim-breadcrumb" aria-label="Você está em"><a href="../index.html">Início</a> › <a href="index.html">Encontros</a> › Vetor de distância e RIP</nav>
+    <div class="anim-titulo"><h2>Vetor de distância e RIP</h2><span class="quadradinhos" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></div>
+    <p><span class="selo e">Encontro 28</span><span class="selo">Módulo 4 · Roteamento, BGP e SDN</span><span class="selo">Degrau: 4 WAN e 5 Internet</span></p>
+    <p class="so-simples">📣 Cada um conta aos vizinhos o que sabe. Aos poucos, todos descobrem.</p>
+    <article class="aula-corpo">
+    <div class="decisao"><b>Pergunta do encontro</b>Dá para achar o melhor caminho sem ver o mapa?</div>
+    <div class="caixa fato"><p class="tit">Ao final você consegue</p><ul><li>aplicar a equação de Bellman-Ford</li><li>executar as rodadas de troca de vetores</li><li>explicar a contagem ao infinito</li><li>dizer o que horizonte dividido e envenenamento resolvem</li><li>comparar vetor de distância e estado de enlace</li></ul></div>
+<h3>Ver primeiro</h3>
+<a class="ver-anim" href="../animacoes/vetor-distancia.html"><span class="ic" aria-hidden="true">📣</span><span><b>Vetor de distância e contagem ao infinito</b><small>Rodada a rodada, veja a rede aprender, e depois acreditar numa rota que não existe.</small></span></a>
+<h3>A ideia</h3>
+<p>"Se meu vizinho chega lá com 5, e eu chego nele com 2, então eu chego lá com 7."</p>
+<p>É a equação de <strong>Bellman-Ford</strong>. O custo de x até y é o <strong>menor</strong>, entre os vizinhos v, de: custo até v <strong>mais</strong> o custo que v diz ter até y.</p>
+<p>Cada roteador guarda o próprio vetor e o último vetor de cada vizinho. Quando o seu muda, avisa os vizinhos. Quando nada muda, silêncio.</p>
+<p>É <strong>distribuído</strong> (ninguém sabe tudo), <strong>iterativo</strong> (melhora a cada rodada) e <strong>assíncrono</strong> (não precisa de relógio comum).</p>
+<div class="caixa conta"><p class="tit">🧮 Conta · Uma rodada</p><p>Vizinhos de X: Y com custo 2, Z com custo 7. O vetor de Y diz: W com 1, Z com 3. O vetor de Z diz: W com 5.</p>
+<ul>
+<li>Até W: por Y, 2 + 1 = <strong>3</strong>. Por Z, 7 + 5 = 12. Fica 3, por Y.</li>
+<li>Até Z: direto, 7. Por Y, 2 + 3 = <strong>5</strong>. Fica 5, por Y.</li>
+</ul>
+<p>O vizinho direto nem sempre é o melhor caminho até ele mesmo.</p></div>
+<h3>Notícia boa corre, notícia ruim anda</h3>
+<p>Um enlace que <strong>melhora</strong> se espalha em poucas rodadas. Um que <strong>piora</strong> pode levar muitas, porque os vizinhos acreditam uns nos outros em círculo.</p>
+<div class="caixa conta"><p class="tit">🧮 Conta · Contagem ao infinito</p><p>Rede em linha: A — B — C, todos os custos 1. B chega a A com 1, e C chega a A com 2, <strong>por B</strong>.</p>
+<p>O enlace A–B cai.</p>
+<div class="tab-rola"><table class="tab">
+<thead>
+<tr>
+<th>Rodada</th>
+<th>B diz que chega a A com</th>
+<th>C diz que chega a A com</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>antes</td>
+<td>1</td>
+<td>2 (por B)</td>
+</tr>
+<tr>
+<td>1</td>
+<td>3 (por C!)</td>
+<td>2</td>
+</tr>
+<tr>
+<td>2</td>
+<td>3</td>
+<td>4</td>
+</tr>
+<tr>
+<td>3</td>
+<td>5</td>
+<td>4</td>
+</tr>
+<tr>
+<td>4</td>
+<td>5</td>
+<td>6</td>
+</tr>
+</tbody>
+</table></div>
+<p>B acreditou em C, sem saber que o caminho de C passava por ele mesmo. O pacote fica em <strong>laço</strong> entre os dois até o TTL acabar. Só para quando o custo chega ao que se combinou chamar de infinito.</p></div>
+<h4>Remendos</h4>
+<ul>
+<li><strong>Infinito pequeno.</strong> No RIP, infinito é <strong>16</strong>. O laço dura pouco, mas a rede não pode ter mais de 15 saltos.</li>
+<li><strong>Horizonte dividido.</strong> Não conte a um vizinho a rota que você aprendeu com ele.</li>
+<li><strong>Envenenamento reverso.</strong> Conte, mas com custo infinito. O resultado é mais rápido.</li>
+<li><strong>Aviso imediato.</strong> Não espere o próximo horário quando algo cai.</li>
+</ul>
+<p>Horizonte dividido resolve o laço de <strong>dois</strong> nós. Com três ou mais em círculo, o problema pode voltar.</p>
+<h3>RIP</h3>
+<div class="tab-rola"><table class="tab">
+<thead>
+<tr>
+<th>Item</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Métrica</td>
+<td>saltos, no máximo 15</td>
+</tr>
+<tr>
+<td>Transporte</td>
+<td>UDP, porta 520</td>
+</tr>
+<tr>
+<td>Anúncio</td>
+<td>a cada 30 s</td>
+</tr>
+<tr>
+<td>Rota sem notícia</td>
+<td>inválida em 180 s</td>
+</tr>
+</tbody>
+</table></div>
+<p>Simples de ligar, lento para se recompor, cego para a taxa: prefere um salto de 1 Mb/s a dois de 1 Gb/s. Hoje serve para ensinar e para redes antigas. A <strong>ideia</strong> continua viva: o BGP é um primo dele.</p>
+<h3>Comparar</h3>
+<div class="tab-rola"><table class="tab">
+<thead>
+<tr>
+<th></th>
+<th>Estado de enlace</th>
+<th>Vetor de distância</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Conhece</td>
+<td>a rede toda</td>
+<td>os vizinhos</td>
+</tr>
+<tr>
+<td>Envia</td>
+<td>os próprios enlaces, a todos</td>
+<td>o vetor inteiro, só aos vizinhos</td>
+</tr>
+<tr>
+<td>Recompõe</td>
+<td>em segundos ou menos</td>
+<td>pode contar ao infinito</td>
+</tr>
+<tr>
+<td>Se um nó mente</td>
+<td>erra os enlaces dele</td>
+<td>erra as rotas de todos</td>
+</tr>
+<tr>
+<td>Gasta</td>
+<td>memória e cálculo</td>
+<td>pouco</td>
+</tr>
+</tbody>
+</table></div>
+<div class="caixa decidir"><p class="tit">🏢 Decidir na AngelCorp · Estudo de caso</p><p>Uma empresa tem 6 roteadores antigos em linha, com RIP. Quer pôr mais 12 em cascata, no mesmo desenho.</p>
+<p>O que vai acontecer? Proponham duas soluções: uma que mantém o RIP e outra que não. Quanto trabalho dá cada uma?</p></div>
+<div class="caixa seguranca"><p class="tit">🔒 Segurança · A mentira de custo zero</p><p>No vetor de distância, basta dizer "chego a todo lugar com custo 0" para atrair o tráfego da rede inteira, e ninguém tem um mapa para desconfiar. Use autenticação (RIPv2) e filtre quais prefixos cada vizinho pode anunciar. O mesmo problema aparece no BGP, na escala do planeta.</p></div>
+<div class="caixa aula"><p class="tit">🧪 Em aula · Role a rede com pessoas</p><p>Seis pessoas, cada uma um roteador. Cada uma escreve o vetor num papel e mostra <strong>só</strong> aos vizinhos. Contem as rodadas até ninguém mais mudar. Depois "cortem" um enlace.</p></div>
+<h3>Teste rápido</h3>
+<div class="quiz"><p class="q">Os vizinhos de X são Y (custo 4) e Z (custo 1). Y diz W com 2, e Z diz W com 6. Qual o custo de X até W?</p><button type="button" data-o="1" data-f="4 + 2 = 6, menor que 1 + 6 = 7.">6, por Y</button><button type="button" data-o="0" data-f="Existe um menor.">7, por Z</button><button type="button" data-o="0" data-f="Falta somar o custo até Y.">2, por Y</button><p class="fb" role="status"></p></div>
+<div class="quiz"><p class="q">Por que no RIP o infinito é 16?</p><button type="button" data-o="0" data-f="O campo é bem maior.">Porque o campo tem 4 bits</button><button type="button" data-o="1" data-f="O preço é não passar de 15 saltos.">Para a contagem ao infinito acabar logo</button><button type="button" data-o="0" data-f="O TTL vai até 255.">Porque o TTL máximo é 16</button><p class="fb" role="status"></p></div>
+<div class="quiz"><p class="q">O que o envenenamento reverso faz?</p><button type="button" data-o="0" data-f="Ele fala com o vizinho, não mexe na própria rota.">Apaga a rota na hora</button><button type="button" data-o="1" data-f="Assim ele não tenta voltar por aqui.">Anuncia custo infinito ao vizinho de quem a rota veio</button><button type="button" data-o="0" data-f="Não tem relação com autenticação.">Autentica o vizinho</button><p class="fb" role="status"></p></div>
+    <div class="caixa fato"><p class="tit">📚 Para ler</p><p>Kurose e Ross, 8ª ed., seção 5.2.2.</p></div>
+    <nav class="prox" aria-label="Outros encontros"><a href="e27.html">← E27 · Estado de enlace: Dijkstra</a><a href="e29.html">E29 · OSPF, áreas, MPLS e VPN →</a></nav>
+    </article>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-container">
+      <p class="footer-brand">Redes de Computadores I · Profª Angelita Rettore de Araujo</p>
+      <p class="footer-pill">IFC Campus Videira</p>
+      <p class="footer-year">© 2027 · Bacharelado em Ciência da Computação</p>
+    </div>
+  </footer>
+  <script src="../js/icones.js"></script>
+  <script src="../js/redes1.js"></script>
+  <script src="../js/glossario.js"></script>
+</body>
+</html>

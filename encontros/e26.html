@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Encaminhamento, rotas estáticas e ICMP — Redes de Computadores I</title>
+  <meta name="description" content="Duas rotas servem para o mesmo destino. Qual o roteador usa?">
+  <link rel="icon" href="../index_files/logotipo.png">
+  <link rel="stylesheet" href="../css/basecoat.css">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/animacoes.css">
+  <script src="../js/tema.js"></script>
+  <link rel="stylesheet" href="../css/acessibilidade.css">
+  <link rel="stylesheet" href="../css/redes1.css">
+  <script src="../js/acessibilidade.js" defer></script>
+  <script src="../js/visao.js" defer></script>
+</head>
+<body>
+  <a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
+  <header class="futuristic-header" role="banner">
+    <div class="top-bar-flex">
+      <div class="brand-title"><span>🧭 Encaminhamento, rotas estáticas e ICMP</span><span class="brand-badge">E26</span></div>
+      <div class="control-group" role="group" aria-label="Controles da página">
+        <a class="btn-icon" href="index.html" aria-label="Voltar para Encontros">← Voltar</a>
+        <button type="button" id="btn-som" class="btn-icon" aria-pressed="true" title="Ativar ou desativar o som"><span id="som-icone">🔊 Som ativo</span></button>
+        <div class="zoom-group" role="group" aria-label="Zoom">
+          <button type="button" id="zoom-menos" class="btn-icon" aria-label="Diminuir o zoom" title="Diminuir">−</button>
+          <button type="button" id="zoom-reset" class="btn-icon">🔍 100%</button>
+          <button type="button" id="zoom-mais" class="btn-icon" aria-label="Aumentar o zoom" title="Aumentar">+</button>
+        </div>
+        <button type="button" id="theme-toggle" class="btn-icon" aria-label="Alternar tema claro e escuro">🌓 Tema</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="anim-main" id="conteudo">
+    <nav class="anim-breadcrumb" aria-label="Você está em"><a href="../index.html">Início</a> › <a href="index.html">Encontros</a> › Encaminhamento, rotas estáticas e ICMP</nav>
+    <div class="anim-titulo"><h2>Encaminhamento, rotas estáticas e ICMP</h2><span class="quadradinhos" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></div>
+    <p><span class="selo e">Encontro 26</span><span class="selo">Módulo 4 · Roteamento, BGP e SDN</span><span class="selo">Degrau: 4 WAN e 5 Internet</span></p>
+    <p class="so-simples">🧭 Vence a rota mais específica: a que combina mais bits com o destino.</p>
+    <article class="aula-corpo">
+    <div class="decisao"><b>Pergunta do encontro</b>Duas rotas servem para o mesmo destino. Qual o roteador usa?</div>
+    <div class="caixa fato"><p class="tit">Ao final você consegue</p><ul><li>aplicar a regra do prefixo mais longo</li><li>escrever rotas estáticas e a rota padrão</li><li>interpretar uma tabela de rotas com distância e métrica</li><li>explicar como o traceroute funciona</li><li>achar em que salto o caminho quebra</li></ul></div>
+<h3>Ver primeiro</h3>
+<a class="ver-anim" href="../animacoes/maior-prefixo.html"><span class="ic" aria-hidden="true">🎯</span><span><b>O prefixo mais longo ganha</b><small>Digite um destino e veja, bit a bit, qual linha da tabela vence.</small></span></a>
+<a class="ver-anim" href="../animacoes/traceroute.html"><span class="ic" aria-hidden="true">👣</span><span><b>Traceroute: o erro que mostra o caminho</b><small>TTL 1, 2, 3… Cada roteador se apresenta ao descartar o pacote.</small></span></a>
+<h3>A regra que decide</h3>
+<p>A tabela de encaminhamento liga prefixos a saídas. Mais de um pode combinar com o destino. Vale sempre o <strong>prefixo mais longo</strong>.</p>
+<div class="caixa conta"><p class="tit">🧮 Conta · Quem ganha para 10.8.3.77?</p><div class="tab-rola"><table class="tab">
+<thead>
+<tr>
+<th>Prefixo</th>
+<th>Combina?</th>
+<th>Bits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0.0.0.0/0</code></td>
+<td>sim</td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>10.8.0.0/16</code></td>
+<td>sim</td>
+<td>16</td>
+</tr>
+<tr>
+<td><code>10.8.2.0/23</code></td>
+<td>sim, vai de 10.8.2.0 a 10.8.3.255</td>
+<td>23</td>
+</tr>
+<tr>
+<td><code>10.8.3.0/26</code></td>
+<td>não, termina em 10.8.3.63</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Ganha <code>10.8.2.0/23</code>. A ordem das linhas não importa.</p></div>
+<p>Isso permite dizer "tudo da empresa sai por aqui, <strong>menos</strong> a filial 3" com duas linhas.</p>
+<h3>De onde vêm as rotas</h3>
+<div class="tab-rola"><table class="tab">
+<thead>
+<tr>
+<th>Origem</th>
+<th>Distância administrativa (Cisco)</th>
+<th>Quando usar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Diretamente conectada</td>
+<td>0</td>
+<td>aparece sozinha quando a interface sobe</td>
+</tr>
+<tr>
+<td>Estática</td>
+<td>1</td>
+<td>rede pequena, saída única, rota de reserva</td>
+</tr>
+<tr>
+<td>BGP externo</td>
+<td>20</td>
+<td>entre organizações</td>
+</tr>
+<tr>
+<td>OSPF</td>
+<td>110</td>
+<td>dentro de uma organização</td>
+</tr>
+<tr>
+<td>RIP</td>
+<td>120</td>
+<td>legado e ensino</td>
+</tr>
+</tbody>
+</table></div>
+<p>Se duas fontes conhecem o <strong>mesmo prefixo</strong>, vale a menor <strong>distância</strong>. Dentro da mesma fonte, vale a menor <strong>métrica</strong>. E o prefixo mais longo vem antes de tudo isso.</p>
+<h4>Rota estática e rota padrão</h4>
+<pre tabindex="0"><code>ip route 10.8.3.0 255.255.255.0 10.0.0.2          ! rede, máscara, próximo salto
+ip route 0.0.0.0 0.0.0.0 200.1.1.1                ! padrão: o que não conheço
+ip route 0.0.0.0 0.0.0.0 200.2.2.1 200            ! reserva, com distância 200
+</code></pre>
+<p>A rota de reserva (<strong>flutuante</strong>) só entra na tabela se a principal some.</p>
+<p><strong>Cuidado:</strong> a estática some quando a <strong>interface</strong> cai. Se o cabo continua ligado e o problema é mais adiante, ela continua lá, mandando tráfego para o vazio.</p>
+<p><strong>A volta também precisa de rota.</strong> O defeito mais comum em laboratório: o pacote chega, e a resposta não sabe voltar.</p>
+<h3>ICMP: a rede avisando</h3>
+<p>Mensagens que viajam dentro do IP (protocolo 1).</p>
+<div class="tab-rola"><table class="tab">
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Nome</th>
+<th>Quem usa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>8 e 0</td>
+<td>pedido e resposta de eco</td>
+<td><code>ping</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td>destino inalcançável (rede, host, porta, precisa fragmentar)</td>
+<td>descoberta de MTU, <code>traceroute</code></td>
+</tr>
+<tr>
+<td>11</td>
+<td>TTL esgotado</td>
+<td><code>traceroute</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3>Traceroute: usar o erro como ferramenta</h3>
+<ol>
+<li>Envia com TTL = 1. O primeiro roteador zera, descarta e responde "TTL esgotado". Descobriu o salto 1.</li>
+<li>TTL = 2: descobre o salto 2. E assim por diante.</li>
+<li>O destino responde diferente: eco (Windows, ICMP) ou "porta inalcançável" (Linux, UDP). Fim.</li>
+</ol>
+<p><strong>Como ler:</strong></p>
+<ul>
+<li><code>* * *</code> num salto do meio não quer dizer defeito, se os seguintes respondem. Aquele roteador só não avisa.</li>
+<li>Um tempo alto <strong>em um salto</strong> e baixo nos seguintes: ele demora para responder, mas encaminha bem.</li>
+<li>Tempo que sobe e <strong>continua</strong> alto dali em diante: o atraso é naquele enlace.</li>
+<li>O traceroute mostra a <strong>ida</strong>. A volta pode usar outro caminho.</li>
+</ul>
+<div class="caixa decidir"><p class="tit">🏢 Decidir na AngelCorp · Estudo de caso</p><p>De Videira, um site em São Paulo dá 85 ms. O traceroute mostra 6 ms até o provedor, depois 80 ms num salto com nome de Miami, e segue assim até o fim.</p>
+<p>O que está acontecendo? De quem é a decisão que causa isso? O que a AngelCorp pode pedir ou contratar?</p></div>
+<div class="caixa seguranca"><p class="tit">🔒 Segurança · Buraco negro e mapa grátis</p><p>Uma rota para <code>null0</code> descarta tudo de um destino. Provedores usam isso para aliviar ataques. Um atacante com acesso ao roteador faz o mesmo contra você.</p>
+<p>O traceroute também mostra a sua rede por dentro. Muita empresa <strong>limita</strong> o ICMP na borda. Limitar é bom. Bloquear tudo quebra a descoberta de MTU.</p></div>
+<div class="caixa aula"><p class="tit">🧪 Em aula · No laboratório</p><p>Rode <code>traceroute</code> (ou <code>tracert</code>) para três destinos: um site do IFC, um grande portal e um site de outro continente. Marque onde o tempo dá o maior salto e calcule que distância em fibra ele permitiria. Na <a href="https://angelitaaraujo.github.io/bancada/">Bancada</a>, abra <strong>Rotas estáticas e traceroute</strong> e apague a rota do Roteador 2.</p></div>
+<h3>Teste rápido</h3>
+<div class="quiz"><p class="q">A tabela tem 10.0.0.0/8 por OSPF e 10.5.0.0/16 por RIP. Para 10.5.1.1, qual é usada?</p><button type="button" data-o="0" data-f="A distância só desempata o mesmo prefixo.">OSPF, distância 110</button><button type="button" data-o="1" data-f="O /16 ganha do /8.">RIP, porque o prefixo é mais longo</button><button type="button" data-o="0" data-f="Só se divide com o mesmo prefixo e custo.">As duas, meio a meio</button><p class="fb" role="status"></p></div>
+<div class="quiz"><p class="q">O salto 4 mostra * * * e os saltos 5 a 9 respondem. O que concluir?</p><button type="button" data-o="0" data-f="Então o 5 não responderia.">O caminho está quebrado no 4</button><button type="button" data-o="1" data-f="É uma configuração comum.">O salto 4 encaminha, mas não responde ao ICMP</button><button type="button" data-o="0" data-f="O traceroute chegou ao fim.">O destino está fora do ar</button><p class="fb" role="status"></p></div>
+<div class="quiz"><p class="q">O ping de A para B falha. No Wireshark de B, o pedido chega e a resposta sai. Onde olhar?</p><button type="button" data-o="0" data-f="O pedido saiu por ele.">No cabo de A</button><button type="button" data-o="1" data-f="A resposta se perde na volta.">Nas rotas de volta, do lado de B</button><button type="button" data-o="0" data-f="A resposta saiu.">No firewall de B</button><p class="fb" role="status"></p></div>
+    <div class="caixa fato"><p class="tit">📚 Para ler</p><p>Kurose e Ross, 8ª ed., seções 4.2.1 e 5.6.</p></div>
+    <nav class="prox" aria-label="Outros encontros"><a href="e25.html">← E25 · IPv6</a><a href="e27.html">E27 · Estado de enlace: Dijkstra →</a></nav>
+    </article>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-container">
+      <p class="footer-brand">Redes de Computadores I · Profª Angelita Rettore de Araujo</p>
+      <p class="footer-pill">IFC Campus Videira</p>
+      <p class="footer-year">© 2027 · Bacharelado em Ciência da Computação</p>
+    </div>
+  </footer>
+  <script src="../js/icones.js"></script>
+  <script src="../js/redes1.js"></script>
+  <script src="../js/glossario.js"></script>
+</body>
+</html>

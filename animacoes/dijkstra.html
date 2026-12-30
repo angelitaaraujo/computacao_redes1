@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dijkstra passo a passo — Redes de Computadores I</title>
+  <meta name="description" content="Mude custos, derrube enlaces e veja a tabela e a árvore se montarem.">
+  <link rel="icon" href="../index_files/logotipo.png">
+  <link rel="stylesheet" href="../css/basecoat.css">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/animacoes.css">
+  <script src="../js/tema.js"></script>
+  <link rel="stylesheet" href="../css/acessibilidade.css">
+  <link rel="stylesheet" href="../css/redes1.css">
+  <script src="../js/acessibilidade.js" defer></script>
+  <script src="../js/visao.js" defer></script>
+</head>
+<body>
+  <a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
+  <header class="futuristic-header" role="banner">
+    <div class="top-bar-flex">
+      <div class="brand-title"><span>🕸️ Dijkstra passo a passo</span><span class="brand-badge">E27 e E29</span></div>
+      <div class="control-group" role="group" aria-label="Controles da página">
+        <a class="btn-icon" href="index.html" aria-label="Voltar para Animações">← Voltar</a>
+        <button type="button" id="btn-som" class="btn-icon" aria-pressed="true" title="Ativar ou desativar o som"><span id="som-icone">🔊 Som ativo</span></button>
+        <div class="zoom-group" role="group" aria-label="Zoom">
+          <button type="button" id="zoom-menos" class="btn-icon" aria-label="Diminuir o zoom" title="Diminuir">−</button>
+          <button type="button" id="zoom-reset" class="btn-icon">🔍 100%</button>
+          <button type="button" id="zoom-mais" class="btn-icon" aria-label="Aumentar o zoom" title="Aumentar">+</button>
+        </div>
+        <button type="button" id="theme-toggle" class="btn-icon" aria-label="Alternar tema claro e escuro">🌓 Tema</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="anim-main" id="conteudo">
+    <nav class="anim-breadcrumb" aria-label="Você está em"><a href="../index.html">Início</a> › <a href="index.html">Animações</a> › Dijkstra passo a passo</nav>
+    <div class="anim-titulo"><h2>Dijkstra passo a passo</h2><span class="quadradinhos" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></div>
+    <p class="anim-sub">Escolha a origem e avance. Antes de cada passo, diga qual nó será fechado.</p>
+    <p class="so-simples">🕸️ Feche sempre o nó aberto de menor custo.</p>
+    <div class="pref-bar" role="group" aria-label="Preferências de leitura"><button type="button" class="pref-btn" id="pref-movimento" aria-pressed="false">✋ Sem movimento</button></div>
+    <details class="theory-details">
+      <summary class="theory-summary"><span>📖 Teoria em resumo</span><span class="seta" aria-hidden="true">▼</span></summary>
+      <div class="theory-grid">
+        <div class="theory-card"><strong>Fechado</strong>O custo até esse nó é definitivo.</div>
+        <div class="theory-card"><strong>Aberto</strong>Já tem um custo, mas ainda pode melhorar.</div>
+        <div class="theory-card"><strong>Por quem</strong>O nó anterior no melhor caminho. Serve para refazer a rota de trás para a frente.</div>
+        <div class="theory-card"><strong>Próximo salto</strong>É só o primeiro passo do caminho, e é só isso que vai para a tabela.</div>
+      </div>
+    </details>
+<section class="ac-card">
+<div class="ajustes"><label>Origem<select id="o"></select></label></div><details class="theory-details" style="margin:.8rem 0"><summary class="theory-summary"><span>Mudar custos (0 = enlace caído)</span><span class="seta" aria-hidden="true">▼</span></summary><div class="ajustes" id="cs" style="padding:1rem"></div></details>
+<div class="rola" id="q"></div><div id="ctl"></div><p class="ac-explica" id="ex" aria-live="polite" style="min-height:5rem"></p><div id="tb"></div><div id="tf"></div></section>
+    <nav class="prox" aria-label="Voltar ao texto"><a href="../encontros/e27.html">Texto do encontro 27</a> <a href="../encontros/e29.html">Texto do encontro 29</a></nav>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-container">
+      <p class="footer-brand">Redes de Computadores I · Profª Angelita Rettore de Araujo</p>
+      <p class="footer-pill">IFC Campus Videira</p>
+      <p class="footer-year">© 2027 · Bacharelado em Ciência da Computação</p>
+    </div>
+  </footer>
+  <script src="../js/icones.js"></script>
+  <script src="../js/redes1.js"></script>
+  <script>
+(function () {
+'use strict';
+var $ = R1.$, P = { A: [80, 170], B: [270, 70], C: [270, 270], D: [500, 70], E: [500, 270], F: [690, 170] }, N = Object.keys(P), E = [['A', 'B', 4], ['A', 'C', 1], ['B', 'C', 2], ['B', 'D', 5], ['C', 'D', 8], ['C', 'E', 10], ['D', 'E', 2], ['D', 'F', 6], ['E', 'F', 3]], S = [];
+$('#o').innerHTML = N.map(function (n) { return '<option>' + n + '</option>'; }).join(''); $('#cs').innerHTML = E.map(function (e, i) { return '<label>' + e[0] + '–' + e[1] + '<input type="number" min="0" max="99" value="' + e[2] + '" data-i="' + i + '"></label>'; }).join('');
+function calc() {
+  var o = $('#o').value, d = {}, a = {}, f = [], ab = N.slice(); N.forEach(function (n) { d[n] = Infinity; }); d[o] = 0; S = [{ d: Object.assign({}, d), a: {}, f: [], u: null, m: [] }];
+  while (ab.length) { ab.sort(function (x, y) { return d[x] - d[y] || (x < y ? -1 : 1); }); var u = ab.shift(); if (d[u] === Infinity) { S.push({ d: Object.assign({}, d), a: Object.assign({}, a), f: f.slice(), u: null, m: [], fim: [u].concat(ab) }); break; } f.push(u); var m = []; E.forEach(function (e) { if (!e[2]) return; var v = e[0] === u ? e[1] : e[1] === u ? e[0] : null; if (!v || f.indexOf(v) >= 0) return; var c = d[u] + e[2]; m.push([v, d[v], c]); if (c < d[v]) { d[v] = c; a[v] = u; } }); S.push({ d: Object.assign({}, d), a: Object.assign({}, a), f: f.slice(), u: u, m: m }); }
+}
+function cam(a, n) { var c = [n]; while (a[n]) { n = a[n]; c.unshift(n); } return c; }
+function t(v) { return v === Infinity ? '∞' : v; }
+function muda() {
+  calc(); var o = $('#o').value; R1.passos('#ctl', { n: S.length, ritmo: 3500, ver: function (i) {
+    var s = S[i], q = R1.quadro('#q', 770, 340, 'Grafo com seis roteadores. Origem ' + o);
+    E.forEach(function (e) { var a = P[e[0]], b = P[e[1]], arv = s.a[e[1]] === e[0] || s.a[e[0]] === e[1]; q.appendChild(R1.el('line', { x1: a[0], y1: a[1], x2: b[0], y2: b[1], class: 'elo' + (!e[2] ? ' caiu' : arv ? ' ativo' : '') })); var mx = a[0] + (b[0] - a[0]) * 0.42, my = a[1] + (b[1] - a[1]) * 0.42; q.appendChild(R1.el('circle', { cx: mx, cy: my, r: 14, fill: '#fff', stroke: '#8a958f' })); q.appendChild(R1.el('text', { x: mx, y: my + 5, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 700, style: 'fill:#1e2421' }, e[2] || '✕')); });
+    N.forEach(function (n) { var fe = s.f.indexOf(n) >= 0; q.appendChild(R1.el('circle', { cx: P[n][0], cy: P[n][1], r: 27, fill: fe ? '#315745' : '#fff', stroke: n === s.u ? '#e95a22' : '#315745', 'stroke-width': n === s.u ? 6 : 2.5, 'stroke-dasharray': fe ? '' : '5 4' })); q.appendChild(R1.el('text', { x: P[n][0], y: P[n][1] + 1, 'text-anchor': 'middle', 'font-size': 17, 'font-weight': 700, style: 'fill:' + (fe ? '#fff' : '#1e2421') }, n)); q.appendChild(R1.el('text', { x: P[n][0], y: P[n][1] + 17, 'text-anchor': 'middle', 'font-size': 13, style: 'fill:' + (fe ? '#fff' : '#1e2421') }, t(s.d[n]))); });
+    $('#ex').textContent = i === 0 ? 'Só a origem, ' + o + ', tem custo 0. O resto é infinito. Círculo cheio: fechado. Tracejado: aberto.' : s.fim ? 'Sem caminho até ' + s.fim.join(', ') + '. A rede ficou dividida.' : 'Fecha ' + s.u + ', com custo ' + s.d[s.u] + '. ' + (s.m.length ? s.m.map(function (m) { return m[0] + ': ' + (m[2] < m[1] ? 'melhora de ' + t(m[1]) + ' para ' + m[2] : 'por aqui daria ' + m[2] + ', não melhora ' + m[1]); }).join('. ') + '.' : 'Não há vizinho aberto para testar.') + (i === S.length - 1 ? ' Terminou.' : '');
+    $('#tb').innerHTML = R1.tabela({ titulo: 'Tabela do algoritmo (custo, por quem)', cols: ['Passo', 'Fecha'].concat(N.filter(function (n) { return n !== o; })), lin: S.slice(0, i + 1).map(function (x, k) { return [k, x.u || '—'].concat(N.filter(function (n) { return n !== o; }).map(function (n) { return x.f.indexOf(n) >= 0 && x.u !== n ? '·' : (x.u === n ? '<b>' : '') + t(x.d[n]) + (x.a[n] ? ', ' + x.a[n] : '') + (x.u === n ? '</b>' : ''); })); }), sel: i });
+    $('#tf').innerHTML = i === S.length - 1 ? R1.tabela({ titulo: 'Tabela de encaminhamento de ' + o, cols: ['Destino', 'Próximo salto', 'Custo', 'Caminho'], lin: N.filter(function (n) { return n !== o && s.d[n] < Infinity; }).map(function (n) { var c = cam(s.a, n); return [n, '<b>' + c[1] + '</b>', s.d[n], c.join(' → ')]; }) }) : '';
+  } });
+}
+$('#o').onchange = muda; R1.$$('#cs input').forEach(function (i) { i.onchange = function () { E[i.dataset.i][2] = Math.max(0, Math.min(99, Math.round(+i.value || 0))); muda(); }; }); muda();
+})();
+  </script>
+</body>
+</html>

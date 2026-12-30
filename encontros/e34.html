@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SDN 2: o controlador — Redes de Computadores I</title>
+  <meta name="description" content="O que acontece com a rede se o cérebro dela sai do ar?">
+  <link rel="icon" href="../index_files/logotipo.png">
+  <link rel="stylesheet" href="../css/basecoat.css">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/animacoes.css">
+  <script src="../js/tema.js"></script>
+  <link rel="stylesheet" href="../css/acessibilidade.css">
+  <link rel="stylesheet" href="../css/redes1.css">
+  <script src="../js/acessibilidade.js" defer></script>
+  <script src="../js/visao.js" defer></script>
+</head>
+<body>
+  <a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
+  <header class="futuristic-header" role="banner">
+    <div class="top-bar-flex">
+      <div class="brand-title"><span>🧠 SDN 2: o controlador</span><span class="brand-badge">E34</span></div>
+      <div class="control-group" role="group" aria-label="Controles da página">
+        <a class="btn-icon" href="index.html" aria-label="Voltar para Encontros">← Voltar</a>
+        <button type="button" id="btn-som" class="btn-icon" aria-pressed="true" title="Ativar ou desativar o som"><span id="som-icone">🔊 Som ativo</span></button>
+        <div class="zoom-group" role="group" aria-label="Zoom">
+          <button type="button" id="zoom-menos" class="btn-icon" aria-label="Diminuir o zoom" title="Diminuir">−</button>
+          <button type="button" id="zoom-reset" class="btn-icon">🔍 100%</button>
+          <button type="button" id="zoom-mais" class="btn-icon" aria-label="Aumentar o zoom" title="Aumentar">+</button>
+        </div>
+        <button type="button" id="theme-toggle" class="btn-icon" aria-label="Alternar tema claro e escuro">🌓 Tema</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="anim-main" id="conteudo">
+    <nav class="anim-breadcrumb" aria-label="Você está em"><a href="../index.html">Início</a> › <a href="index.html">Encontros</a> › SDN 2: o controlador</nav>
+    <div class="anim-titulo"><h2>SDN 2: o controlador</h2><span class="quadradinhos" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></div>
+    <p><span class="selo e">Encontro 34</span><span class="selo">Módulo 4 · Roteamento, BGP e SDN</span><span class="selo">Degrau: 4 WAN e 5 Internet</span></p>
+    <p class="so-simples">🧠 O controlador vê a rede toda e manda as regras para os switches.</p>
+    <article class="aula-corpo">
+    <div class="decisao"><b>Pergunta do encontro</b>O que acontece com a rede se o cérebro dela sai do ar?</div>
+    <div class="caixa fato"><p class="tit">Ao final você consegue</p><ul><li>descrever as três camadas da SDN</li><li>seguir packet-in, flow-mod e packet-out</li><li>comparar regras instaladas antes e sob demanda</li><li>calcular o atraso do primeiro pacote</li><li>discutir falha e ataque ao controlador</li></ul></div>
+<h3>Ver primeiro</h3>
+<a class="ver-anim" href="../animacoes/sdn-controlador.html"><span class="ic" aria-hidden="true">🧠</span><span><b>O controlador em ação</b><small>packet-in, flow-mod, e o que muda quando um cabo cai ou o cérebro some.</small></span></a>
+<h3>Três camadas</h3>
+<div class="tab-rola"><table class="tab">
+<thead>
+<tr>
+<th>Camada</th>
+<th>O que tem</th>
+<th>Exemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Aplicações</td>
+<td>a política: rotas, firewall, balanceamento</td>
+<td>"financeiro não fala com visitantes"</td>
+</tr>
+<tr>
+<td>Controlador</td>
+<td>o mapa, os hosts, as estatísticas</td>
+<td>ONOS, OpenDaylight, Ryu</td>
+</tr>
+<tr>
+<td>Equipamentos</td>
+<td>tabelas de fluxos</td>
+<td>switch físico ou virtual</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>API sul:</strong> entre controlador e switches. OpenFlow, NETCONF ou outra.</li>
+<li><strong>API norte:</strong> entre controlador e aplicações, em geral REST.</li>
+</ul>
+<p>O controlador é um sistema <strong>distribuído</strong>: várias cópias, para aguentar falhas. "Logicamente centralizado" quer dizer que <strong>parece</strong> um.</p>
+<h3>A conversa</h3>
+<ol>
+<li><strong>packet-in:</strong> o switch não sabe o que fazer e envia o pacote ao controlador.</li>
+<li>O controlador consulta o mapa e calcula o caminho.</li>
+<li><strong>flow-mod:</strong> instala a regra em <strong>todos</strong> os switches do caminho.</li>
+<li><strong>packet-out:</strong> devolve o primeiro pacote, com a ordem de saída.</li>
+<li>Os próximos pacotes seguem direto, sem perguntar.</li>
+</ol>
+<p>Há também o <strong>port-status</strong>: "a minha porta 3 caiu". O controlador recalcula e reescreve as regras. O mapa vem do <strong>LLDP</strong>, que o controlador manda os switches trocarem entre si.</p>
+<div class="caixa conta"><p class="tit">🧮 Conta · Quanto custa perguntar?</p><p>Switch a 5 ms do controlador, cálculo de 1 ms: o primeiro pacote espera 5 + 1 + 5 = <strong>11 ms</strong> a mais. Os outros, zero.</p>
+<p>Agora 200 conexões novas por segundo em cada um de 100 switches: <strong>20.000 perguntas por segundo</strong>. O controlador vira o gargalo.</p></div>
+<div class="tab-rola"><table class="tab">
+<thead>
+<tr>
+<th></th>
+<th>Sob demanda (reativo)</th>
+<th>Antes (proativo)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Primeiro pacote</td>
+<td>lento</td>
+<td>normal</td>
+</tr>
+<tr>
+<td>Tamanho da tabela</td>
+<td>só o que está em uso</td>
+<td>tudo o que é possível</td>
+</tr>
+<tr>
+<td>Se o controlador cai</td>
+<td>conexões novas param</td>
+<td>continua funcionando</td>
+</tr>
+</tbody>
+</table></div>
+<p>Na prática, mistura-se: o essencial é instalado <strong>antes</strong>, e o resto, sob demanda.</p>
+<h3>E se o controlador sair do ar?</h3>
+<p>As regras já instaladas <strong>continuam</strong> valendo. Param os destinos novos e a reação a falhas. Dois modos de configurar o switch:</p>
+<ul>
+<li><strong>Falha segura:</strong> mantém as regras e descarta o resto.</li>
+<li><strong>Falha aberta:</strong> volta a agir como switch comum. A rede anda, e a política some.</li>
+</ul>
+<div class="caixa decidir"><p class="tit">🏢 Decidir na AngelCorp · Falha segura ou aberta?</p><p>Escolham para três lugares: a rede de um hospital, a de visitantes de um shopping e a de um data center com dados de clientes. Em qual deles parar é melhor do que liberar?</p></div>
+<h3>Comparar os dois mundos</h3>
+<div class="tab-rola"><table class="tab">
+<thead>
+<tr>
+<th></th>
+<th>Tradicional</th>
+<th>SDN</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Decisão</td>
+<td>cada roteador, com o vizinho</td>
+<td>um programa, com a rede toda</td>
+</tr>
+<tr>
+<td>Mudar a política</td>
+<td>caixa por caixa</td>
+<td>um lugar</td>
+</tr>
+<tr>
+<td>Critério de caminho</td>
+<td>menor custo</td>
+<td>o que você programar</td>
+</tr>
+<tr>
+<td>Reação a uma falha</td>
+<td>local e rápida</td>
+<td>depende do controlador</td>
+</tr>
+<tr>
+<td>Conhecimento exigido</td>
+<td>comandos do fabricante</td>
+<td>programação e redes</td>
+</tr>
+</tbody>
+</table></div>
+<p>O OSPF e o BGP não morreram. O comum é a SDN <strong>dentro</strong> do data center ou da WAN de uma empresa, e o BGP para falar com o resto do mundo.</p>
+<div class="caixa seguranca"><p class="tit">🔒 Segurança · O alvo mais valioso</p><p>Quem controla o controlador controla <strong>tudo</strong>. E há um ataque simples: mandar pacotes para milhares de destinos inventados. Cada um vira um packet-in, e o controlador se afoga.</p>
+<p><strong>Defesa:</strong> limite de packet-in por porta, canal com TLS e certificado dos dois lados, rede de gerência separada, várias cópias e registro de quem mudou cada regra.</p></div>
+<div class="caixa aula"><p class="tit">🧪 Em aula · No simulador</p><p>Na <a href="https://angelitaaraujo.github.io/bancada/">Bancada</a>, abra <strong>SDN: controlador, packet-in e regra que muda o caminho</strong>. Compare o tempo do primeiro ping com o dos seguintes. Mude o atraso do controlador e preveja o novo valor.</p></div>
+<h3>Teste rápido</h3>
+<div class="quiz"><p class="q">O primeiro ping leva 24 ms e os outros, 2 ms. Qual a explicação mais provável?</p><button type="button" data-o="1" data-f="Depois a regra já estava instalada.">O primeiro foi ao controlador</button><button type="button" data-o="0" data-f="Então os outros também sofreriam.">A fila estava cheia</button><button type="button" data-o="0" data-f="Possível, mas numa SDN reativa a causa comum é o packet-in.">O PC de destino acordou</button><p class="fb" role="status"></p></div>
+<div class="quiz"><p class="q">O controlador caiu. O que acontece com as conexões que já tinham regras?</p><button type="button" data-o="0" data-f="As regras estão no switch.">Param na hora</button><button type="button" data-o="1" data-f="O plano de dados anda sozinho.">Continuam, até a regra vencer ou um cabo cair</button><button type="button" data-o="0" data-f="Só se alguém tiver configurado isso.">Voltam a usar OSPF</button><p class="fb" role="status"></p></div>
+<div class="quiz"><p class="q">"Logicamente centralizado" quer dizer:</p><button type="button" data-o="0" data-f="Seria um ponto único de falha.">Um único servidor</button><button type="button" data-o="1" data-f="Para aguentar carga e falhas.">Parece um só, mas roda em várias máquinas</button><button type="button" data-o="0" data-f="A posição importa pelo atraso, mas não é isso.">Fica no centro geográfico da rede</button><p class="fb" role="status"></p></div>
+    <div class="caixa fato"><p class="tit">📚 Para ler</p><p>Kurose e Ross, 8ª ed., seções 5.5 e 5.7.</p></div>
+    <nav class="prox" aria-label="Outros encontros"><a href="e33.html">← E33 · SDN 1: casar e agir</a><a href="e35.html">E35 · Laboratório: programar a rede →</a></nav>
+    </article>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-container">
+      <p class="footer-brand">Redes de Computadores I · Profª Angelita Rettore de Araujo</p>
+      <p class="footer-pill">IFC Campus Videira</p>
+      <p class="footer-year">© 2027 · Bacharelado em Ciência da Computação</p>
+    </div>
+  </footer>
+  <script src="../js/icones.js"></script>
+  <script src="../js/redes1.js"></script>
+  <script src="../js/glossario.js"></script>
+</body>
+</html>

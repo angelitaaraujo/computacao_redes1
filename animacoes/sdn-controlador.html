@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>O controlador em ação — Redes de Computadores I</title>
+  <meta name="description" content="packet-in, flow-mod, e o que muda quando um cabo cai ou o cérebro some.">
+  <link rel="icon" href="../index_files/logotipo.png">
+  <link rel="stylesheet" href="../css/basecoat.css">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/animacoes.css">
+  <script src="../js/tema.js"></script>
+  <link rel="stylesheet" href="../css/acessibilidade.css">
+  <link rel="stylesheet" href="../css/redes1.css">
+  <script src="../js/acessibilidade.js" defer></script>
+  <script src="../js/visao.js" defer></script>
+</head>
+<body>
+  <a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
+  <header class="futuristic-header" role="banner">
+    <div class="top-bar-flex">
+      <div class="brand-title"><span>🧠 O controlador em ação</span><span class="brand-badge">E34</span></div>
+      <div class="control-group" role="group" aria-label="Controles da página">
+        <a class="btn-icon" href="index.html" aria-label="Voltar para Animações">← Voltar</a>
+        <button type="button" id="btn-som" class="btn-icon" aria-pressed="true" title="Ativar ou desativar o som"><span id="som-icone">🔊 Som ativo</span></button>
+        <div class="zoom-group" role="group" aria-label="Zoom">
+          <button type="button" id="zoom-menos" class="btn-icon" aria-label="Diminuir o zoom" title="Diminuir">−</button>
+          <button type="button" id="zoom-reset" class="btn-icon">🔍 100%</button>
+          <button type="button" id="zoom-mais" class="btn-icon" aria-label="Aumentar o zoom" title="Aumentar">+</button>
+        </div>
+        <button type="button" id="theme-toggle" class="btn-icon" aria-label="Alternar tema claro e escuro">🌓 Tema</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="anim-main" id="conteudo">
+    <nav class="anim-breadcrumb" aria-label="Você está em"><a href="../index.html">Início</a> › <a href="index.html">Animações</a> › O controlador em ação</nav>
+    <div class="anim-titulo"><h2>O controlador em ação</h2><span class="quadradinhos" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></div>
+    <p class="anim-sub">O primeiro pacote espera a decisão. Os seguintes, não. Depois, duas falhas e um ataque.</p>
+    <p class="so-simples">🧠 O switch pergunta uma vez. Depois já sabe a resposta.</p>
+    <div class="pref-bar" role="group" aria-label="Preferências de leitura"><button type="button" class="pref-btn" id="pref-movimento" aria-pressed="false">✋ Sem movimento</button></div>
+    <details class="theory-details">
+      <summary class="theory-summary"><span>📖 Teoria em resumo</span><span class="seta" aria-hidden="true">▼</span></summary>
+      <div class="theory-grid">
+        <div class="theory-card"><strong>packet-in</strong>O switch não tem regra e pergunta.</div>
+        <div class="theory-card"><strong>flow-mod</strong>O controlador instala a regra nos switches do caminho.</div>
+        <div class="theory-card"><strong>packet-out</strong>Devolve o primeiro pacote com a ordem de saída.</div>
+        <div class="theory-card"><strong>port-status</strong>Aviso de que uma porta caiu ou voltou.</div>
+      </div>
+    </details>
+<section class="ac-card"><div id="cena"></div></section>
+<section class="ac-card"><h3>Quanto custa perguntar?</h3><div class="ajustes"><label>Atraso até o controlador: <span id="lo"></span><input type="range" id="l" min="1" max="50" value="5"></label><label>Conexões novas por segundo, por switch: <span id="no"></span><input type="range" id="n" min="10" max="1000" step="10" value="200"></label><label>Switches: <span id="so"></span><input type="range" id="s" min="1" max="300" value="100"></label></div><div id="ns"></div><p class="ac-explica" id="ex" aria-live="polite" style="min-height:4rem"></p></section>
+    <nav class="prox" aria-label="Voltar ao texto"><a href="../encontros/e34.html">Texto do encontro 34</a></nav>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-container">
+      <p class="footer-brand">Redes de Computadores I · Profª Angelita Rettore de Araujo</p>
+      <p class="footer-pill">IFC Campus Videira</p>
+      <p class="footer-year">© 2027 · Bacharelado em Ciência da Computação</p>
+    </div>
+  </footer>
+  <script src="../js/icones.js"></script>
+  <script src="../js/redes1.js"></script>
+  <script>
+(function () {
+'use strict';
+var $ = R1.$, T = function (a, b) { return [{ titulo: 'Tabela de S1', cols: ['Prioridade', 'Casa com', 'Ação'], lin: a }, { titulo: 'Tabela de S2', cols: ['Prioridade', 'Casa com', 'Ação'], lin: b }]; }, z = ['0', '*', 'ao controlador'];
+R1.cena({ w: 900, h: 430, rot: 'Controlador acima de três switches em triângulo, com dois PCs', nos: { c: { x: 450, y: 95, i: 'servidor', r: 'Controlador', lado: 'cima' }, a: { x: 80, y: 250, i: 'pc', r: 'PC A' }, x: { x: 270, y: 250, i: 'switch-sdn', r: 'S1' }, y: { x: 630, y: 250, i: 'switch-sdn', r: 'S2' }, w: { x: 450, y: 350, i: 'switch-sdn', r: 'S3' }, b: { x: 820, y: 250, i: 'pc', r: 'PC B' } }, elos: [['a', 'x'], ['x', 'y'], ['x', 'w'], ['w', 'y'], ['y', 'b'], ['c', 'x', { k: 'radio' }], ['c', 'y', { k: 'radio' }], ['c', 'w', { k: 'radio' }]],
+  passos: [
+    { t: 'Sem regra', x: 'O PC A manda o primeiro pacote para B. S1 só tem a regra zero. As linhas tracejadas são o canal de controle.', p: [{ v: ['a', 'x'], r: 'A → B' }], tab: T([z], [z]) },
+    { t: 'packet-in', x: 'S1 guarda o pacote e pergunta ao controlador.', p: [{ v: ['x', 'c'], r: 'packet-in', k: 'ctrl' }] },
+    { t: 'flow-mod', x: 'O controlador vê o mapa inteiro, calcula o caminho e instala a regra nos switches do caminho, todos de uma vez.', p: [{ v: ['c', 'x'], r: 'flow-mod', k: 'resp' }, { v: ['c', 'y'], r: 'flow-mod', k: 'resp' }], tab: T([['10', 'destino B', 'porta para S2'], z], [['10', 'destino B', 'porta para B'], z]) },
+    { t: 'O pacote segue', x: 'Com o packet-out, o primeiro pacote anda. O segundo já nem para: a regra está lá.', p: [{ v: ['x', 'y', 'b'], r: 'A → B' }] },
+    { t: 'Um cabo cai', x: 'S1 percebe e avisa com port-status.', off: ['x-y'], p: [{ v: ['x', 'c'], r: 'port-status', k: 'ctrl' }] },
+    { t: 'Caminho novo', x: 'O controlador recalcula e reescreve. Tudo passa por S3.', p: [{ v: ['c', 'x'], r: 'flow-mod', k: 'resp' }, { v: ['c', 'w'], r: 'flow-mod', k: 'resp' }], tab: T([['10', 'destino B', 'porta para S3'], z], [['10', 'destino B', 'porta para B'], z]) },
+    { t: 'O controlador sai do ar', x: 'A conversa entre A e B continua: as regras estão nos switches. Mas um destino novo fica sem resposta, e outra falha não seria corrigida.', off: ['x-y', 'c-x', 'c-y', 'c-w'], p: [{ v: ['a', 'x', 'w', 'y', 'b'], r: 'A → B' }], notas: { c: '✕ fora do ar' } },
+    { t: '⚠ Afogar o cérebro', x: 'Um PC invadido envia para milhares de destinos inventados. Cada um vira uma pergunta. A defesa é limitar perguntas por porta e rodar o controlador em várias cópias.', off: ['x-y'], p: [{ v: ['a', 'x'], r: 'destinos falsos', k: 'mal' }, { v: ['x', 'c'], r: 'packet-in × 1.000', k: 'mal' }], notas: { c: 'sobrecarregado' } }] });
+function des() { var l = +$('#l').value, n = +$('#n').value, s = +$('#s').value, t = n * s; $('#lo').textContent = l + ' ms'; $('#no').textContent = n; $('#so').textContent = s; R1.nums('#ns', [['Espera do primeiro pacote', (2 * l + 1) + ' ms', 1], ['Espera dos seguintes', '0 ms'], ['Perguntas por segundo', R1.n(t)]]); $('#ex').textContent = 'Ida, 1 ms de cálculo e volta. ' + (t > 50000 ? '⚠ São ' + R1.n(t) + ' perguntas por segundo. É hora de instalar regras antes e de juntar destinos em prefixos.' : 'O controlador precisa responder ' + R1.n(t) + ' vezes por segundo. Regras instaladas antes baixam esse número para perto de zero.'); }
+['l', 'n', 's'].forEach(function (i) { $('#' + i).addEventListener('input', des); }); des();
+})();
+  </script>
+</body>
+</html>

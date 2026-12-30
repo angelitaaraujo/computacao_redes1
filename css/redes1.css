@@ -95,11 +95,11 @@ html.dark .ac-card h3{color:#9bc0ae}
 .la{stroke:var(--r1-a);fill:none;stroke-width:3}.lb{stroke:var(--r1-b);fill:none;stroke-width:3;stroke-dasharray:9 5}.lc{stroke:var(--r1-c);fill:none;stroke-width:3;stroke-dasharray:3 4}.ld{stroke:var(--r1-d);fill:none;stroke-width:3;stroke-dasharray:12 4 3 4}
 .fa{fill:var(--r1-a)}.fb2{fill:var(--r1-b)}.fc{fill:var(--r1-c)}.fd{fill:var(--r1-d)}
 .rola{overflow-x:auto}.rola .quadro{min-width:620px}
-.cena .elo{stroke:var(--r1-linha);stroke-width:3;fill:none}
-.cena .elo.radio{stroke-dasharray:3 7}.cena .elo.fibra{stroke-width:5}
-.cena .elo.ativo{stroke:var(--brand-orange);stroke-width:6}
-.cena .elo.caiu{stroke-dasharray:6 8;opacity:.55}
-.cena .elo-r{font-size:12px;paint-order:stroke;stroke:var(--bg-page);stroke-width:5px}
+.quadro .elo{stroke:var(--r1-linha);stroke-width:3;fill:none}
+.quadro .elo.radio{stroke-dasharray:3 7}.quadro .elo.fibra{stroke-width:5}
+.quadro .elo.ativo{stroke:var(--brand-orange);stroke-width:6}
+.quadro .elo.caiu{stroke-dasharray:6 8;opacity:.55}
+.quadro .elo-r{font-size:12px;paint-order:stroke;stroke:var(--bg-page);stroke-width:5px}
 .cena .no-base{fill:var(--r1-fundo-no);stroke:var(--border-color);stroke-width:1.5}
 .cena .no.ativo .no-base{stroke:var(--brand-orange);stroke-width:5}
 .cena .no text{font-size:13px;font-weight:700;paint-order:stroke;stroke:var(--bg-page);stroke-width:4px}.cena .no .sub{font-size:11.5px;font-weight:500}

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SDN 1: casar e agir — Redes de Computadores I</title>
+  <meta name="description" content="E se o equipamento só obedecesse a uma lista de regras escrita por um programa?">
+  <link rel="icon" href="../index_files/logotipo.png">
+  <link rel="stylesheet" href="../css/basecoat.css">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/animacoes.css">
+  <script src="../js/tema.js"></script>
+  <link rel="stylesheet" href="../css/acessibilidade.css">
+  <link rel="stylesheet" href="../css/redes1.css">
+  <script src="../js/acessibilidade.js" defer></script>
+  <script src="../js/visao.js" defer></script>
+</head>
+<body>
+  <a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
+  <header class="futuristic-header" role="banner">
+    <div class="top-bar-flex">
+      <div class="brand-title"><span>🎛️ SDN 1: casar e agir</span><span class="brand-badge">E33</span></div>
+      <div class="control-group" role="group" aria-label="Controles da página">
+        <a class="btn-icon" href="index.html" aria-label="Voltar para Encontros">← Voltar</a>
+        <button type="button" id="btn-som" class="btn-icon" aria-pressed="true" title="Ativar ou desativar o som"><span id="som-icone">🔊 Som ativo</span></button>
+        <div class="zoom-group" role="group" aria-label="Zoom">
+          <button type="button" id="zoom-menos" class="btn-icon" aria-label="Diminuir o zoom" title="Diminuir">−</button>
+          <button type="button" id="zoom-reset" class="btn-icon">🔍 100%</button>
+          <button type="button" id="zoom-mais" class="btn-icon" aria-label="Aumentar o zoom" title="Aumentar">+</button>
+        </div>
+        <button type="button" id="theme-toggle" class="btn-icon" aria-label="Alternar tema claro e escuro">🌓 Tema</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="anim-main" id="conteudo">
+    <nav class="anim-breadcrumb" aria-label="Você está em"><a href="../index.html">Início</a> › <a href="index.html">Encontros</a> › SDN 1: casar e agir</nav>
+    <div class="anim-titulo"><h2>SDN 1: casar e agir</h2><span class="quadradinhos" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></div>
+    <p><span class="selo e">Encontro 33</span><span class="selo">Módulo 4 · Roteamento, BGP e SDN</span><span class="selo">Degrau: 4 WAN e 5 Internet</span></p>
+    <p class="so-simples">🎛️ O switch olha a lista. Achou uma regra que serve? Faz o que ela manda.</p>
+    <article class="aula-corpo">
+    <div class="decisao"><b>Pergunta do encontro</b>E se o equipamento só obedecesse a uma lista de regras escrita por um programa?</div>
+    <div class="caixa fato"><p class="tit">Ao final você consegue</p><ul><li>explicar o encaminhamento generalizado</li><li>ler e escrever uma tabela de fluxos</li><li>imitar switch, roteador e firewall com regras</li><li>usar prioridade para resolver conflito</li><li>separar plano de dados e plano de controle na SDN</li></ul></div>
+<h3>Ver primeiro</h3>
+<a class="ver-anim" href="../animacoes/openflow-tabela.html"><span class="ic" aria-hidden="true">🎛️</span><span><b>Tabela de fluxos: casar e agir</b><small>Mude prioridades, crie um pacote e veja qual regra decide.</small></span></a>
+<h3>O problema</h3>
+<p>Roteador, switch, firewall e NAT são caixas diferentes, cada uma com seu sistema e seus comandos. Mudar uma política em 200 caixas leva semanas, e uma sempre fica para trás.</p>
+<p>Mas olhe de perto: <strong>todas</strong> fazem a mesma coisa. Olham alguns campos do pacote e fazem algo com ele.</p>
+<div class="tab-rola"><table class="tab">
+<thead>
+<tr>
+<th>Caixa</th>
+<th>Olha</th>
+<th>Faz</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Roteador</td>
+<td>IP de destino, prefixo mais longo</td>
+<td>encaminha por uma porta</td>
+</tr>
+<tr>
+<td>Switch</td>
+<td>MAC de destino</td>
+<td>encaminha ou inunda</td>
+</tr>
+<tr>
+<td>Firewall</td>
+<td>IPs, portas, protocolo</td>
+<td>deixa ou descarta</td>
+</tr>
+<tr>
+<td>NAT</td>
+<td>IP e porta</td>
+<td>reescreve e encaminha</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Casar e agir</h3>
+<p>A <strong>tabela de fluxos</strong> junta tudo. Cada linha tem:</p>
+<ul>
+<li><strong>Casamento:</strong> quaisquer campos do quadro, do IP e do transporte. <code>*</code> quer dizer "tanto faz".</li>
+<li><strong>Prioridade:</strong> se duas casam, vale a maior.</li>
+<li><strong>Ação:</strong> encaminhar, inundar, descartar, reescrever ou mandar ao controlador.</li>
+<li><strong>Contadores:</strong> pacotes e bytes que usaram a regra.</li>
+<li><strong>Validade:</strong> some depois de um tempo sem uso, se você quiser.</li>
+</ul>
+<p>O <strong>OpenFlow</strong> foi o primeiro padrão aberto para um programa instalar essas linhas em equipamentos de marcas diferentes.</p>
+<div class="caixa conta"><p class="tit">🧮 Conta · Quatro caixas numa tabela</p><div class="tab-rola"><table class="tab">
+<thead>
+<tr>
+<th>Prior.</th>
+<th>Casa com</th>
+<th>Ação</th>
+<th>Imita</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>300</td>
+<td>IP origem 10.1.30.0/24, IP destino 10.1.10.0/24</td>
+<td>descartar</td>
+<td>firewall</td>
+</tr>
+<tr>
+<td>200</td>
+<td>TCP, porta destino 25</td>
+<td>descartar</td>
+<td>firewall</td>
+</tr>
+<tr>
+<td>100</td>
+<td>IP destino 10.8.0.0/16</td>
+<td>porta 4</td>
+<td>roteador</td>
+</tr>
+<tr>
+<td>50</td>
+<td>MAC destino 3C:52:82:1A:7F:09</td>
+<td>porta 2</td>
+<td>switch</td>
+</tr>
+<tr>
+<td>0</td>
+<td>*</td>
+<td>ao controlador</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Um visitante (<code>10.1.30.9</code>) para o financeiro (<code>10.1.10.5</code>) casa com a de 300: descartado, mesmo que outras linhas também sirvam.</p></div>
+<p>Na SDN, <strong>você</strong> escolhe a prioridade. Não há prefixo mais longo automático: se quiser esse efeito, dê prioridade maior às regras mais específicas.</p>
+<h3>Os dois planos se separam</h3>
+<ul>
+<li><strong>Plano de dados:</strong> switches simples e rápidos, só com a tabela.</li>
+<li><strong>Plano de controle:</strong> um programa, num servidor, que vê a rede toda e escreve as tabelas.</li>
+</ul>
+<p>A rede tradicional pergunta a cada equipamento. Na SDN, muda-se <strong>um programa</strong>.</p>
+<div class="caixa fato"><p class="tit">Onde já se usa</p><p>Grandes nuvens controlam assim o tráfego entre data centers, e publicaram que conseguem usar perto de 100% dos enlaces caros, contra 30 a 40% do comum. Também está nos switches virtuais de máquinas virtuais e contêineres, na SD-WAN e em Wi-Fi com controlador.</p></div>
+<h4>Além do OpenFlow</h4>
+<p>O OpenFlow lista os campos que se pode olhar. O <strong>P4</strong> vai além: programa <strong>como</strong> o equipamento lê o pacote, até para protocolos que ainda não existem.</p>
+<div class="caixa decidir"><p class="tit">🏢 Decidir na AngelCorp · Estudo de caso</p><p>A política é: voz sempre pelo enlace curto, backup sempre pelo longo, o resto pelo que estiver livre.</p>
+<p>Tentem escrever com OSPF. Depois escrevam em regras de casar e agir. O que uma consegue e a outra não? Que campo identifica a voz?</p></div>
+<div class="caixa seguranca"><p class="tit">🔒 Segurança · A regra que ninguém lembra</p><p>Uma regra de prioridade alta criada "só para um teste" pode passar por cima do firewall por anos. Boas práticas: toda regra com <strong>dono, motivo e validade</strong>, contadores revisados e a última regra <strong>descartando</strong> ou perguntando, nunca liberando.</p></div>
+<div class="caixa aula"><p class="tit">🧪 Em aula · Em dupla</p><p>Um escreve cinco regras com prioridades. O outro inventa três pacotes difíceis e diz o que vai acontecer com cada um. Confiram na animação.</p></div>
+<h3>Teste rápido</h3>
+<div class="quiz"><p class="q">Duas regras casam: prioridade 100 (porta 1) e prioridade 50 (descartar). O que acontece?</p><button type="button" data-o="0" data-f="A de 50 nem é usada.">O pacote é descartado</button><button type="button" data-o="1" data-f="Vale a de maior prioridade.">Sai pela porta 1</button><button type="button" data-o="0" data-f="Só uma regra é aplicada.">As duas ações acontecem</button><p class="fb" role="status"></p></div>
+<div class="quiz"><p class="q">Qual regra imita um roteador?</p><button type="button" data-o="1" data-f="É o que uma linha de rota faz.">Casa com IP de destino 10.8.0.0/16, encaminha pela porta 4</button><button type="button" data-o="0" data-f="É um switch sem saber o destino.">Casa com MAC de destino, inunda</button><button type="button" data-o="0" data-f="É um firewall.">Casa com porta TCP 23, descarta</button><p class="fb" role="status"></p></div>
+<div class="quiz"><p class="q">O pacote não casa com nenhuma regra. O que acontece?</p><button type="button" data-o="0" data-f="Só se houver uma regra para isso.">É inundado sempre</button><button type="button" data-o="1" data-f="Por isso se escreve a regra de prioridade 0.">Depende da configuração: vai ao controlador ou é descartado</button><button type="button" data-o="0" data-f="Isso não existe no plano de dados.">Volta para quem enviou</button><p class="fb" role="status"></p></div>
+    <div class="caixa fato"><p class="tit">📚 Para ler</p><p>Kurose e Ross, 8ª ed., seção 4.4. Artigo original do OpenFlow (McKeown e outros, 2008).</p></div>
+    <nav class="prox" aria-label="Outros encontros"><a href="e32.html">← E32 · Laboratório: BGP na Bancada</a><a href="e34.html">E34 · SDN 2: o controlador →</a></nav>
+    </article>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-container">
+      <p class="footer-brand">Redes de Computadores I · Profª Angelita Rettore de Araujo</p>
+      <p class="footer-pill">IFC Campus Videira</p>
+      <p class="footer-year">© 2027 · Bacharelado em Ciência da Computação</p>
+    </div>
+  </footer>
+  <script src="../js/icones.js"></script>
+  <script src="../js/redes1.js"></script>
+  <script src="../js/glossario.js"></script>
+</body>
+</html>

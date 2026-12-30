@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Revisão para a Prova 2 — Redes de Computadores I</title>
+  <meta name="description" content="IP, roteamento, BGP e SDN. Perguntas por assunto, com a página para rever.">
+  <link rel="icon" href="../index_files/logotipo.png">
+  <link rel="stylesheet" href="../css/basecoat.css">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/animacoes.css">
+  <script src="../js/tema.js"></script>
+  <link rel="stylesheet" href="../css/acessibilidade.css">
+  <link rel="stylesheet" href="../css/redes1.css">
+  <script src="../js/acessibilidade.js" defer></script>
+  <script src="../js/visao.js" defer></script>
+</head>
+<body>
+  <a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
+  <header class="futuristic-header" role="banner">
+    <div class="top-bar-flex">
+      <div class="brand-title"><span>🧾 Revisão para a Prova 2</span><span class="brand-badge">E20 a E35</span></div>
+      <div class="control-group" role="group" aria-label="Controles da página">
+        <a class="btn-icon" href="index.html" aria-label="Voltar para Revisão">← Voltar</a>
+        <button type="button" id="btn-som" class="btn-icon" aria-pressed="true" title="Ativar ou desativar o som"><span id="som-icone">🔊 Som ativo</span></button>
+        <div class="zoom-group" role="group" aria-label="Zoom">
+          <button type="button" id="zoom-menos" class="btn-icon" aria-label="Diminuir o zoom" title="Diminuir">−</button>
+          <button type="button" id="zoom-reset" class="btn-icon">🔍 100%</button>
+          <button type="button" id="zoom-mais" class="btn-icon" aria-label="Aumentar o zoom" title="Aumentar">+</button>
+        </div>
+        <button type="button" id="theme-toggle" class="btn-icon" aria-label="Alternar tema claro e escuro">🌓 Tema</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="anim-main" id="conteudo">
+    <nav class="anim-breadcrumb" aria-label="Você está em"><a href="../index.html">Início</a> › <a href="index.html">Revisão</a> › Revisão para a Prova 2</nav>
+    <div class="anim-titulo"><h2>Revisão para a Prova 2</h2><span class="quadradinhos" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></div>
+    <p class="so-simples">🧾 Responda no papel. Depois confira na página indicada.</p>
+    <article class="aula-corpo">
+<h3>Como usar esta lista</h3>
+<ol>
+<li>Escolha um bloco e responda <strong>sem consultar</strong>.</li>
+<li>Confira no encontro ou na animação.</li>
+<li>Refaça o que errou dois dias depois.</li>
+</ol>
+<div class="caixa aula"><p class="tit">🧪 Em aula · Se você tem só uma hora</p><p>Faça o plano VLSM do bloco 2, o Dijkstra do bloco 4 e a escolha de rota do bloco 5. São as contas que mais juntam assuntos.</p></div>
+<h3>1. Roteador e datagrama (E20 e E21)</h3>
+<ol>
+<li>Diferencie plano de dados e plano de controle com um exemplo de cada. (<a href="../encontros/e20.html">E20</a>)</li>
+<li>Uma porta de 40 Gb/s recebe quadros mínimos (84 bytes no fio). Quanto tempo há por pacote? (<a href="../encontros/e20.html">E20</a>)</li>
+<li>WFQ com pesos 4, 3 e 1 num enlace de 200 Mb/s. Quanto cada classe tem garantido? E se a segunda estiver vazia? (<a href="../encontros/e20.html">E20</a>)</li>
+<li>Um datagrama de 3.200 bytes passa por um enlace com MTU de 1.280. Liste tamanho, deslocamento e bandeira de cada fragmento. (<a href="../encontros/e21.html">E21</a>)</li>
+<li>Para que serve o TTL? E por que o checksum do cabeçalho muda a cada salto? (<a href="../encontros/e21.html">E21</a>)</li>
+</ol>
+<h3>2. Endereçamento (E21 a E23)</h3>
+<ol>
+<li>Dado <code>10.45.198.77/19</code>, ache rede, difusão, primeiro e último host. (<a href="../encontros/e21.html">E21</a>)</li>
+<li>Quais destes se resumem em um só prefixo, e em qual: <code>172.20.4.0/24</code>, <code>.5.0/24</code>, <code>.6.0/24</code>, <code>.7.0/24</code>? E se o primeiro fosse <code>.3.0/24</code>? (<a href="../encontros/e21.html">E21</a>)</li>
+<li>Divida <code>192.168.96.0/21</code> para 500, 220, 110, 40 e dois enlaces. Diga o que sobrou. (<a href="../encontros/e22.html">E22</a>)</li>
+<li>Um plano tem <code>10.1.1.64/26</code>, <code>10.1.1.112/28</code> e <code>10.1.1.144/27</code>. Ache os erros e prove com a conta. (<a href="../encontros/e22.html">E22</a>)</li>
+</ol>
+<h3>3. Borda e IPv6 (E24 e E25)</h3>
+<ol>
+<li>Escreva as quatro mensagens do DHCP com os endereços IP de origem e destino. (<a href="../encontros/e24.html">E24</a>)</li>
+<li>Dois PCs abrem o mesmo site com a mesma porta de origem. Monte a tabela NAT. (<a href="../encontros/e24.html">E24</a>)</li>
+<li>Como se descobre que há CGNAT? O que ele impede? (<a href="../encontros/e24.html">E24</a>)</li>
+<li>No GPON, por que a descida vai a todos e a subida precisa de horários? (<a href="../encontros/e24.html">E24</a>)</li>
+<li>Abrevie <code>2001:0db8:0a00:0000:0000:00f0:0000:0000</code>. Que tipo de endereço é? (<a href="../encontros/e25.html">E25</a>)</li>
+<li>Monte o link-local por EUI-64 para o MAC <code>08:00:27:4B:9C:11</code>. (<a href="../encontros/e25.html">E25</a>)</li>
+<li>Uma empresa recebeu um /52. Quantas redes /64 cabem? (<a href="../encontros/e25.html">E25</a>)</li>
+</ol>
+<h3>4. Rotas e algoritmos (E26 a E29)</h3>
+<ol>
+<li>Uma tabela tem <code>0.0.0.0/0</code>, <code>10.20.0.0/14</code>, <code>10.22.0.0/15</code> e <code>10.22.128.0/18</code>. Por onde saem <code>10.22.200.1</code>, <code>10.21.0.9</code> e <code>10.23.255.1</code>? (<a href="../encontros/e26.html">E26</a>)</li>
+<li>Explique como o traceroute descobre cada salto. O que quer dizer um <code>* * *</code> no meio? (<a href="../encontros/e26.html">E26</a>)</li>
+<li>Rode Dijkstra a partir de <strong>F</strong> na rede da animação. Depois monte a tabela de encaminhamento de F. (<a href="../encontros/e27.html">E27</a>)</li>
+<li>Numa linha A–B–C, o enlace A–B cai. Escreva quatro rodadas da contagem ao infinito. Agora repita com horizonte dividido. (<a href="../encontros/e28.html">E28</a>)</li>
+<li>Por que o OSPF usa áreas? O que passa e o que não passa pelo ABR? (<a href="../encontros/e29.html">E29</a>)</li>
+<li>Compare MPLS e VPN com IPsec em sigilo, garantia e custo. (<a href="../encontros/e29.html">E29</a>)</li>
+</ol>
+<h3>5. BGP (E30 a E32)</h3>
+<ol>
+<li>O que é um AS e o que o AS-PATH evita? (<a href="../encontros/e30.html">E30</a>)</li>
+<li>Três rotas para o mesmo prefixo: (a) preferência 100, caminho com 2 AS; (b) preferência 150, caminho com 5; (c) preferência 150, caminho com 4. Qual ganha, e em que critério? (<a href="../encontros/e31.html">E31</a>)</li>
+<li>A quem um AS anuncia a rota que aprendeu de um cliente? E de um provedor? Por quê? (<a href="../encontros/e31.html">E31</a>)</li>
+<li>Por que um /24 falso vence um /22 legítimo em toda a Internet? O que o RPKI muda? (<a href="../encontros/e31.html">E31</a>)</li>
+<li>O prepend não funcionou. Dê duas explicações. (<a href="../encontros/e31.html">E31</a>)</li>
+</ol>
+<h3>6. SDN (E33 a E35)</h3>
+<ol>
+<li>Escreva três regras de casar e agir que imitem um firewall, um roteador e um switch. (<a href="../encontros/e33.html">E33</a>)</li>
+<li>Siga o primeiro pacote de uma conexão numa rede SDN reativa, com o nome de cada mensagem. (<a href="../encontros/e34.html">E34</a>)</li>
+<li>O controlador está a 8 ms e calcula em 2 ms. Quanto espera o primeiro pacote? E o décimo? (<a href="../encontros/e34.html">E34</a>)</li>
+<li>O controlador cai. O que continua e o que para? (<a href="../encontros/e34.html">E34</a>)</li>
+<li>Dê uma política que a SDN cumpre e o OSPF não. (<a href="../encontros/e35.html">E35</a>)</li>
+</ol>
+<h3>7. Segurança pelo caminho</h3>
+<p>Para cada caso, diga quem é enganado e <strong>uma</strong> defesa: servidor DHCP falso, anúncio de roteador falso no IPv6, origem IP falsificada, vazamento de rotas, inundação de packet-in.</p>
+    </article>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-container">
+      <p class="footer-brand">Redes de Computadores I · Profª Angelita Rettore de Araujo</p>
+      <p class="footer-pill">IFC Campus Videira</p>
+      <p class="footer-year">© 2027 · Bacharelado em Ciência da Computação</p>
+    </div>
+  </footer>
+  <script src="../js/icones.js"></script>
+  <script src="../js/redes1.js"></script>
+  <script src="../js/glossario.js"></script>
+</body>
+</html>

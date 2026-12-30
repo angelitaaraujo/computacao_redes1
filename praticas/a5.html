@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OSPF com custos seus — Redes de Computadores I</title>
+  <meta name="description" content="Cinco roteadores, seis custos sorteados. Faça o Dijkstra, configure e derrube um enlace.">
+  <link rel="icon" href="../index_files/logotipo.png">
+  <link rel="stylesheet" href="../css/basecoat.css">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/animacoes.css">
+  <script src="../js/tema.js"></script>
+  <link rel="stylesheet" href="../css/acessibilidade.css">
+  <link rel="stylesheet" href="../css/redes1.css">
+  <script src="../js/acessibilidade.js" defer></script>
+  <script src="../js/visao.js" defer></script>
+</head>
+<body>
+  <a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
+  <header class="futuristic-header" role="banner">
+    <div class="top-bar-flex">
+      <div class="brand-title"><span>🛤️ OSPF com custos seus</span><span class="brand-badge">A5</span></div>
+      <div class="control-group" role="group" aria-label="Controles da página">
+        <a class="btn-icon" href="index.html" aria-label="Voltar para Práticas">← Voltar</a>
+        <button type="button" id="btn-som" class="btn-icon" aria-pressed="true" title="Ativar ou desativar o som"><span id="som-icone">🔊 Som ativo</span></button>
+        <div class="zoom-group" role="group" aria-label="Zoom">
+          <button type="button" id="zoom-menos" class="btn-icon" aria-label="Diminuir o zoom" title="Diminuir">−</button>
+          <button type="button" id="zoom-reset" class="btn-icon">🔍 100%</button>
+          <button type="button" id="zoom-mais" class="btn-icon" aria-label="Aumentar o zoom" title="Aumentar">+</button>
+        </div>
+        <button type="button" id="theme-toggle" class="btn-icon" aria-label="Alternar tema claro e escuro">🌓 Tema</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="anim-main" id="conteudo">
+    <nav class="anim-breadcrumb" aria-label="Você está em"><a href="../index.html">Início</a> › <a href="index.html">Práticas</a> › OSPF com custos seus</nav>
+    <div class="anim-titulo"><h2>A5 · OSPF com custos seus</h2><span class="quadradinhos" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></div>
+    <p><span class="selo e">A5</span><span class="selo">Encontro 29</span><span class="selo">Packet Tracer</span></p>
+    <p class="so-simples">🛤️ Calcule o caminho no papel. Configure. Veja se o roteador concorda.</p>
+    <article class="aula-corpo">
+    <div class="decisao"><b>Missão</b>A AngelCorp ligou cinco cidades. Preveja por onde o tráfego vai passar, configure o OSPF e mostre que a rede se recompõe quando um enlace cai.</div>
+<h3>Como a atividade funciona</h3>
+<ul>
+<li>Cada pessoa tem custos, endereços e enlace que cai próprios.</li>
+<li>Faça o Dijkstra <strong>antes</strong> de configurar. A nota olha a previsão e a explicação, não só o resultado.</li>
+<li>A entrega é no Moodle: arquivo do Packet Tracer e texto com as tabelas, sem foto.</li>
+<li>Se preferir conferir a topologia antes, monte-a também na <a href="https://angelitaaraujo.github.io/bancada/">Bancada</a> (botão Roteamento).</li>
+</ul>
+    <section class="ac-card" id="matricula-caixa" aria-label="Matrícula"></section>
+    <section id="valores" hidden>
+<section class="ac-card"><h3>Sua rede</h3><div class="rola" id="q"></div><div id="tv"></div></section>
+    </section>
+<h3>Passo 1. Prever</h3>
+<ol>
+<li>Faça a tabela de Dijkstra com origem em R1.</li>
+<li>Escreva o caminho e o custo de R1 até R5.</li>
+<li>Refaça sem o enlace da última linha da sua tabela. Qual o novo caminho e o novo custo?</li>
+</ol>
+<h3>Passo 2. Configurar</h3>
+<ol>
+<li>Enlaces entre roteadores com /30, tirados do bloco de enlaces. LANs com /24.</li>
+<li>OSPF em todos, área 0, com <code>router-id</code> igual ao número do roteador (1.1.1.1, 2.2.2.2…).</li>
+<li>O custo vai em cada interface, <strong>nas duas pontas</strong>:</li>
+</ol>
+<pre tabindex="0"><code>interface gi0/0
+ ip ospf cost 10
+</code></pre>
+<ol start="4">
+<li><code>passive-interface</code> nas portas das LANs.</li>
+</ol>
+<h3>Passo 3. Conferir</h3>
+<ul>
+<li><code>show ip ospf neighbor</code>: todos em FULL?</li>
+<li><code>show ip route ospf</code> em R1: o valor <code>[110/custo]</code> até a LAN de R5 é o que você previu? A LAN também tem um custo. Descubra qual e some.</li>
+<li><code>traceroute</code> do PC de R1 ao PC de R5.</li>
+</ul>
+<h3>Passo 4. Derrubar</h3>
+<ol>
+<li>Deixe um <code>ping</code> contínuo de R1 para R5 e desligue a interface do enlace indicado.</li>
+<li>Quantos pings se perderam? O caminho novo é o previsto?</li>
+<li>Religue. O tráfego volta ao caminho antigo sozinho?</li>
+</ol>
+<h3>Passo 5. Dividir em áreas (no papel)</h3>
+<p>A empresa vai a 60 roteadores. Desenhe uma divisão em áreas e diga qual bloco cada área resumiria, usando o bloco de LANs da sua tabela.</p>
+<h3>O que entregar</h3>
+<ul>
+<li>As duas tabelas de Dijkstra do Passo 1.</li>
+<li>O arquivo e as saídas do Passo 3.</li>
+<li>O resultado do Passo 4, comparado com a previsão. Se foi diferente, explique por quê.</li>
+<li>O desenho e a justificativa do Passo 5.</li>
+</ul>
+    <nav class="prox"><a href="../encontros/e29.html">← Texto do encontro 29</a></nav>
+    </article>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-container">
+      <p class="footer-brand">Redes de Computadores I · Profª Angelita Rettore de Araujo</p>
+      <p class="footer-pill">IFC Campus Videira</p>
+      <p class="footer-year">© 2027 · Bacharelado em Ciência da Computação</p>
+    </div>
+  </footer>
+  <script src="../js/icones.js"></script>
+  <script src="../js/redes1.js"></script>
+  <script src="../js/glossario.js"></script>
+  <script>
+(function () {
+'use strict';
+R1.atividade('A5', function (g) {
+  var E = [['R1', 'R2'], ['R1', 'R3'], ['R2', 'R3'], ['R2', 'R4'], ['R3', 'R5'], ['R4', 'R5']], CM = [['R1', 'R3', 'R5'], ['R1', 'R2', 'R4', 'R5'], ['R1', 'R2', 'R3', 'R5'], ['R1', 'R3', 'R2', 'R4', 'R5']], c, best, alt, n = 0;
+  function id(a, b) { for (var i = 0; i < 6; i++) if ((E[i][0] === a && E[i][1] === b) || (E[i][1] === a && E[i][0] === b)) return i; }
+  function custos(fora) { return CM.map(function (p) { var s = 0; for (var k = 0; k < p.length - 1; k++) { var i = id(p[k], p[k + 1]); if (i === fora) return [Infinity, p]; s += c[i]; } return [s, p]; }).sort(function (a, b) { return a[0] - b[0]; }); }
+  var cai; do { c = E.map(function () { return g.int(2, 25); }); best = custos(-1); var usa = []; for (var k = 0; k < best[0][1].length - 1; k++) usa.push(id(best[0][1][k], best[0][1][k + 1])); cai = g.de(usa); alt = custos(cai); } while (n++ < 500 && (best[0][1].length < 4 || best[1][0] - best[0][0] < 2 || alt[0][0] === Infinity || alt[1][0] - alt[0][0] < 2));
+  var P = { R1: [70, 150], R2: [270, 60], R3: [270, 240], R4: [500, 60], R5: [660, 200] }, s = R1.quadro('#q', 740, 300, 'Cinco roteadores. ' + E.map(function (e, i) { return e[0] + ' a ' + e[1] + ' custo ' + c[i]; }).join(', '));
+  E.forEach(function (e, i) { var a = P[e[0]], b = P[e[1]], x = (a[0] + b[0]) / 2, y = (a[1] + b[1]) / 2; s.appendChild(R1.el('line', { x1: a[0], y1: a[1], x2: b[0], y2: b[1], class: 'elo' })); s.appendChild(R1.el('circle', { cx: x, cy: y, r: 16, fill: '#fff', stroke: '#8a958f' })); s.appendChild(R1.el('text', { x: x, y: y + 5, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 700, style: 'fill:#1e2421' }, c[i])); });
+  Object.keys(P).forEach(function (r) { s.appendChild(R1.el('circle', { cx: P[r][0], cy: P[r][1], r: 27, fill: '#315745' })); s.appendChild(R1.el('text', { x: P[r][0], y: P[r][1] + 6, 'text-anchor': 'middle', 'font-size': 16, 'font-weight': 700, style: 'fill:#fff' }, r)); });
+  var o = g.int(16, 220);
+  R1.$('#tv').innerHTML = R1.tabela({ cols: ['Item', 'Seu valor'], lin: E.map(function (e, i) { return ['Custo ' + e[0] + ' – ' + e[1], c[i]]; }).concat([['Bloco dos enlaces', '10.' + o + '.255.0/24, dividido em /30'], ['LAN de R1', '10.' + o + '.1.0/24'], ['LAN de R5', '10.' + o + '.5.0/24'], ['Bloco de LANs para o Passo 5', '10.' + o + '.0.0/16'], ['Enlace que cai no Passo 4', '<b>' + E[cai].join(' – ') + '</b>']]) });
+});
+})();
+  </script>
+</body>
+</html>

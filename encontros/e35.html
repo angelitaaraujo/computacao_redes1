@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Laboratório: programar a rede — Redes de Computadores I</title>
+  <meta name="description" content="Quantas regras são precisas para cumprir a política, e nenhuma a mais?">
+  <link rel="icon" href="../index_files/logotipo.png">
+  <link rel="stylesheet" href="../css/basecoat.css">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/animacoes.css">
+  <script src="../js/tema.js"></script>
+  <link rel="stylesheet" href="../css/acessibilidade.css">
+  <link rel="stylesheet" href="../css/redes1.css">
+  <script src="../js/acessibilidade.js" defer></script>
+  <script src="../js/visao.js" defer></script>
+</head>
+<body>
+  <a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
+  <header class="futuristic-header" role="banner">
+    <div class="top-bar-flex">
+      <div class="brand-title"><span>🕹️ Laboratório: programar a rede</span><span class="brand-badge">E35</span></div>
+      <div class="control-group" role="group" aria-label="Controles da página">
+        <a class="btn-icon" href="index.html" aria-label="Voltar para Encontros">← Voltar</a>
+        <button type="button" id="btn-som" class="btn-icon" aria-pressed="true" title="Ativar ou desativar o som"><span id="som-icone">🔊 Som ativo</span></button>
+        <div class="zoom-group" role="group" aria-label="Zoom">
+          <button type="button" id="zoom-menos" class="btn-icon" aria-label="Diminuir o zoom" title="Diminuir">−</button>
+          <button type="button" id="zoom-reset" class="btn-icon">🔍 100%</button>
+          <button type="button" id="zoom-mais" class="btn-icon" aria-label="Aumentar o zoom" title="Aumentar">+</button>
+        </div>
+        <button type="button" id="theme-toggle" class="btn-icon" aria-label="Alternar tema claro e escuro">🌓 Tema</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="anim-main" id="conteudo">
+    <nav class="anim-breadcrumb" aria-label="Você está em"><a href="../index.html">Início</a> › <a href="index.html">Encontros</a> › Laboratório: programar a rede</nav>
+    <div class="anim-titulo"><h2>Laboratório: programar a rede</h2><span class="quadradinhos" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></div>
+    <p><span class="selo e">Encontro 35</span><span class="selo">Módulo 4 · Roteamento, BGP e SDN</span><span class="selo">Degrau: 4 WAN e 5 Internet</span></p>
+    <p class="so-simples">🕹️ Hoje você escreve as regras e a rede obedece.</p>
+    <article class="aula-corpo">
+    <div class="decisao"><b>Pergunta do encontro</b>Quantas regras são precisas para cumprir a política, e nenhuma a mais?</div>
+    <div class="caixa fato"><p class="tit">Ao final você consegue</p><ul><li>escrever regras com casamento, prioridade e ação</li><li>medir o custo do packet-in</li><li>combinar regras manuais com o controlador</li><li>prever o que acontece quando um enlace cai</li></ul></div>
+<h3>A atividade</h3>
+<a class="ver-anim" href="../praticas/a7.html"><span class="ic" aria-hidden="true">🎛️</span><span><b>A7 · Programar o caminho</b><small>Meça o custo do controlador e escreva regras que cumpram a sua política.</small></span></a>
+<h3>Onde fica cada coisa na Bancada</h3>
+<div class="tab-rola"><table class="tab">
+<thead>
+<tr>
+<th>Quero</th>
+<th>Onde</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Abrir o cenário</td>
+<td>exemplos, <strong>SDN: controlador, packet-in e regra que muda o caminho</strong></td>
+</tr>
+<tr>
+<td>Criar uma regra</td>
+<td>clique no switch, <strong>Nova regra</strong></td>
+</tr>
+<tr>
+<td>Ver a tabela de fluxos</td>
+<td>clique no switch, aba <strong>Tabelas</strong></td>
+</tr>
+<tr>
+<td>Trocar o controlador ou o atraso</td>
+<td>clique em qualquer switch SDN</td>
+</tr>
+<tr>
+<td>Ver packet-in e flow-mod</td>
+<td>registro de eventos</td>
+</tr>
+</tbody>
+</table></div>
+<p>As regras que o controlador instala têm prioridade <strong>10</strong>. As suas, com número maior, vencem.</p>
+<h3>Escrever pouco e certo</h3>
+<ol>
+<li>Comece pela política em uma frase.</li>
+<li>Que campo separa esse tráfego do resto? Use o <strong>mínimo</strong> de campos.</li>
+<li>A prioridade precisa vencer qual outra regra?</li>
+<li>O que acontece com quem <strong>não</strong> casa?</li>
+<li>A <strong>volta</strong> também precisa de regra?</li>
+</ol>
+<div class="caixa fato"><p class="tit">O mesmo em um laboratório com Linux</p><p>Com o Mininet e o Open vSwitch, a regra fica assim:</p>
+<pre tabindex="0"><code>sudo mn --topo linear,3 --controller remote
+sudo ovs-ofctl add-flow s1 &quot;priority=100,icmp,nw_dst=10.0.0.3,actions=output:3&quot;
+sudo ovs-ofctl dump-flows s1
+</code></pre>
+<p>É opcional. A atividade usa a Bancada, que não precisa de instalação.</p></div>
+<div class="caixa decidir"><p class="tit">🏢 Decidir na AngelCorp · Discussão final</p><p>Você forçou um caminho com regra manual, e depois um enlace desse caminho caiu. O controlador sabia do problema e <strong>não</strong> corrigiu. Por quê? Isso é defeito ou é o combinado? O que você mudaria na regra?</p></div>
+<div class="caixa seguranca"><p class="tit">🔒 Segurança · Toda regra manual envelhece</p><p>Escreva, para cada regra da sua entrega: quem é o dono, por que existe e quando deve ser revista. É chato, e é o que separa uma rede administrada de uma rede com surpresas.</p></div>
+<h3>Fechando a disciplina</h3>
+<p>Volte à primeira pergunta, do encontro 1: <strong>o que acontece quando você abre uma página?</strong> Agora você sabe contar a história do sinal no ar até a política entre sistemas autônomos. Escreva-a em dez linhas, sem consultar. O que faltou é o que estudar para a prova.</p>
+<p>O que vem depois, em Redes II: o que acontece <strong>dentro</strong> das pontas, com TCP, UDP, DNS e a Web.</p>
+<h3>Teste rápido</h3>
+<div class="quiz"><p class="q">Quero que só o ping vá pelo caminho longo. Que regra escrevo?</p><button type="button" data-o="0" data-f="Levaria todo o tráfego junto.">Destino PC B, qualquer protocolo, porta do S2</button><button type="button" data-o="1" data-f="O protocolo separa o ping do resto.">Destino PC B, protocolo ICMP, porta do S2</button><button type="button" data-o="0" data-f="O ping deixaria de funcionar.">Protocolo ICMP, descartar</button><p class="fb" role="status"></p></div>
+<div class="quiz"><p class="q">A regra manual tem prioridade 5 e nada mudou. Por quê?</p><button type="button" data-o="1" data-f="Use um número maior.">A do controlador tem prioridade 10 e vence</button><button type="button" data-o="0" data-f="Funcionam, se a prioridade for maior.">Regras manuais não funcionam com controlador</button><button type="button" data-o="0" data-f="A regra vale na hora.">Falta reiniciar o switch</button><p class="fb" role="status"></p></div>
+    <div class="caixa fato"><p class="tit">📚 Para ler</p><p>Anotações dos encontros 33 e 34.</p></div>
+    <nav class="prox" aria-label="Outros encontros"><a href="e34.html">← E34 · SDN 2: o controlador</a><span></span></nav>
+    </article>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-container">
+      <p class="footer-brand">Redes de Computadores I · Profª Angelita Rettore de Araujo</p>
+      <p class="footer-pill">IFC Campus Videira</p>
+      <p class="footer-year">© 2027 · Bacharelado em Ciência da Computação</p>
+    </div>
+  </footer>
+  <script src="../js/icones.js"></script>
+  <script src="../js/redes1.js"></script>
+  <script src="../js/glossario.js"></script>
+</body>
+</html>

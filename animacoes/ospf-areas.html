@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OSPF: vizinhos, inundação e áreas — Redes de Computadores I</title>
+  <meta name="description" content="Do Hello ao mapa completo. E por que um cabo ruim não deve incomodar a rede toda.">
+  <link rel="icon" href="../index_files/logotipo.png">
+  <link rel="stylesheet" href="../css/basecoat.css">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/animacoes.css">
+  <script src="../js/tema.js"></script>
+  <link rel="stylesheet" href="../css/acessibilidade.css">
+  <link rel="stylesheet" href="../css/redes1.css">
+  <script src="../js/acessibilidade.js" defer></script>
+  <script src="../js/visao.js" defer></script>
+</head>
+<body>
+  <a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
+  <header class="futuristic-header" role="banner">
+    <div class="top-bar-flex">
+      <div class="brand-title"><span>🗺️ OSPF: vizinhos, inundação e áreas</span><span class="brand-badge">E29</span></div>
+      <div class="control-group" role="group" aria-label="Controles da página">
+        <a class="btn-icon" href="index.html" aria-label="Voltar para Animações">← Voltar</a>
+        <button type="button" id="btn-som" class="btn-icon" aria-pressed="true" title="Ativar ou desativar o som"><span id="som-icone">🔊 Som ativo</span></button>
+        <div class="zoom-group" role="group" aria-label="Zoom">
+          <button type="button" id="zoom-menos" class="btn-icon" aria-label="Diminuir o zoom" title="Diminuir">−</button>
+          <button type="button" id="zoom-reset" class="btn-icon">🔍 100%</button>
+          <button type="button" id="zoom-mais" class="btn-icon" aria-label="Aumentar o zoom" title="Aumentar">+</button>
+        </div>
+        <button type="button" id="theme-toggle" class="btn-icon" aria-label="Alternar tema claro e escuro">🌓 Tema</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="anim-main" id="conteudo">
+    <nav class="anim-breadcrumb" aria-label="Você está em"><a href="../index.html">Início</a> › <a href="index.html">Animações</a> › OSPF: vizinhos, inundação e áreas</nav>
+    <div class="anim-titulo"><h2>OSPF: vizinhos, inundação e áreas</h2><span class="quadradinhos" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></div>
+    <p class="anim-sub">Uma empresa com três áreas. Acompanhe quem fica sabendo do quê.</p>
+    <p class="so-simples">🗺️ Cada área guarda os próprios detalhes. Para fora, vai só um resumo.</p>
+    <div class="pref-bar" role="group" aria-label="Preferências de leitura"><button type="button" class="pref-btn" id="pref-movimento" aria-pressed="false">✋ Sem movimento</button></div>
+    <details class="theory-details">
+      <summary class="theory-summary"><span>📖 Teoria em resumo</span><span class="seta" aria-hidden="true">▼</span></summary>
+      <div class="theory-grid">
+        <div class="theory-card"><strong>Hello</strong>A cada 10 s. Descobre e vigia os vizinhos.</div>
+        <div class="theory-card"><strong>LSA</strong>Aviso com os enlaces de um roteador. Inunda a área inteira.</div>
+        <div class="theory-card"><strong>ABR</strong>Roteador com um pé na área 0 e outro em outra área. Faz o resumo.</div>
+        <div class="theory-card"><strong>Resumo</strong>Uma linha no lugar de várias. Só funciona com endereços planejados.</div>
+      </div>
+    </details>
+<section class="ac-card"><div id="cena"></div></section>
+    <nav class="prox" aria-label="Voltar ao texto"><a href="../encontros/e29.html">Texto do encontro 29</a></nav>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-container">
+      <p class="footer-brand">Redes de Computadores I · Profª Angelita Rettore de Araujo</p>
+      <p class="footer-pill">IFC Campus Videira</p>
+      <p class="footer-year">© 2027 · Bacharelado em Ciência da Computação</p>
+    </div>
+  </footer>
+  <script src="../js/icones.js"></script>
+  <script src="../js/redes1.js"></script>
+  <script>
+(function () {
+'use strict';
+R1.cena({ w: 960, h: 420, rot: 'Área 1 à esquerda, área 0 no centro, área 2 à direita', nos: { a: { x: 80, y: 90, i: 'roteador', r: 'R1', s: 'área 1' }, b: { x: 80, y: 290, i: 'roteador', r: 'R2', s: 'área 1' }, x: { x: 290, y: 190, i: 'roteador', r: 'R3 (ABR)', s: 'áreas 1 e 0' }, c: { x: 480, y: 90, i: 'roteador', r: 'R4', s: 'área 0' }, y: { x: 670, y: 190, i: 'roteador', r: 'R5 (ABR)', s: 'áreas 0 e 2' }, d: { x: 880, y: 90, i: 'roteador', r: 'R6', s: 'área 2' }, e: { x: 880, y: 290, i: 'roteador', r: 'R7', s: 'área 2' } }, elos: [['a', 'x'], ['b', 'x'], ['a', 'b'], ['x', 'c'], ['c', 'y'], ['x', 'y'], ['y', 'd'], ['y', 'e'], ['d', 'e']],
+  passos: [
+    { t: '1. Hello', x: 'Cada roteador se apresenta em todas as portas com OSPF. Quem responde com os mesmos dados (área, tempos, máscara) vira vizinho.', p: [{ v: ['a', 'x'], r: 'Hello', k: 'ctrl' }, { v: ['c', 'x'], r: 'Hello', k: 'ctrl' }, { v: ['c', 'y'], r: 'Hello', k: 'ctrl' }, { v: ['d', 'y'], r: 'Hello', k: 'ctrl' }] },
+    { t: '2. Cada um descreve os seus enlaces', x: 'R1 conta na área 1: "ligo a R2 com custo 10, a R3 com custo 1 e tenho a rede 10.8.0.0/24".', p: [{ v: ['a', 'x'], r: 'LSA de R1' }, { v: ['a', 'b'], r: 'LSA de R1' }] },
+    { t: '3. O mapa da área', x: 'R1, R2 e R3 têm o mesmo mapa da área 1. Cada um roda Dijkstra a partir de si mesmo.', on: ['a', 'b', 'x'], tab: [{ titulo: 'O que R3 sabe da área 1', cols: ['Rede', 'Atrás de'], lin: [['10.8.0.0/24', 'R1'], ['10.8.1.0/24', 'R1'], ['10.8.2.0/24', 'R2'], ['10.8.3.0/24', 'R2']] }] },
+    { t: '4. O ABR resume', x: 'R3 não repassa as quatro redes. Conta na área 0 uma linha só. Isso só é possível porque os blocos foram planejados juntos.', p: [{ v: ['x', 'c'], r: '10.8.0.0/22' }, { v: ['x', 'y'], r: '10.8.0.0/22' }], tab: [{ titulo: 'Resumo anunciado por R3', cols: ['Rede', 'Custo'], lin: [['10.8.0.0/22', 'o maior das quatro']] }] },
+    { t: '5. E a área 2 fica sabendo', x: 'R5 repassa o resumo. R6 e R7 têm uma linha para a área 1 inteira, por R5.', p: [{ v: ['y', 'd'], r: '10.8.0.0/22' }, { v: ['y', 'e'], r: '10.8.0.0/22' }] },
+    { t: '6. Um cabo cai na área 1', x: 'O enlace R1–R2 caiu. R1 e R2 avisam. Só a área 1 recalcula.', off: ['a-b'], p: [{ v: ['a', 'x'], r: 'LSA novo' }, { v: ['b', 'x'], r: 'LSA novo' }], on: ['a', 'b', 'x'], tab: [{ titulo: 'Quem recalculou', cols: ['Área', 'Roteadores', 'Recalcula?'], lin: [['1', 'R1, R2, R3', 'sim'], ['0', 'R4, R5', 'não: o resumo é o mesmo'], ['2', 'R6, R7', 'não']] }] },
+    { t: '7. Sem áreas seria assim', x: 'Numa área única, o mesmo aviso iria a todos, e todos recalculariam. Com 500 roteadores e cabos oscilando, isso pesa.', p: [{ v: ['x', 'c'], r: 'LSA', k: 'mal' }, { v: ['x', 'y'], r: 'LSA', k: 'mal' }, { v: ['y', 'd'], r: 'LSA', k: 'mal' }, { v: ['y', 'e'], r: 'LSA', k: 'mal' }] }] });
+})();
+  </script>
+</body>
+</html>

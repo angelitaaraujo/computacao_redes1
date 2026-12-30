@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Programar o caminho — Redes de Computadores I</title>
+  <meta name="description" content="Meça o custo do controlador e escreva regras que cumpram a sua política.">
+  <link rel="icon" href="../index_files/logotipo.png">
+  <link rel="stylesheet" href="../css/basecoat.css">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/animacoes.css">
+  <script src="../js/tema.js"></script>
+  <link rel="stylesheet" href="../css/acessibilidade.css">
+  <link rel="stylesheet" href="../css/redes1.css">
+  <script src="../js/acessibilidade.js" defer></script>
+  <script src="../js/visao.js" defer></script>
+</head>
+<body>
+  <a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
+  <header class="futuristic-header" role="banner">
+    <div class="top-bar-flex">
+      <div class="brand-title"><span>🎛️ Programar o caminho</span><span class="brand-badge">A7</span></div>
+      <div class="control-group" role="group" aria-label="Controles da página">
+        <a class="btn-icon" href="index.html" aria-label="Voltar para Práticas">← Voltar</a>
+        <button type="button" id="btn-som" class="btn-icon" aria-pressed="true" title="Ativar ou desativar o som"><span id="som-icone">🔊 Som ativo</span></button>
+        <div class="zoom-group" role="group" aria-label="Zoom">
+          <button type="button" id="zoom-menos" class="btn-icon" aria-label="Diminuir o zoom" title="Diminuir">−</button>
+          <button type="button" id="zoom-reset" class="btn-icon">🔍 100%</button>
+          <button type="button" id="zoom-mais" class="btn-icon" aria-label="Aumentar o zoom" title="Aumentar">+</button>
+        </div>
+        <button type="button" id="theme-toggle" class="btn-icon" aria-label="Alternar tema claro e escuro">🌓 Tema</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="anim-main" id="conteudo">
+    <nav class="anim-breadcrumb" aria-label="Você está em"><a href="../index.html">Início</a> › <a href="index.html">Práticas</a> › Programar o caminho</nav>
+    <div class="anim-titulo"><h2>A7 · Programar o caminho</h2><span class="quadradinhos" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></div>
+    <p><span class="selo e">A7</span><span class="selo">Encontro 35</span><span class="selo">Bancada</span></p>
+    <p class="so-simples">🎛️ Escreva a regra. Preveja o caminho. Rode e confira.</p>
+    <article class="aula-corpo">
+    <div class="decisao"><b>Missão</b>A rede da AngelCorp agora é programável. Meça quanto custa perguntar ao controlador e escreva as regras que cumprem a política sorteada para você.</div>
+<h3>Como a atividade funciona</h3>
+<ul>
+<li>A ferramenta é a <a href="https://angelitaaraujo.github.io/bancada/">Bancada</a>, no exemplo <strong>SDN: controlador, packet-in e regra que muda o caminho</strong>.</li>
+<li>Cada pessoa tem atraso, política e prioridades próprios.</li>
+<li>Preveja antes de rodar.</li>
+<li>A entrega é o projeto salvo pela Bancada e um texto, no Moodle, sem foto.</li>
+</ul>
+    <section class="ac-card" id="matricula-caixa" aria-label="Matrícula"></section>
+    <section id="valores" hidden>
+<section class="ac-card"><h3>Seus valores</h3><div id="tv"></div></section>
+    </section>
+<h3>Parte 1. O preço da pergunta</h3>
+<ol>
+<li>Ponha no controlador o atraso da sua tabela e rode os quatro pings.</li>
+<li>Anote o tempo do primeiro e o dos outros.</li>
+<li>Divida a diferença pelo seu atraso. Que número deu? Explique-o: <strong>quais</strong> pacotes precisaram perguntar? Lembre que o ping tem ida e volta.</li>
+<li><strong>Preveja</strong> o tempo do primeiro ping com o dobro do atraso. Rode e confira.</li>
+</ol>
+<h3>Parte 2. A sua política</h3>
+<ol>
+<li>Escreva em cada switch o <strong>menor</strong> número de regras que cumpre a política sorteada. Use as prioridades da tabela.</li>
+<li>Crie dois envios que <strong>provem</strong> a política: um que casa com a regra e outro que não casa.</li>
+<li>Olhe os contadores na aba <strong>Tabelas</strong>. Quais regras foram usadas, e quantas vezes?</li>
+<li>A resposta voltou pelo mesmo caminho da ida? Era para voltar? Se não, o que faltou?</li>
+</ol>
+<h3>Parte 3. Conflito e falha</h3>
+<ol>
+<li>Crie uma segunda regra, igual à sua, mas com ação <strong>descartar</strong> e a segunda prioridade da tabela. Preveja o que acontece e confira. Depois apague.</li>
+<li>Programe a queda do cabo entre S1 e S2. O que acontece com o tráfego da sua regra? E com o resto?</li>
+<li>O controlador sabia da queda. Por que não ajudou? Proponha uma mudança.</li>
+</ol>
+<h3>Parte 4. Escrever para a vida real</h3>
+<p>Escreva a sua regra em uma linha, no formato casar e agir, como no quadro do <a href="../encontros/e33.html">encontro 33</a>. Acrescente dono, motivo e data de revisão.</p>
+<h3>O que entregar</h3>
+<ul>
+<li>As medidas e a conta da Parte 1.</li>
+<li>O projeto com a política funcionando.</li>
+<li>As respostas das Partes 2 e 3 e a linha da Parte 4.</li>
+<li>Uma frase: o que nesta política <strong>não</strong> daria para fazer com OSPF?</li>
+</ul>
+    <nav class="prox"><a href="../encontros/e35.html">← Texto do encontro 35</a></nav>
+    </article>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-container">
+      <p class="footer-brand">Redes de Computadores I · Profª Angelita Rettore de Araujo</p>
+      <p class="footer-pill">IFC Campus Videira</p>
+      <p class="footer-year">© 2027 · Bacharelado em Ciência da Computação</p>
+    </div>
+  </footer>
+  <script src="../js/icones.js"></script>
+  <script src="../js/redes1.js"></script>
+  <script src="../js/glossario.js"></script>
+  <script>
+(function () {
+'use strict';
+R1.atividade('A7', function (g) {
+  var p = g.mistura(['ping (ICMP)', 'TCP', 'UDP']), a = g.int(6, 25) * 10, dif = g.int(1, 9) * 5;
+  var pol = g.de(['Só o tráfego ' + p[0] + ' de A para B passa por S2. O resto continua no caminho curto.', 'Todo o tráfego de A para B passa por S2, menos ' + p[0] + ', que vai pelo caminho curto.', 'O tráfego ' + p[0] + ' de A para B é descartado já em S1. O tráfego ' + p[1] + ' vai por S2. O resto, pelo caminho curto.']);
+  R1.$('#tv').innerHTML = R1.tabela({ cols: ['Item', 'Seu valor'], lin: [['Atraso até o controlador', g.int(3, 24) + ' ms'], ['Sua política', pol], ['Prioridade principal', a], ['Segunda prioridade (Parte 3)', g.de([a + dif, a - dif])]] });
+});
+})();
+  </script>
+</body>
+</html>

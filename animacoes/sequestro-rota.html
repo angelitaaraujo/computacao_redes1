@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sequestro de prefixo e RPKI — Redes de Computadores I</title>
+  <meta name="description" content="Um AS anuncia o que não é dele. Veja quem é enganado e quanto a validação ajuda.">
+  <link rel="icon" href="../index_files/logotipo.png">
+  <link rel="stylesheet" href="../css/basecoat.css">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/animacoes.css">
+  <script src="../js/tema.js"></script>
+  <link rel="stylesheet" href="../css/acessibilidade.css">
+  <link rel="stylesheet" href="../css/redes1.css">
+  <script src="../js/acessibilidade.js" defer></script>
+  <script src="../js/visao.js" defer></script>
+</head>
+<body>
+  <a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
+  <header class="futuristic-header" role="banner">
+    <div class="top-bar-flex">
+      <div class="brand-title"><span>🏴 Sequestro de prefixo e RPKI</span><span class="brand-badge">E31</span></div>
+      <div class="control-group" role="group" aria-label="Controles da página">
+        <a class="btn-icon" href="index.html" aria-label="Voltar para Animações">← Voltar</a>
+        <button type="button" id="btn-som" class="btn-icon" aria-pressed="true" title="Ativar ou desativar o som"><span id="som-icone">🔊 Som ativo</span></button>
+        <div class="zoom-group" role="group" aria-label="Zoom">
+          <button type="button" id="zoom-menos" class="btn-icon" aria-label="Diminuir o zoom" title="Diminuir">−</button>
+          <button type="button" id="zoom-reset" class="btn-icon">🔍 100%</button>
+          <button type="button" id="zoom-mais" class="btn-icon" aria-label="Aumentar o zoom" title="Aumentar">+</button>
+        </div>
+        <button type="button" id="theme-toggle" class="btn-icon" aria-label="Alternar tema claro e escuro">🌓 Tema</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="anim-main" id="conteudo">
+    <nav class="anim-breadcrumb" aria-label="Você está em"><a href="../index.html">Início</a> › <a href="index.html">Animações</a> › Sequestro de prefixo e RPKI</nav>
+    <div class="anim-titulo"><h2>Sequestro de prefixo e RPKI</h2><span class="quadradinhos" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></div>
+    <p class="anim-sub">O dono é o AS 10. O AS 66 anuncia sem direito. Mude o ataque e quem valida a origem.</p>
+    <p class="so-simples">🏴 O falso diz: o endereço é meu. Quem não confere acredita.</p>
+    <div class="pref-bar" role="group" aria-label="Preferências de leitura"><button type="button" class="pref-btn" id="pref-movimento" aria-pressed="false">✋ Sem movimento</button></div>
+    <details class="theory-details">
+      <summary class="theory-summary"><span>📖 Teoria em resumo</span><span class="seta" aria-hidden="true">▼</span></summary>
+      <div class="theory-grid">
+        <div class="theory-card"><strong>Mesmo prefixo</strong>Cada AS vai para o mais próximo. O mundo se divide.</div>
+        <div class="theory-card"><strong>Mais específico</strong>O prefixo mais longo ganha em toda parte, sem depender de distância.</div>
+        <div class="theory-card"><strong>ROA</strong>Documento assinado que diz qual AS pode anunciar e até que tamanho.</div>
+        <div class="theory-card"><strong>Validar</strong>Quem valida descarta o anúncio inválido e não o repassa.</div>
+      </div>
+    </details>
+<section class="ac-card">
+<div class="ajustes"><label>O AS 66 anuncia<select id="a"><option value="0">nada (situação normal)</option><option value="1">o mesmo prefixo: 208.0.152.0/22</option><option value="2" selected>um mais específico: 208.0.153.0/24</option></select></label><label>Quem valida com RPKI<select id="r"><option value="0">ninguém</option><option value="1">só os dois grandes (AS 1 e AS 2)</option><option value="2">todos</option></select></label></div>
+<div class="rola" id="q"></div><div id="ns"></div><p class="ac-explica" id="ex" aria-live="polite" style="min-height:5rem"></p><div id="tb"></div></section>
+    <nav class="prox" aria-label="Voltar ao texto"><a href="../encontros/e31.html">Texto do encontro 31</a></nav>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-container">
+      <p class="footer-brand">Redes de Computadores I · Profª Angelita Rettore de Araujo</p>
+      <p class="footer-pill">IFC Campus Videira</p>
+      <p class="footer-year">© 2027 · Bacharelado em Ciência da Computação</p>
+    </div>
+  </footer>
+  <script src="../js/icones.js"></script>
+  <script src="../js/redes1.js"></script>
+  <script>
+(function () {
+'use strict';
+var $ = R1.$, P = { 10: [90, 180], 1: [290, 110], 2: [520, 110], 66: [740, 180], 20: [210, 290], 30: [400, 290], 40: [600, 290] }, E = [[10, 1], [1, 2], [2, 66], [1, 20], [1, 30], [2, 30], [2, 40]], N = ['1', '2', '20', '30', '40'];
+function viz(x) { return E.filter(function (e) { return e[0] === +x || e[1] === +x; }).map(function (e) { return String(e[0] === +x ? e[1] : e[0]); }); }
+function busca(o, nega) { var d = {}, a = {}, f = [o]; d[o] = 0; while (f.length) { var u = f.shift(); viz(u).sort(function (x, y) { return x - y; }).forEach(function (v) { if (d[v] !== undefined || nega.indexOf(v) >= 0 || (v === '10' || v === '66')) return; d[v] = d[u] + 1; a[v] = u; f.push(v); }); } return { d: d, a: a }; }
+function des() {
+  var at = +$('#a').value, rp = +$('#r').value, val = rp === 0 ? [] : rp === 1 ? ['1', '2'] : N, b = busca('10', []), m = at ? busca('66', val) : { d: {}, a: {} }, lin = [], eng = 0, via = {};
+  N.forEach(function (n) { var fal = m.d[n] !== undefined && (at === 2 || m.d[n] < b.d[n]); if (fal) eng++; via[n] = fal ? m : b; lin.push(['AS ' + n + (val.indexOf(n) >= 0 ? ' 🛡 valida' : ''), '/22, ' + b.d[n] + ' salto' + (b.d[n] > 1 ? 's' : ''), m.d[n] === undefined ? (at && val.indexOf(n) >= 0 ? 'descartado: inválido' : 'não recebeu') : (at === 2 ? '/24, ' : '/22, ') + m.d[n] + ' salto' + (m.d[n] > 1 ? 's' : ''), fal ? '⚠ vai para o AS 66' : '✔ vai para o AS 10']); });
+  var s = R1.quadro('#q', 830, 370, 'Sete sistemas autônomos e para onde cada um manda o tráfego'); E.forEach(function (e) { s.appendChild(R1.el('line', { x1: P[e[0]][0], y1: P[e[0]][1], x2: P[e[1]][0], y2: P[e[1]][1], class: 'elo' })); });
+  Object.keys(P).forEach(function (n) { var f = n === '66' ? at > 0 : via[n] === m, x = P[n][0], y = P[n][1]; s.appendChild(R1.el(f ? 'rect' : 'circle', f ? { x: x - 29, y: y - 27, width: 58, height: 54, rx: 4, fill: '#fff', stroke: '#c2410c', 'stroke-width': 4, 'stroke-dasharray': '7 4' } : { cx: x, cy: y, r: 29, fill: n === '10' ? '#315745' : '#fff', stroke: '#315745', 'stroke-width': 3 })); s.appendChild(R1.el('text', { x: x, y: y + 5, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 700, style: 'fill:' + (n === '10' && !f ? '#fff' : '#1e2421') }, 'AS ' + n)); var t = n === '10' ? 'dono' : n === '66' ? (at ? 'falso' : 'vizinho comum') : (val.indexOf(n) >= 0 ? '🛡 ' : '') + (f ? '⚠ enganado' : '✔ certo'); s.appendChild(R1.el('text', { x: x, y: n === '1' || n === '2' ? y - 38 : y + 48, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 700 }, t)); });
+  s.appendChild(R1.el('text', { x: 14, y: 24, 'font-size': 14, 'font-weight': 700 }, 'Dono anuncia 208.0.152.0/22')); if (at) s.appendChild(R1.el('text', { x: 816, y: 24, 'text-anchor': 'end', 'font-size': 14, 'font-weight': 700 }, 'Falso anuncia ' + (at === 1 ? '208.0.152.0/22' : '208.0.153.0/24')));
+  R1.nums('#ns', [['Enganados', eng + ' de 5', 1], ['Validam a origem', val.length + ' de 5']]); $('#tb').innerHTML = R1.tabela({ titulo: 'O que cada um recebeu, para 208.0.153.20', cols: ['Sistema autônomo', 'Anúncio do dono', 'Anúncio falso', 'Decisão'], lin: lin });
+  $('#ex').textContent = !at ? 'Todos chegam ao dono.' : rp === 0 ? (at === 1 ? 'Mesmo prefixo: ganha o caminho mais curto. O mundo se divide entre o dono e o falso.' : 'Mais específico: ganha em toda parte, até para o AS 1, que é vizinho direto do dono.') : eng === 0 ? (rp === 1 ? 'Só dois validam, e todos se salvaram: os pequenos dependem dos grandes, que não repassaram a mentira.' : 'Todos descartam o anúncio inválido.') : 'A validação reduziu o estrago, mas quem recebe de outro caminho ainda é enganado.';
+}
+$('#a').onchange = $('#r').onchange = des; des();
+})();
+  </script>
+</body>
+</html>

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Estado de enlace: Dijkstra — Redes de Computadores I</title>
+  <meta name="description" content="Se todos têm o mapa inteiro, como cada um acha o melhor caminho?">
+  <link rel="icon" href="../index_files/logotipo.png">
+  <link rel="stylesheet" href="../css/basecoat.css">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/animacoes.css">
+  <script src="../js/tema.js"></script>
+  <link rel="stylesheet" href="../css/acessibilidade.css">
+  <link rel="stylesheet" href="../css/redes1.css">
+  <script src="../js/acessibilidade.js" defer></script>
+  <script src="../js/visao.js" defer></script>
+</head>
+<body>
+  <a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
+  <header class="futuristic-header" role="banner">
+    <div class="top-bar-flex">
+      <div class="brand-title"><span>🕸️ Estado de enlace: Dijkstra</span><span class="brand-badge">E27</span></div>
+      <div class="control-group" role="group" aria-label="Controles da página">
+        <a class="btn-icon" href="index.html" aria-label="Voltar para Encontros">← Voltar</a>
+        <button type="button" id="btn-som" class="btn-icon" aria-pressed="true" title="Ativar ou desativar o som"><span id="som-icone">🔊 Som ativo</span></button>
+        <div class="zoom-group" role="group" aria-label="Zoom">
+          <button type="button" id="zoom-menos" class="btn-icon" aria-label="Diminuir o zoom" title="Diminuir">−</button>
+          <button type="button" id="zoom-reset" class="btn-icon">🔍 100%</button>
+          <button type="button" id="zoom-mais" class="btn-icon" aria-label="Aumentar o zoom" title="Aumentar">+</button>
+        </div>
+        <button type="button" id="theme-toggle" class="btn-icon" aria-label="Alternar tema claro e escuro">🌓 Tema</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="anim-main" id="conteudo">
+    <nav class="anim-breadcrumb" aria-label="Você está em"><a href="../index.html">Início</a> › <a href="index.html">Encontros</a> › Estado de enlace: Dijkstra</nav>
+    <div class="anim-titulo"><h2>Estado de enlace: Dijkstra</h2><span class="quadradinhos" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></div>
+    <p><span class="selo e">Encontro 27</span><span class="selo">Módulo 4 · Roteamento, BGP e SDN</span><span class="selo">Degrau: 4 WAN e 5 Internet</span></p>
+    <p class="so-simples">🕸️ Escolha sempre o ponto mais perto que ainda não foi visitado.</p>
+    <article class="aula-corpo">
+    <div class="decisao"><b>Pergunta do encontro</b>Se todos têm o mapa inteiro, como cada um acha o melhor caminho?</div>
+    <div class="caixa fato"><p class="tit">Ao final você consegue</p><ul><li>modelar uma rede como grafo com custos</li><li>executar Dijkstra à mão em tabela</li><li>montar a tabela de encaminhamento a partir da árvore</li><li>recalcular depois de uma falha</li><li>explicar a oscilação de rotas</li></ul></div>
+<h3>Ver primeiro</h3>
+<a class="ver-anim" href="../animacoes/dijkstra.html"><span class="ic" aria-hidden="true">🕸️</span><span><b>Dijkstra passo a passo</b><small>Mude custos, derrube enlaces e veja a tabela e a árvore se montarem.</small></span></a>
+<h3>A rede vira um grafo</h3>
+<p>Roteadores são <strong>nós</strong>. Enlaces são <strong>arestas</strong> com um <strong>custo</strong>. O custo é uma escolha de quem administra: pode ser o inverso da taxa, o atraso, o preço ou apenas 1 para contar saltos.</p>
+<div class="tab-rola"><table class="tab">
+<thead>
+<tr>
+<th>Tipo de algoritmo</th>
+<th>Quem sabe o quê</th>
+<th>Exemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Estado de enlace (global)</td>
+<td>todos têm o mapa inteiro</td>
+<td>Dijkstra, usado no OSPF</td>
+</tr>
+<tr>
+<td>Vetor de distância (local)</td>
+<td>cada um só conhece os vizinhos e o que eles contam</td>
+<td>Bellman-Ford, usado no RIP</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Como todos ganham o mapa</h3>
+<p>Cada roteador descreve os próprios enlaces e <strong>inunda</strong> essa descrição pela rede. Um número de sequência evita que mensagens antigas circulem para sempre. No fim, todos têm o <strong>mesmo</strong> mapa, e cada um calcula sozinho.</p>
+<h3>Dijkstra em português</h3>
+<ol>
+<li>Comece em você, com custo 0. O resto é infinito.</li>
+<li>Entre os nós <strong>ainda não fechados</strong>, pegue o de <strong>menor custo</strong>. Feche.</li>
+<li>Para cada vizinho aberto dele: passar por ele sai mais barato? Então atualize o custo e anote <strong>por quem</strong> veio.</li>
+<li>Repita até fechar todos.</li>
+</ol>
+<div class="caixa conta"><p class="tit">🧮 Conta · Um exemplo inteiro</p><p>Custos: A–B 4, A–C 1, B–C 2, B–D 5, C–D 8, C–E 10, D–E 2, D–F 6, E–F 3. Origem: <strong>A</strong>.</p>
+<div class="tab-rola"><table class="tab">
+<thead>
+<tr>
+<th>Passo</th>
+<th>Fecha</th>
+<th>B</th>
+<th>C</th>
+<th>D</th>
+<th>E</th>
+<th>F</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>A (0)</td>
+<td>4, A</td>
+<td><strong>1, A</strong></td>
+<td>∞</td>
+<td>∞</td>
+<td>∞</td>
+</tr>
+<tr>
+<td>2</td>
+<td>C (1)</td>
+<td><strong>3, C</strong></td>
+<td></td>
+<td>9, C</td>
+<td>11, C</td>
+<td>∞</td>
+</tr>
+<tr>
+<td>3</td>
+<td>B (3)</td>
+<td></td>
+<td></td>
+<td><strong>8, B</strong></td>
+<td>11, C</td>
+<td>∞</td>
+</tr>
+<tr>
+<td>4</td>
+<td>D (8)</td>
+<td></td>
+<td></td>
+<td></td>
+<td><strong>10, D</strong></td>
+<td>14, D</td>
+</tr>
+<tr>
+<td>5</td>
+<td>E (10)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td><strong>13, E</strong></td>
+</tr>
+<tr>
+<td>6</td>
+<td>F (13)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Repare: o caminho direto A–B custa 4, mas passar por C custa 3.</p></div>
+<h4>Da árvore para a tabela</h4>
+<p>Volte de trás para a frente: F veio de E, que veio de D, de B, de C, de A. Caminho: A C B D E F.</p>
+<p>A tabela de A só guarda o <strong>próximo salto</strong>. Aqui, <strong>todos</strong> os destinos saem por C. A não decide o caminho inteiro. Confia que C, com o mesmo mapa, vai continuar certo.</p>
+<h3>Quanto custa calcular</h3>
+<p>Com n nós, a versão simples olha todos os abertos em cada passo: da ordem de <strong>n²</strong>. Com uma fila de prioridade: <strong>E log n</strong>. Uma rede de 500 roteadores calcula em milissegundos. O que pesa é a <strong>inundação</strong> de avisos, e por isso o OSPF divide a rede em áreas.</p>
+<h3>Oscilação</h3>
+<p>Se o custo depende da <strong>carga do momento</strong>, todos fogem do enlace cheio ao mesmo tempo, enchem o outro e voltam. As rotas ficam num vaivém. Por isso, na prática, o custo é <strong>fixo</strong>, e a divisão de carga se faz com vários caminhos de mesmo custo.</p>
+<div class="caixa decidir"><p class="tit">🏢 Decidir na AngelCorp · Qual custo usar?</p><p>A AngelCorp tem dois caminhos até a filial: fibra de 1 Gb/s com 12 ms e rádio de 100 Mb/s com 3 ms.</p>
+<p>Escolham o custo para que (a) o backup use a fibra e (b) a voz use o rádio. Dá para atender os dois com um único custo por enlace? O que faltaria?</p></div>
+<div class="caixa seguranca"><p class="tit">🔒 Segurança · Um mapa falso engana a todos</p><p>Se um equipamento inunda "eu ligo direto a todo mundo com custo 1", todos os roteadores acreditam e mandam o tráfego por ele. A defesa é <strong>autenticar</strong> as mensagens de roteamento e não falar OSPF em portas de usuário (<strong>interface passiva</strong>).</p></div>
+<div class="caixa aula"><p class="tit">🧪 Em aula · No papel, depois na tela</p><p>Apague o enlace D–E do exemplo e refaça a tabela. Depois confira na animação. O botão <strong>Roteamento</strong> da <a href="https://angelitaaraujo.github.io/bancada/">Bancada</a> faz o mesmo com a rede que você desenhar.</p></div>
+<h3>Teste rápido</h3>
+<div class="quiz"><p class="q">Por que um nó fechado nunca muda de custo?</p><button type="button" data-o="1" data-f="Isso vale com custos não negativos.">Porque qualquer outro caminho passaria por um nó que já é mais caro</button><button type="button" data-o="0" data-f="Isso é consequência, não motivo.">Porque o algoritmo não olha mais para ele</button><button type="button" data-o="0" data-f="Não aparece, com custos não negativos.">Muda, se aparecer um atalho</button><p class="fb" role="status"></p></div>
+<div class="quiz"><p class="q">No exemplo, o enlace A–C cai. Qual o novo custo de A até F?</p><button type="button" data-o="0" data-f="Ele usava A–C.">13</button><button type="button" data-o="1" data-f="A–B 4, B–D 5, D–E 2, E–F 3.">14</button><button type="button" data-o="0" data-f="Esse seria por D–F, com 4 + 5 + 6.">15</button><p class="fb" role="status"></p></div>
+<div class="quiz"><p class="q">O que cada roteador guarda na tabela de encaminhamento?</p><button type="button" data-o="0" data-f="Só o próximo salto.">O caminho completo</button><button type="button" data-o="1" data-f="O resto é decidido adiante.">O próximo salto para cada rede</button><button type="button" data-o="0" data-f="O mapa fica no plano de controle.">O mapa inteiro</button><p class="fb" role="status"></p></div>
+    <div class="caixa fato"><p class="tit">📚 Para ler</p><p>Kurose e Ross, 8ª ed., seções 5.1 e 5.2.1.</p></div>
+    <nav class="prox" aria-label="Outros encontros"><a href="e26.html">← E26 · Encaminhamento, rotas estáticas e ICMP</a><a href="e28.html">E28 · Vetor de distância e RIP →</a></nav>
+    </article>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-container">
+      <p class="footer-brand">Redes de Computadores I · Profª Angelita Rettore de Araujo</p>
+      <p class="footer-pill">IFC Campus Videira</p>
+      <p class="footer-year">© 2027 · Bacharelado em Ciência da Computação</p>
+    </div>
+  </footer>
+  <script src="../js/icones.js"></script>
+  <script src="../js/redes1.js"></script>
+  <script src="../js/glossario.js"></script>
+</body>
+</html>
