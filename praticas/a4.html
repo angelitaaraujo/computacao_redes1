@@ -36,15 +36,15 @@
   <main class="anim-main" id="conteudo">
     <nav class="anim-breadcrumb" aria-label="Você está em"><a href="../index.html">Início</a> › <a href="index.html">Práticas</a> › Plano de endereçamento da AngelCorp</nav>
     <div class="anim-titulo"><h2>A4 · Plano de endereçamento da AngelCorp</h2><span class="quadradinhos" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></div>
-    <p><span class="selo e">A4</span><span class="selo">Encontro 23</span><span class="selo">Papel, depois Packet Tracer ou Bancada</span></p>
+    <p><span class="selo e">A4</span><span class="selo">Encontro 23</span><span class="selo">Papel, depois Bancada</span></p>
     <p class="so-simples">✂️ Divida o bloco. Confira. Monte e teste.</p>
     <article class="aula-corpo">
     <div class="decisao"><b>Missão</b>Você recebeu um bloco de endereços e seis redes para atender. Entregue um plano sem sobreposição, monte uma parte dele e ache os erros no plano que um fornecedor deixou.</div>
 <h3>Como a atividade funciona</h3>
 <ul>
 <li>Cada pessoa tem bloco, quantidades e plano com defeito próprios.</li>
-<li>O plano é feito <strong>no papel</strong>, sem calculadora de sub-rede. Depois você confere no simulador.</li>
-<li>A entrega é no Moodle, sem foto: digite a tabela e anexe o arquivo do simulador.</li>
+<li>O plano é feito <strong>no papel</strong>, sem calculadora de sub-rede. Depois você confere na Bancada.</li>
+<li>A entrega é no Moodle, sem foto: digite a tabela e anexe o projeto salvo pela Bancada.</li>
 <li>Conta para a nota: o plano, a rede funcionando, os erros achados e as justificativas.</li>
 <li>Prazo: ao fim do encontro 23.</li>
 <li>As sete atividades (A1 a A7) têm o mesmo peso.</li>
@@ -61,17 +61,22 @@
 <ol>
 <li>Monte dois roteadores ligados pelo Enlace 1, com a maior rede de um lado e a segunda maior do outro.</li>
 <li>Gateway no <strong>primeiro</strong> endereço de host. PC no <strong>último</strong>.</li>
-<li>Crie as rotas estáticas, uma em cada roteador.</li>
-<li>Teste PC a PC. Guarde o resultado de <code>show ip route</code> dos dois.</li>
+<li>Em cada roteador, deixe as rotas em <strong>Manual</strong> e crie uma rota estática.</li>
+<li>Teste PC a PC com um Ping. Anote a <strong>Tabela de rotas</strong> dos dois (aba Tabelas).</li>
 </ol>
+<p>Os passos na Bancada estão no <a href="../encontros/e23.html">encontro 23</a>.</p>
 <h3>Passo 3. Achar os erros do fornecedor</h3>
 <p>O plano da segunda tabela tem <strong>dois</strong> erros. Para cada um: diga qual é, mostre a conta que prova e escreva o valor corrigido.</p>
 <h3>Passo 4. Crescer</h3>
-<p>A empresa vai abrir mais uma rede, com a quantidade indicada na última linha da sua tabela. Cabe no que sobrou, sem mexer no que já existe? Mostre onde.</p>
+<p>A empresa vai abrir mais uma rede, com a quantidade indicada na última linha da sua tabela. Cabe no que sobrou, sem mexer no que já existe?</p>
+<ul>
+<li><strong>Se couber:</strong> mostre onde.</li>
+<li><strong>Se não couber:</strong> prove com os endereços que sobraram e diga qual é o menor bloco a pedir ao provedor para essa rede.</li>
+</ul>
 <h3>O que entregar</h3>
 <ul>
 <li>A tabela do Passo 1 e o que sobrou do bloco.</li>
-<li>O arquivo do simulador e as duas tabelas de rotas.</li>
+<li>O projeto salvo pela Bancada e as duas tabelas de rotas.</li>
 <li>Os dois erros, com a prova.</li>
 <li>A resposta do Passo 4 e uma frase: o que teria acontecido se você tivesse alocado as redes na ordem em que elas aparecem na tabela?</li>
 </ul>
@@ -94,7 +99,14 @@
 'use strict';
 R1.atividade('A4', function (g) {
   var I = R1.ip, base = g.de([10 * 16777216 + g.int(1, 254) * 65536, (172 * 256 + g.int(16, 31)) * 65536]) + g.int(1, 60) * 1024;
-  var nec = g.mistura([['Produção', g.int(140, 240)], ['Escritório', g.int(70, 118)], ['Laboratório', g.int(34, 58)], ['Câmeras', g.int(17, 28)]]).concat([['Enlace 1 (entre roteadores)', 2], ['Enlace 2 (entre roteadores)', 2]]), cr = g.int(26, 48) * 10;
+  /* Cada perfil diz os bits de host das quatro redes: muda os prefixos de uma matrícula para outra. */
+  var bits = g.de([[9, 6, 5, 4], [8, 8, 6, 5], [8, 7, 7, 5], [9, 7, 6, 5], [8, 8, 7, 6], [7, 7, 6, 4], [9, 8, 6, 4], [8, 7, 6, 6]]);
+  var tam = g.mistura(bits).map(function (b) { return g.int(Math.pow(2, b - 1), Math.pow(2, b) - 4); });
+  var nec = ['Produção', 'Escritório', 'Laboratório', 'Câmeras'].map(function (n, i) { return [n, tam[i]]; }).concat([['Enlace 1 (entre roteadores)', 2], ['Enlace 2 (entre roteadores)', 2]]);
+  /* Rede nova: em metade dos casos cabe no que sobra; na outra metade, não. */
+  var usado = bits.reduce(function (t, b) { return t + Math.pow(2, b); }, 8), livre = 512;
+  while (livre > 16 && Math.ceil(usado / livre) * livre + livre > 1024) livre /= 2;
+  var bloco = g.int(0, 1) ? livre : livre * 2, cr = g.int((bloco > 512 ? livre : bloco) / 2, (bloco > 512 ? livre : bloco) - 4);
   R1.$('#tv').innerHTML = R1.tabela({ cols: ['Item', 'Valor'], lin: [['<b>Bloco</b>', '<b>' + I.txt(base) + '/22</b>']].concat(nec.map(function (n) { return [n[0], n[1] + (n[1] > 2 ? ' equipamentos, mais o gateway' : ' endereços')]; })).concat([['Rede nova do Passo 4', cr + ' equipamentos, mais o gateway']]) });
   var f = (192 * 256 + 168) * 65536 + g.int(10, 200) * 256, sob = g.de([144, 160, 176]), d = g.de([16, 48]), nm = g.mistura(['Vendas', 'Estoque', 'Suporte', 'Telefones', 'Visitantes']);
   var P = [[f, 25], [f + 128, 26], [f + sob, 28], [f + 192 + d, 27], [f + 192 + (d === 16 ? 48 : 0), 28]];

@@ -53,47 +53,44 @@
 <li>O que sobrou está num bloco contínuo, ou em migalhas?</li>
 </ol>
 <p>Se as cinco respostas são sim, você não precisa que ninguém confirme. É assim que se trabalha de verdade.</p>
-<h3>Comandos no Packet Tracer</h3>
-<pre tabindex="0"><code>! ---- roteador ----
-interface gi0/0
- ip address 192.168.40.1 255.255.255.0
- no shutdown
-interface s0/0/0
- ip address 192.168.41.225 255.255.255.252
- no shutdown
-
-! rota para uma rede do outro lado (assunto do encontro 26)
-ip route 192.168.41.0 255.255.255.128 192.168.41.226
-
-! ---- conferir ----
-show ip interface brief
-show ip route
-ping 192.168.41.226
-</code></pre>
+<h3>Passos na Bancada</h3>
+<ol>
+<li>Coloque dois <strong>Roteadores</strong> e dois <strong>PCs</strong>. Ligue com cabo: PC, roteador, roteador, PC.</li>
+<li>Em cada roteador, aba <strong>Configuração</strong>: escreva o endereço e a máscara de cada porta usada.</li>
+<li>No mesmo painel, em <strong>Rotas do roteador</strong>, escolha <strong>Manual</strong>. Preencha a <strong>Nova rota</strong> (rede do outro lado, máscara e próximo salto) e toque <strong>Adicionar rota</strong>.</li>
+<li>Em cada PC, aba <strong>Configuração</strong>: endereço, máscara e gateway.</li>
+<li>Em <strong>Envios</strong>, toque <strong>+ Novo envio</strong> e crie um <strong>Ping</strong> de um PC ao outro.</li>
+<li>Abra a vista <strong>Tempo</strong> e avance. Depois, na aba <strong>Tabelas</strong> de cada roteador, leia a <strong>Tabela de rotas</strong>.</li>
+</ol>
+<p>As rotas estáticas são o assunto do encontro 26. Aqui basta uma em cada roteador.</p>
 <h3>Quando não funciona</h3>
 <div class="tab-rola"><table class="tab">
 <thead>
 <tr>
-<th>Sintoma</th>
+<th>O que a Bancada mostra</th>
 <th>Causa provável</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>% 192.168.41.0 overlaps with ...</code></td>
-<td>duas interfaces na mesma sub-rede: o plano tem sobreposição</td>
+<td><code>sem gateway</code></td>
+<td>o PC está sem gateway, ou o gateway está em outra sub-rede</td>
 </tr>
 <tr>
-<td><code>Bad mask /25 for address ...</code></td>
-<td>você usou o endereço de rede ou o de difusão no host</td>
+<td><code>sem rota</code></td>
+<td>falta rota num roteador, na ida <strong>ou na volta</strong></td>
 </tr>
 <tr>
-<td>O ping vai ao gateway, mas não passa dele</td>
-<td>falta rota, na ida <strong>ou na volta</strong></td>
+<td><code>ARP sem resposta</code></td>
+<td>gateway ou próximo salto com o endereço errado</td>
 </tr>
 <tr>
 <td>Alguns PCs falam, outros não</td>
 <td>máscara diferente entre os PCs</td>
+</tr>
+<tr>
+<td>Nenhum aviso, mas o plano está errado</td>
+<td>a sobreposição pode passar sem aviso: use as cinco perguntas</td>
 </tr>
 </tbody>
 </table></div>
