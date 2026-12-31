@@ -133,7 +133,7 @@
 'use strict';
 R1.atividade('A6', function (g) {
   var s = g.de([['AS 100 – AS 200'], ['AS 100 – AS 300'], ['AS 300 – AS 500'], ['AS 500 – AS 400'], ['AS 200 – AS 400']]);
-  var pq = g.de([['AS 200', 'AS 200'], ['AS 200', 'AS 300'], ['AS 500', 'AS 300']]);
+  var pq = g.de([['AS 200', 'AS 200'], ['AS 200', 'AS 300'], ['AS 500', 'AS 200']]);
   R1.$('#tv').innerHTML = R1.tabela({ cols: ['Item', 'Seu valor'], lin: [['Previsão B: prepend no AS 400', g.int(2, 5)], ['Previsão B: vizinho que recebe o prepend', pq[0]], ['Previsão C: preferência local no AS 100', g.int(11, 30) * 10], ['Previsão C: para o que vem do vizinho', pq[1]], ['Previsão D: sessão que você derruba', s[0]], ['Parte 2, item 3: onde filtrar', g.de(['lista de <b>saída</b> em A, para o vizinho Q', 'lista de <b>entrada</b> em Q, vinda do vizinho A'])]] });
 });
 })();
