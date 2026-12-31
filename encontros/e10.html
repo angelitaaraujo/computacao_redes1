@@ -40,13 +40,51 @@
     <p class="so-simples">🧪 Hoje você calcula, simula e compara os dois números.</p>
     <article class="aula-corpo">
     <div class="decisao"><b>Pergunta do encontro</b>A conta que você fez no papel aparece na simulação?</div>
-    <div class="caixa fato"><p class="tit">Ao final você consegue</p><ul><li>prever atraso e vazão de um enlace antes de simular</li><li>ler um arquivo de trace do NS2</li><li>explicar a diferença entre o previsto e o medido</li><li>escolher o parâmetro certo para cumprir um prazo</li></ul></div>
+    <div class="caixa fato"><p class="tit">Ao final você consegue</p><ul><li>prever atraso e vazão de um enlace antes de simular</li><li>tirar transmissão e propagação das medições da simulação</li><li>explicar a diferença entre o previsto e o medido</li><li>escolher o parâmetro certo para cumprir um prazo</li></ul></div>
 <h3>A atividade</h3>
-<a class="ver-anim" href="../praticas/a1.html"><span class="ic" aria-hidden="true">🧪</span><span><b>A1 · Prever e medir um enlace</b><small>Calcule o atraso do seu enlace, simule no NS2 e compare. Depois cumpra um prazo.</small></span></a>
+<a class="ver-anim" href="../praticas/a1.html"><span class="ic" aria-hidden="true">🧪</span><span><b>A1 · Prever e medir um enlace</b><small>Calcule o atraso do seu enlace, simule e compare. Depois cumpra um prazo.</small></span></a>
 <h3>Antes de começar: reveja estas duas</h3>
 <a class="ver-anim" href="../animacoes/atraso-nodal.html"><span class="ic" aria-hidden="true">⏱️</span><span><b>Transmissão e propagação</b><small>Mude tamanho, taxa e distância e veja o pacote entrar e viajar no enlace.</small></span></a>
 <a class="ver-anim" href="../animacoes/fila-e-perda.html"><span class="ic" aria-hidden="true">🚦</span><span><b>Fila e perda de pacotes</b><small>Ajuste a chegada, a taxa e o tamanho da fila. Veja a fila encher e perder pacotes.</small></span></a>
-<h3>O NS2 em cinco minutos</h3>
+<h3>A Bancada em cinco minutos</h3>
+<p>A <a href="https://angelitaaraujo.github.io/bancada/">Bancada</a> é um simulador de <strong>eventos discretos</strong>: ela não faz o tempo correr, ela pula de um evento para o próximo. Você monta a rede no desenho, cria um envio e vai à vista <strong>Tempo</strong>.</p>
+<div class="tab-rola"><table class="tab">
+<thead>
+<tr>
+<th>O que ajustar</th>
+<th>Onde</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Taxa</td>
+<td>na <strong>placa</strong> dos aparelhos das duas pontas (clique no aparelho; a lista tem taxas de 100 kb/s a 10 Gb/s)</td>
+</tr>
+<tr>
+<td>Distância</td>
+<td>no <strong>cabo</strong>, em <strong>Comprimento (m)</strong></td>
+</tr>
+<tr>
+<td>Tamanho do pacote</td>
+<td>no envio <strong>Rajadas (UDP)</strong>, em <strong>Tamanho de cada pacote (bytes)</strong></td>
+</tr>
+<tr>
+<td>Quantidade de pacotes</td>
+<td>no envio <strong>Rajadas (UDP)</strong>, em <strong>Pacotes por rajada</strong></td>
+</tr>
+<tr>
+<td>Resultados</td>
+<td>no rodapé, em <strong>Medições, gargalo e previsão</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Para rodar até o fim, clique em <strong>⏭⏭ Ir ao fim</strong>. Na A1, o arquivo já vem com a taxa, o tamanho e a quantidade de pacotes.</p>
+<div class="caixa conta"><p class="tit">🧮 Conta · Tirando os atrasos das medições</p><p>Um envio de 21 pacotes de 1.500 bytes, todos de uma vez. Medições mostra atraso mínimo de <strong>6,2 ms</strong> e máximo de <strong>30,2 ms</strong>.</p>
+<ul>
+<li><strong>Transmissão:</strong> o último pacote espera os 20 da frente. (30,2 − 6,2) ÷ 20 = <strong>1,2 ms</strong>. Logo R = 12.000 ÷ 0,0012 = 10 Mb/s.</li>
+<li><strong>Propagação:</strong> o primeiro pacote não espera. 6,2 − 1,2 = <strong>5 ms</strong>. Logo d = 0,005 × 2 × 10⁸ = 1.000 km.</li>
+</ul></div>
+<h3>Plano B: o NS2 em cinco minutos</h3>
 <p>O <strong>NS2</strong> é um simulador de <strong>eventos discretos</strong>: ele não faz o tempo correr, ele pula de um evento para o próximo. Você descreve a rede num roteiro em Tcl, ele calcula tudo e grava dois arquivos:</p>
 <ul>
 <li><code>.nam</code>: a animação, aberta no programa NAM;</li>
@@ -79,7 +117,7 @@
 </tbody>
 </table></div>
 <p>O atraso que você escreve no enlace é só o de <strong>propagação</strong>. O de transmissão o simulador calcula pelo tamanho do pacote.</p>
-<h3>Ler o trace</h3>
+<h3>Plano B: ler o trace</h3>
 <pre tabindex="0"><code>+ 0.5      0 1 cbr 1500 ------- 1 0.0 1.0 0 0
 - 0.5      0 1 cbr 1500 ------- 1 0.0 1.0 0 0
 - 0.5012   0 1 cbr 1500 ------- 1 0.0 1.0 1 1
@@ -125,16 +163,16 @@ r 0.5062   0 1 cbr 1500 ------- 1 0.0 1.0 0 0
 <p>Confira nesta ordem:</p>
 <ol>
 <li>bits e bytes trocados;</li>
-<li>km e m, Mb e kb;</li>
-<li>duas linhas de pacotes diferentes (compare a última coluna);</li>
+<li>km e m (na Bancada o cabo é em metros), Mb e kb;</li>
+<li>pacotes trocados: na Bancada, o atraso mínimo é do primeiro e o máximo é do último. No trace, compare a última coluna;</li>
 <li>tempo na fila somado sem querer: use o primeiro pacote, que não espera.</li>
 </ol>
-<p>Se depois disso ainda sobrar diferença, ela costuma ser de arredondamento do trace.</p>
-<div class="caixa seguranca"><p class="tit">🔒 Segurança</p><p>O trace mostra quem falou com quem, quando e quanto, mesmo sem mostrar o conteúdo. Isso são <strong>metadados</strong>. Numa rede real, cifrar o conteúdo não esconde os metadados.</p></div>
+<p>Se depois disso ainda sobrar diferença, ela costuma ser de arredondamento. A Bancada mostra três algarismos.</p>
+<div class="caixa seguranca"><p class="tit">🔒 Segurança</p><p>O registro de eventos da Bancada e o trace do NS2 mostram quem falou com quem, quando e quanto, mesmo sem mostrar o conteúdo. Isso são <strong>metadados</strong>. Numa rede real, cifrar o conteúdo não esconde os metadados.</p></div>
 <h3>Teste rápido</h3>
-<div class="quiz"><p class="q">No trace, um pacote tem <code>+</code> em 0,80, <code>-</code> em 0,83 e <code>r</code> em 0,85. Quanto tempo ele esperou na fila?</p><button type="button" data-o="0" data-f="Esse é o tempo total no enlace, da chegada à fila até a recepção.">50 ms</button><button type="button" data-o="1" data-f="Do + ao -: 0,83 − 0,80.">30 ms</button><button type="button" data-o="0" data-f="Do - ao r é transmissão mais propagação.">20 ms</button><p class="fb" role="status"></p></div>
+<div class="quiz"><p class="q">Um pacote entra na fila em 0,80 s, começa a sair em 0,83 s e chega em 0,85 s. Quanto tempo ele esperou na fila?</p><button type="button" data-o="0" data-f="Esse é o tempo total, da entrada na fila até a chegada.">50 ms</button><button type="button" data-o="1" data-f="Da entrada na fila até começar a sair: 0,83 − 0,80.">30 ms</button><button type="button" data-o="0" data-f="De começar a sair até chegar é transmissão mais propagação.">20 ms</button><p class="fb" role="status"></p></div>
 <div class="quiz"><p class="q">Para entregar um arquivo grande em menos tempo por um enlace de 200 km, o que muda mais o resultado?</p><button type="button" data-o="1" data-f="Com arquivo grande, a transmissão domina.">Aumentar a taxa do enlace</button><button type="button" data-o="0" data-f="Economiza 0,1 ms.">Encurtar o caminho em 20 km</button><button type="button" data-o="0" data-f="Aumenta a soma dos cabeçalhos e não ajuda num salto só.">Usar pacotes menores num único enlace</button><p class="fb" role="status"></p></div>
-    <div class="caixa fato"><p class="tit">📚 Para ler</p><p>Kurose e Ross, 8ª ed., seção 1.4. Documentação do NS2, capítulos sobre enlaces e trace.</p></div>
+    <div class="caixa fato"><p class="tit">📚 Para ler</p><p>Kurose e Ross, 8ª ed., seção 1.4. Para o plano B, a documentação do NS2, capítulos sobre enlaces e trace.</p></div>
     <nav class="prox" aria-label="Outros encontros"><a href="e09.html">← E9 · Meios físicos e tecnologias de acesso</a><a href="e11.html">E11 · Enlace: quadros e detecção de erros →</a></nav>
     </article>
   </main>
