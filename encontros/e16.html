@@ -71,78 +71,80 @@
 <li>Toda porta tem dono, inclusive as vazias?</li>
 <li>Que tráfego <strong>não</strong> deve passar? Escreva em uma frase.</li>
 </ol>
-<h3>Comandos no Packet Tracer</h3>
-<pre tabindex="0"><code>! ---- switch: criar VLANs e portas de acesso ----
-enable
-configure terminal
-vlan 10
- name FINANCEIRO
-interface range fa0/1 - 6
- switchport mode access
- switchport access vlan 10
- spanning-tree portfast
-
-! ---- switch: tronco ----
-interface gi0/1
- switchport mode trunk
- switchport trunk native vlan 999
- switchport trunk allowed vlan 10,20
-
-! ---- roteador: uma subinterface por VLAN ----
-interface gi0/0
- no shutdown
-interface gi0/0.10
- encapsulation dot1Q 10
- ip address 192.168.10.1 255.255.255.0
-
-! ---- conferir ----
-show vlan brief
-show interfaces trunk
-show ip interface brief
-show mac address-table
-show spanning-tree
-</code></pre>
-<div class="caixa fato"><p class="tit">Do outro lado do curso</p><p>Os números deste quadro são só exemplo. Os seus vêm da matrícula, na página da atividade.</p></div>
+<h3>Passos na Bancada</h3>
+<p><strong>Switch: porta de acesso</strong></p>
+<ol>
+<li>Clique no switch e abra a aba <strong>Configuração</strong>. Vá até <strong>VLAN</strong>.</li>
+<li>Na porta do PC, em <strong>modo</strong>, deixe <strong>Acesso (uma VLAN)</strong>.</li>
+<li>Em <strong>Número da VLAN</strong>, escreva o número, por exemplo <code>10</code>. Aperte Enter.</li>
+</ol>
+<p>A Bancada não pede nome de VLAN. O nome fica no seu plano.</p>
+<p><strong>Tronco</strong></p>
+<ol>
+<li>Na porta que liga os dois switches, em <strong>modo</strong>, escolha <strong>Tronco (várias VLANs)</strong>.</li>
+<li>Em <strong>VLANs permitidas (vazio = todas)</strong>, escreva as VLANs, por exemplo <code>10, 20</code>.</li>
+<li>Em <strong>VLAN nativa (sem etiqueta)</strong>, escreva o número, por exemplo <code>999</code>.</li>
+<li>Faça o mesmo na outra ponta e na porta do switch que vai ao roteador.</li>
+</ol>
+<p><strong>Roteador: uma subinterface por VLAN</strong></p>
+<ol>
+<li>Clique no roteador e abra a aba <strong>Configuração</strong>. Vá até <strong>VLAN</strong>.</li>
+<li>Na porta ligada ao switch, em <strong>subinterfaces</strong>, escreva VLAN, endereço e prefixo, assim: <code>10:192.168.10.1/24, 20:192.168.20.1/24</code>.</li>
+</ol>
+<p><strong>PC</strong></p>
+<p>Na aba <strong>Configuração</strong>, escreva o <strong>endereço IP</strong>, a <strong>Máscara</strong> e o <strong>Gateway (roteador desta rede)</strong>.</p>
+<p><strong>Conferir</strong></p>
+<ol>
+<li>Em <strong>Envios</strong>, toque <strong>+ Novo envio</strong> e crie um <strong>Ping</strong> de um PC a outro.</li>
+<li>Abra a vista <strong>Tempo</strong> e toque <strong>⏭⏭ Ir ao fim</strong>. Leia o resultado em <strong>Envios</strong>.</li>
+<li>Abra o <strong>Registro de eventos (texto)</strong>. Ele diz onde o quadro foi descartado, e por quê.</li>
+<li>Na aba <strong>Tabelas</strong> do switch, leia a <strong>Tabela de endereços MAC</strong>. Cada linha mostra a VLAN.</li>
+<li>Na aba <strong>Tabelas</strong> do roteador, leia a <strong>Tabela de rotas</strong>.</li>
+</ol>
+<div class="caixa fato"><p class="tit">Do outro lado do curso</p><p>Os números destes passos são só exemplo. Os seus vêm da matrícula, na página da atividade.</p></div>
 <h3>Quando não funciona</h3>
-<p>Teste <strong>de baixo para cima</strong>, um passo por vez:</p>
+<p>Teste <strong>de baixo para cima</strong>, um passo por vez. Primeiro a mesma VLAN no mesmo switch, depois entre switches, depois entre VLANs.</p>
+<p>Se <strong>Envios</strong> mostra <code>sem resposta ainda</code> depois de ir ao fim, procure o motivo no <strong>Registro de eventos (texto)</strong>:</p>
 <div class="tab-rola"><table class="tab">
 <thead>
 <tr>
-<th>Teste</th>
-<th>Se falhar, olhe</th>
+<th>O que a Bancada mostra</th>
+<th>Causa provável</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>PC → PC, mesma VLAN, mesmo switch</td>
-<td>VLAN da porta, IP e máscara</td>
+<td><code>ARP sem resposta</code></td>
+<td>a pergunta não teve resposta: VLAN da porta, lista permitida, endereço errado ou caminho sem cabo</td>
 </tr>
 <tr>
-<td>PC → PC, mesma VLAN, switch diferente</td>
-<td>tronco dos dois lados, lista permitida, VLAN criada nos <strong>dois</strong> switches</td>
+<td><code>VLAN ... não é permitida neste tronco</code></td>
+<td>essa VLAN falta na lista de um tronco</td>
 </tr>
 <tr>
-<td>PC → gateway</td>
-<td>subinterface, <code>encapsulation</code>, <code>no shutdown</code> da porta física</td>
+<td><code>quadro com etiqueta em porta de acesso</code></td>
+<td>uma ponta do tronco ficou em modo de acesso</td>
 </tr>
 <tr>
-<td>PC → PC de outra VLAN</td>
-<td>gateway configurado nos <strong>dois</strong> PCs</td>
+<td><code>sem gateway</code></td>
+<td>o PC que pergunta, ou o que responde, está sem gateway ou com gateway de outra sub-rede</td>
 </tr>
 <tr>
-<td>Só a VLAN nativa funciona</td>
-<td>tronco virou acesso, ou nativa diferente nas pontas</td>
+<td><code>VLAN ... sem subinterface no roteador</code></td>
+<td>falta a subinterface dessa VLAN, ou o número está errado</td>
 </tr>
 </tbody>
 </table></div>
+<p>Um aviso pode aparecer mesmo quando o ping volta. A difusão do ARP passa por várias portas.</p>
 <div class="caixa decidir"><p class="tit">🏢 Decidir na AngelCorp · Segmentar por setor ou por função?</p><p>A AngelCorp pode criar VLANs por <strong>setor</strong> (financeiro, vendas, suporte) ou por <strong>função</strong> (PCs, telefones, impressoras, câmeras, visitantes).</p>
 <p>Discutam: qual das duas facilita a regra "câmera não acessa a Internet"? Qual facilita a mudança de sala? Muitas empresas misturam. Qual mistura vocês fariam?</p></div>
-<div class="caixa seguranca"><p class="tit">🔒 Segurança · Prova negativa</p><p>Rede segura se prova pelo que <strong>não</strong> passa. Entregue ao menos um teste que <strong>falhou de propósito</strong>: visitante tentando chegar ao financeiro. Explique qual configuração barrou. Se passou, a segmentação é só enfeite.</p></div>
+<div class="caixa seguranca"><p class="tit">🔒 Segurança · Prova negativa</p><p>Rede segura se prova pelo que <strong>não</strong> passa. Entregue ao menos um teste que <strong>falhou de propósito</strong>: um ping entre VLANs diferentes, sem o cabo do roteador. Explique o que impediu a passagem. Se passou, a segmentação é só enfeite.</p>
+<p>Com o roteador ligado, ele liga as VLANs entre si. Barrar um setor específico exige regra de filtro no roteador, fora desta atividade.</p></div>
 <div class="caixa aula"><p class="tit">🧪 Em aula · Fim do encontro</p><p>Troque de lugar com um colega. Cada um causa <strong>um</strong> defeito na rede do outro. Conserte usando a tabela acima e anote quantos testes precisou.</p></div>
 <h3>Teste rápido</h3>
 <div class="quiz"><p class="q">PCs da VLAN 20 se falam no mesmo switch, mas não entre switches. A VLAN 10 funciona nos dois. Onde olhar primeiro?</p><button type="button" data-o="0" data-f="A VLAN 10 passa por ele.">No cabo entre os switches</button><button type="button" data-o="1" data-f="A 10 passa e a 20 não.">Na lista de VLANs permitidas do tronco</button><button type="button" data-o="0" data-f="Mesma VLAN não usa gateway.">No gateway dos PCs</button><p class="fb" role="status"></p></div>
 <div class="quiz"><p class="q">O roteador responde ao ping do gateway da VLAN 10, mas o ping para a VLAN 20 falha. Qual a causa mais comum?</p><button type="button" data-o="1" data-f="A pergunta chega, mas a resposta não sabe voltar.">O PC da VLAN 20 está sem gateway padrão</button><button type="button" data-o="0" data-f="O switch não precisa de IP para comutar.">O switch está sem IP</button><button type="button" data-o="0" data-f="Ele já falou com o gateway.">O cabo do PC da VLAN 10</button><p class="fb" role="status"></p></div>
-    <div class="caixa fato"><p class="tit">📚 Para ler</p><p>Anotações dos encontros 13 a 15. Guia de comandos nesta página.</p></div>
+    <div class="caixa fato"><p class="tit">📚 Para ler</p><p>Anotações dos encontros 13 a 15. Passos na Bancada nesta página.</p></div>
     <nav class="prox" aria-label="Outros encontros"><a href="e15.html">← E15 · VLAN, tronco e STP</a><a href="e17.html">E17 · Wi-Fi 1: canal, disputa e quadro →</a></nav>
     </article>
   </main>
