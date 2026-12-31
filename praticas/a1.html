@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Prever e medir um enlace — Redes de Computadores I</title>
-  <meta name="description" content="Calcule o atraso do seu enlace, simule no NS2 e compare. Depois cumpra um prazo.">
+  <meta name="description" content="Calcule o atraso do seu enlace, simule e compare. Depois cumpra um prazo.">
   <link rel="icon" href="../index_files/logotipo.png">
   <link rel="stylesheet" href="../css/basecoat.css">
   <link rel="stylesheet" href="../css/styles.css">
@@ -36,20 +36,20 @@
   <main class="anim-main" id="conteudo">
     <nav class="anim-breadcrumb" aria-label="Você está em"><a href="../index.html">Início</a> › <a href="index.html">Práticas</a> › Prever e medir um enlace</nav>
     <div class="anim-titulo"><h2>A1 · Prever e medir um enlace</h2><span class="quadradinhos" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></div>
-    <p><span class="selo e">A1</span><span class="selo">Encontro 10</span><span class="selo">NS2 e NAM</span></p>
+    <p><span class="selo e">A1</span><span class="selo">Encontro 10</span><span class="selo">Bancada (plano A) ou NS2 e NAM (plano B)</span></p>
     <p class="so-simples">🧪 Calcule primeiro. Depois simule. Compare os dois números.</p>
     <article class="aula-corpo">
     <div class="decisao"><b>Missão</b>A AngelCorp vai ligar uma filial. Preveja quanto tempo os dados levam no enlace, confira no simulador e diga o que mudar para cumprir o prazo.</div>
 <h3>Como a atividade funciona</h3>
 <ul>
 <li>Cada pessoa tem a sua taxa, a sua distância e o seu tamanho de pacote.</li>
+<li>Use a <a href="https://angelitaaraujo.github.io/bancada/">Bancada</a>. Se ela não abrir, use o NS2, no fim da página.</li>
 <li>A entrega é no Moodle, ao fim do encontro, sem foto e sem celular.</li>
 <li>Conta para a nota: a conta certa, a medida certa e a justificativa.</li>
 </ul>
     <section class="ac-card" id="matricula-caixa" aria-label="Matrícula"></section>
     <section id="valores" hidden>
-<section class="ac-card"><h3>Seus valores</h3><div id="tv"></div><div class="ac-controles"><button type="button" class="ac-btn primario" id="bx">⬇ Baixar a1.tcl</button></div>
-<details class="theory-details" style="margin-top:1rem"><summary class="theory-summary"><span>Ver o roteiro a1.tcl</span><span class="seta" aria-hidden="true">▼</span></summary><pre class="term" id="tcl" tabindex="0"></pre></details></section>
+<section class="ac-card"><h3>Seus valores</h3><div id="tv"></div><div class="ac-controles"><button type="button" class="ac-btn primario" id="bx">⬇ Baixar a1.bancada</button></div></section>
     </section>
 <h3>Passo 1. Prever (no papel, antes de simular)</h3>
 <ol>
@@ -60,33 +60,66 @@
 </ol>
 <p>Escreva a conta com as unidades. Converta bytes para bits e km para m.</p>
 <h3>Passo 2. Simular</h3>
-<p>O roteiro já vem com a sua taxa e o seu tamanho de pacote. <strong>Falta a propagação</strong>: na linha marcada com <code>COMPLETE</code>, troque <code>0ms</code> pelo valor que você calculou.</p>
-<pre tabindex="0"><code>ns a1.tcl          # roda a simulação
-nam a1.nam         # abre a animação
-grep '^-' a1.tr | head -3     # início da transmissão dos primeiros pacotes
-grep '^r' a1.tr | head -3     # recepção dos primeiros pacotes
-</code></pre>
-<h3>Passo 3. Medir</h3>
 <ol>
-<li><strong>Transmissão medida:</strong> tempo do segundo <code>-</code> menos o do primeiro <code>-</code>.</li>
-<li><strong>Total medido:</strong> tempo do primeiro <code>r</code> menos o do primeiro <code>-</code>.</li>
-<li><strong>Propagação medida:</strong> total menos transmissão.</li>
-<li>Compare com o Passo 1. Se a diferença passar de 1%, ache o motivo antes de seguir.</li>
+<li>Abra a <a href="https://angelitaaraujo.github.io/bancada/">Bancada</a>. Clique em <strong>Abrir</strong> e escolha o arquivo <code>a1.bancada</code>.</li>
+<li>Clique no cabo. Outro caminho: clique na Matriz e em <strong>Editar cabo</strong>. No painel do item, em <strong>Comprimento (m)</strong>, ponha a sua distância em <strong>metros</strong>. Aperte Enter. O arquivo vem com 1 m.</li>
+<li>No mesmo painel, veja <strong>Velocidade efetiva</strong>. Tem de ser a sua taxa. Não mude a placa dos computadores: a lista dela pode mostrar outro valor.</li>
+<li>Abra a vista <strong>Tempo</strong> e clique em <strong>⏭⏭ Ir ao fim</strong>.</li>
+<li>No rodapé, abra <strong>Medições, gargalo e previsão</strong>.</li>
+<li>Clique em <strong>Salvar</strong>. Dê ao arquivo o nome <code>a1-passo2.bancada</code>.</li>
+</ol>
+<p>A Matriz manda <strong>21 pacotes de uma vez</strong>. O primeiro não espera na fila. O último espera os 20 da frente.</p>
+<h3>Passo 3. Medir</h3>
+<p>Em Medições, procure a coluna do <strong>atraso</strong>. Entre parênteses estão o mínimo e o máximo. O número de fora é a média: não use.</p>
+<ol>
+<li><strong>Total do primeiro pacote:</strong> é o atraso mínimo.</li>
+<li><strong>Transmissão medida:</strong> (atraso máximo − atraso mínimo) ÷ 20.</li>
+<li><strong>Propagação medida:</strong> atraso mínimo menos transmissão.</li>
+<li>Compare com o Passo 1. A Bancada arredonda para três algarismos. Até 2% de diferença é normal. Se passar disso, ache o motivo antes de seguir.</li>
 </ol>
 <h3>Passo 4. Decidir</h3>
 <p>A tabela traz um arquivo e um prazo. Do jeito que está, o prazo <strong>não</strong> é cumprido.</p>
 <ol>
 <li>Calcule quanto tempo o arquivo leva hoje.</li>
 <li>Descubra a menor taxa que cumpre o prazo. Arredonde para uma taxa que se vende: 10, 20, 50, 100, 200, 500 ou 1.000 Mb/s.</li>
-<li>Rode de novo com a nova taxa e a quantidade de pacotes do arquivo (<code>set npac</code> no roteiro) e confira.</li>
+<li>Escolha a taxa abaixo e baixe o novo arquivo. Ele manda o arquivo inteiro, em pacotes do seu tamanho.</li>
+<li>Na Bancada, abra o arquivo, ponha de novo a distância em metros e vá ao fim.</li>
+<li>Em Medições, leia o <strong>Tempo total</strong> e compare com o prazo. Salve com o nome <code>a1-passo4.bancada</code>.</li>
 <li>Responda: por que mudar a distância ou o tamanho do pacote não resolveria?</li>
 </ol>
+<div class="ac-card"><div class="ajustes"><label>Taxa escolhida<select id="tx"><option value="">Escolha a taxa</option><option value="10">10 Mb/s</option><option value="20">20 Mb/s</option><option value="50">50 Mb/s</option><option value="100">100 Mb/s</option><option value="200">200 Mb/s</option><option value="500">500 Mb/s</option><option value="1000">1.000 Mb/s</option></select></label><button type="button" class="ac-btn primario" id="bx4" disabled>⬇ Baixar a1-arquivo.bancada</button></div><p class="msg" id="msg4" role="status">Gere os seus valores, no começo da página, para liberar o botão.</p><p>Neste tipo de cabo, a Bancada vai até 100 Mb/s. Acima disso, o tempo não muda.</p></div>
+
 <h3>O que entregar</h3>
 <ul>
 <li>A conta do Passo 1, com unidades.</li>
-<li>As linhas do trace que você usou e a medida.</li>
+<li>Os três números lidos em Medições: atraso mínimo e atraso máximo (Passo 2) e tempo total (Passo 4). Junte a conta que você fez com eles.</li>
+<li>Os dois arquivos salvos pela Bancada.</li>
 <li>A nova taxa, o tempo conferido na simulação e a justificativa em 3 a 5 frases.</li>
 </ul>
+<details class="theory-details" style="display:block;margin-top:1.5rem">
+<summary class="theory-summary"><span>Plano B: NS2 e NAM</span><span class="seta" aria-hidden="true">▼</span></summary>
+<div style="padding:0 1rem 1rem">
+<p>Use só se a Bancada não abrir. A conta e os critérios são os mesmos. No lugar dos números de Medições, entregue as linhas do trace.</p>
+<div class="ac-controles"><button type="button" class="ac-btn" id="bt" disabled>⬇ Baixar a1.tcl</button></div>
+<h4>O roteiro a1.tcl</h4>
+<pre class="term" id="tcl" tabindex="0">Gere os seus valores, no começo da página, para ver o roteiro.</pre>
+<h4>Simular</h4>
+<p>O roteiro já vem com a sua taxa e o seu tamanho de pacote. <strong>Falta a propagação</strong>: na linha marcada com <code>COMPLETE</code>, troque <code>0ms</code> pelo valor que você calculou.</p>
+<pre tabindex="0"><code>ns a1.tcl          # roda a simulação
+nam a1.nam         # abre a animação
+grep '^-' a1.tr | head -3     # início da transmissão dos primeiros pacotes
+grep '^r' a1.tr | head -3     # recepção dos primeiros pacotes</code></pre>
+<h4>Medir pelo trace</h4>
+<ol>
+<li><strong>Transmissão medida:</strong> tempo do segundo <code>-</code> menos o do primeiro <code>-</code>.</li>
+<li><strong>Total medido:</strong> tempo do primeiro <code>r</code> menos o do primeiro <code>-</code>.</li>
+<li><strong>Propagação medida:</strong> total menos transmissão.</li>
+<li>Compare com o Passo 1. Se a diferença passar de 1%, ache o motivo antes de seguir.</li>
+</ol>
+<h4>Conferir a nova taxa</h4>
+<p>Troque a taxa em <code>set taxa</code>. Ponha em <code>set npac</code> a quantidade de pacotes do arquivo. Rode de novo e confira o prazo.</p>
+</div>
+</details>
     <nav class="prox"><a href="../encontros/e10.html">← Texto do encontro 10</a></nav>
     </article>
   </main>
@@ -108,7 +141,26 @@ R1.atividade('A1', function (g, m) {
   var R = g.de([2, 4, 5, 8]), d = g.int(4, 40) * 50, L = g.de([500, 750, 1000, 1250, 1500]), F = g.int(3, 9), hoje = F * 8 / R, px = Math.max(1, Math.round(hoje * g.de([0.2, 0.25, 0.35, 0.45]) * 10) / 10);
   R1.$('#tv').innerHTML = R1.tabela({ cols: ['Grandeza', 'Seu valor'], lin: [['Taxa do enlace (R)', R + ' Mb/s'], ['Distância (d)', R1.n(d) + ' km de fibra'], ['Tamanho do pacote (L)', R1.n(L) + ' bytes'], ['Arquivo do Passo 4', F + ' MB (1 MB = 10⁶ bytes)'], ['Prazo do Passo 4', 'menos de ' + R1.n(px, 1) + ' s']] });
   var t = ['# Atividade A1 - Redes de Computadores I', '# Matricula: ' + m, 'set ns [new Simulator]', 'set tr [open a1.tr w]', '$ns trace-all $tr', 'set nf [open a1.nam w]', '$ns namtrace-all $nf', '', '# ---- valores da sua matricula ----', 'set taxa ' + R + 'Mb        ;# taxa do enlace', 'set tam  ' + L + '       ;# tamanho do pacote, em bytes', 'set prop 0ms        ;# COMPLETE: atraso de propagacao que voce calculou, por exemplo 2.5ms', 'set npac 5          ;# quantidade de pacotes', '', 'set n0 [$ns node]', 'set n1 [$ns node]', '$ns duplex-link $n0 $n1 $taxa $prop DropTail', '$ns queue-limit $n0 $n1 100000', '$ns duplex-link-op $n0 $n1 orient right', '$ns duplex-link-op $n0 $n1 queuePos 0.5', '', '# trafego: npac pacotes entregues de uma vez, para o enlace ficar sempre ocupado', 'set udp [new Agent/UDP]', '$udp set packetSize_ $tam', '$ns attach-agent $n0 $udp', 'set fim [new Agent/Null]', '$ns attach-agent $n1 $fim', '$ns connect $udp $fim', 'set cbr [new Application/Traffic/CBR]', '$cbr attach-agent $udp', '$cbr set packetSize_ $tam', '$cbr set rate_ 10Gb', '$cbr set maxpkts_ $npac', '', 'proc finish {} {', '    global ns tr nf', '    $ns flush-trace', '    close $tr', '    close $nf', '    puts "Pronto: veja a1.tr (trace) e a1.nam (animacao)"', '    exit 0', '}', '$ns at 0.5 "$cbr start"', '$ns at 120.0 "finish"', '$ns run', ''].join('\n');
-  R1.$('#tcl').textContent = t; R1.$('#bx').onclick = function () { R1.baixar('a1.tcl', t); };
+  /* Projeto da Bancada: dois PCs, um link dedicado de 1 m (o aluno completa) e uma rajada da Matriz para a Filial. */
+  function bancada(taxa, npac) {
+    function pc(id, nome, x, fila, fim) { return { id: id, tipo: 'pc', nome: nome, x: x, y: 200, portas: [{ id: 'p0', nic: taxa * 1e6, fila: fila }], config: { mac: '02:bc:00:00:00:0' + fim }, trava: 'editavel' }; }
+    return JSON.stringify({ versao: 1, meta: { titulo: 'A1 - matrícula ' + m, modo: 'tecnico', escala: 'mapa', criado: new Date().toISOString(), seq: 4 },
+      dispositivos: [pc('d1', 'Matriz', 200, 100000, 1), pc('d2', 'Filial', 600, 64, 2)],
+      cabos: [{ id: 'c3', tipo: 'link-dedicado', a: ['d1', 'p0'], b: ['d2', 'p0'], comprimento: 1 }],
+      envios: [{ id: 'e4', tipo: 'rajadas', inicio: 0, de: 'd1', para: 'd2', pacotes: npac, rajadas: 1, intervalo: 1, tamanhoPacote: L, transporte: 'udp' }],
+      simulacao: { semente: 1, fim: null }, atividade: null, aluno: null, enderecamento: { sub: [] }, sdn: { controlador: 'caminho', latencia: 0.005 }, falhas: [], planta: null, historico: [] }, null, 1);
+  }
+  R1.$('#bx').onclick = function () { R1.baixar('a1.bancada', bancada(R, 21)); };
+  var bt = R1.$('#bt'), bx4 = R1.$('#bx4'), tx = R1.$('#tx');
+  if (bt) { R1.$('#tcl').textContent = t; bt.disabled = false; bt.onclick = function () { R1.baixar('a1.tcl', t); }; }
+  if (bx4) {
+    bx4.disabled = false; R1.$('#msg4').textContent = '';
+    bx4.onclick = function () {
+      if (!tx.value) { R1.$('#msg4').textContent = 'Escolha a taxa primeiro.'; return; }
+      R1.$('#msg4').textContent = 'Arquivo baixado com ' + tx.options[tx.selectedIndex].text + '. O cabo vem com 1 m.';
+      R1.baixar('a1-arquivo.bancada', bancada(+tx.value, Math.ceil(F * 1e6 / L)));
+    };
+  }
 });
 })();
   </script>
