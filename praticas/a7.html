@@ -62,14 +62,14 @@
 </ol>
 <h3>Parte 2. A sua política</h3>
 <ol>
-<li>Escreva em cada switch o <strong>menor</strong> número de regras que cumpre a política sorteada. Use as prioridades da tabela.</li>
+<li>Escreva em cada switch o <strong>menor</strong> número de regras que cumpre a política sorteada. A regra que manda por S2 usa a prioridade principal da tabela. Se a política pedir uma exceção, a regra da exceção usa a prioridade principal + 100. Explique por que os dois números não podem ser iguais. Se pedir um descarte, a regra de descarte também usa a prioridade principal, porque vale para outro protocolo.</li>
 <li>Crie dois envios que <strong>provem</strong> a política: um que casa com a regra e outro que não casa.</li>
 <li>Olhe os contadores na aba <strong>Tabelas</strong>. Quais regras foram usadas, e quantas vezes?</li>
 <li>A resposta voltou pelo mesmo caminho da ida? Era para voltar? Se não, o que faltou?</li>
 </ol>
 <h3>Parte 3. Conflito e falha</h3>
 <ol>
-<li>Crie uma segunda regra, igual à sua, mas com ação <strong>descartar</strong> e a segunda prioridade da tabela. Preveja o que acontece e confira. Depois apague.</li>
+<li>Crie uma segunda regra, igual à sua regra que manda por S2: mesmo destino e mesmo protocolo. Use a ação <strong>descartar</strong> e a segunda prioridade da tabela. Preveja o que acontece e confira. Depois apague.</li>
 <li>Programe a queda do cabo entre S1 e S2. O que acontece com o tráfego da sua regra? E com o resto?</li>
 <li>O controlador sabia da queda. Por que não ajudou? Proponha uma mudança.</li>
 </ol>
