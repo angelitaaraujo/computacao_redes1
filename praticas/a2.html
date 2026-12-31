@@ -36,44 +36,59 @@
   <main class="anim-main" id="conteudo">
     <nav class="anim-breadcrumb" aria-label="Você está em"><a href="../index.html">Início</a> › <a href="index.html">Práticas</a> › Segmentar a AngelCorp com VLANs</nav>
     <div class="anim-titulo"><h2>A2 · Segmentar a AngelCorp com VLANs</h2><span class="quadradinhos" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></div>
-    <p><span class="selo e">A2</span><span class="selo">Encontro 16</span><span class="selo">Packet Tracer ou Bancada</span></p>
+    <p><span class="selo e">A2</span><span class="selo">Encontro 16</span><span class="selo">Bancada</span></p>
     <p class="so-simples">🧩 Separe os setores. Teste quem fala com quem. Guarde o arquivo.</p>
     <article class="aula-corpo">
-    <div class="decisao"><b>Missão</b>A AngelCorp pôs todo mundo na mesma rede, e um notebook de visitante já apareceu no financeiro. Separe os setores, ligue o que precisa ser ligado e prove que o resto está barrado.</div>
+    <div class="decisao"><b>Missão</b>A AngelCorp pôs todo mundo na mesma rede, e um notebook de visitante já apareceu no financeiro. Separe os setores, ligue o que precisa ser ligado e prove o que passa e o que não passa.</div>
 <h3>Como a atividade funciona</h3>
 <ul>
 <li>Cada pessoa tem números de VLAN, sub-redes e portas próprios.</li>
-<li>Pode usar o Packet Tracer ou a <a href="https://angelitaaraujo.github.io/bancada/">Bancada</a>.</li>
-<li>A entrega é o arquivo do simulador mais um texto curto, no Moodle. Sem foto e sem celular.</li>
+<li>Use a <a href="https://angelitaaraujo.github.io/bancada/">Bancada</a>.</li>
+<li>A entrega é o projeto salvo pela Bancada mais um texto curto, no Moodle. Sem foto e sem celular.</li>
 <li>Conta para a nota: o plano, a rede funcionando, a prova negativa e a explicação do defeito.</li>
 <li>Prazo: ao fim do encontro 16.</li>
 <li>As sete atividades (A1 a A7) têm o mesmo peso.</li>
 </ul>
     <section class="ac-card" id="matricula-caixa" aria-label="Matrícula"></section>
     <section id="valores" hidden>
-<section class="ac-card"><h3>Seus valores</h3><div id="tv"></div><div id="tl"></div><p id="df" class="ac-explica"></p></section>
+<section class="ac-card"><h3>Seus valores</h3><div id="tv"></div><div id="tl"></div><p id="df" class="ac-explica"></p><div class="ac-controles"><button type="button" class="ac-btn primario" id="bx">⬇ Baixar a2.bancada</button></div></section>
     </section>
 <h3>Passo 1. Planejar (antes de abrir o simulador)</h3>
 <ol>
 <li>Escreva a tabela com VLAN, nome, sub-rede, gateway e portas de cada switch.</li>
-<li>O gateway é o <strong>primeiro</strong> endereço utilizável de cada sub-rede. Os PCs começam no décimo.</li>
+<li>O gateway é o <strong>primeiro</strong> endereço utilizável de cada sub-rede.</li>
+<li>Os PCs começam no décimo: final <code>.10</code> no Switch 1 e <code>.11</code> no Switch 2. O PC extra usa <code>.12</code>.</li>
 <li>Escreva quantos domínios de difusão existem hoje e quantos vão existir.</li>
 </ol>
 <h3>Passo 2. Montar</h3>
 <ol>
-<li>Dois switches ligados por um <strong>tronco</strong>, e um roteador ligado ao Switch 1 por outro tronco.</li>
-<li>Um PC de cada setor em cada switch: 6 PCs.</li>
-<li>As portas vão para a VLAN da sua tabela. As livres ficam desligadas.</li>
-<li>O tronco leva só as VLANs que você usa, com a nativa da sua tabela.</li>
-<li>No roteador, uma subinterface por VLAN.</li>
+<li>No quadro dos seus valores, baixe o <code>a2.bancada</code>.</li>
+<li>Na <a href="https://angelitaaraujo.github.io/bancada/">Bancada</a>, toque <strong>Abrir</strong> e escolha o arquivo.</li>
+<li>Já vêm ligados dois <strong>Switches</strong>, um <strong>Roteador</strong> e 7 PCs. Falta configurar tudo.</li>
+<li>Há um PC de cada setor em cada switch. O 2º setor da tabela tem um PC extra no Switch 1, o <strong>S1-B</strong>.</li>
+<li>Cada PC está na primeira porta do seu setor. O S1-B está na segunda.</li>
+<li>Os cabos vêm prontos porque a Bancada usa sempre a primeira porta livre. Ela não deixa escolher a porta.</li>
+<li>Nos switches, ponha cada porta com PC na VLAN da sua tabela. A Bancada não desliga porta: deixe as portas sem cabo como estão.</li>
+<li>Há um <strong>tronco</strong> entre os switches (porta 23) e outro até o roteador (porta 24 do Switch 1). Cada tronco leva só as VLANs que você usa, com a nativa da sua tabela.</li>
+<li>No roteador, uma subinterface por VLAN, na porta 1.</li>
+<li>Em cada PC, escreva o endereço, a máscara e o gateway.</li>
 </ol>
-<p>O <a href="../encontros/e16.html">encontro 16</a> tem os comandos e a tabela de defeitos.</p>
+<p>O <a href="../encontros/e16.html">encontro 16</a> tem os passos na Bancada e a tabela de defeitos.</p>
 <h3>Passo 3. Provar</h3>
+<p>Em <strong>Envios</strong>, toque <strong>+ Novo envio</strong>. Escolha o tipo <strong>Ping</strong>, quem envia, quem recebe e <strong>Adicionar envio</strong>. São três envios:</p>
+<ul>
+<li>envio 1: PC do 2º setor, do S1 para o S1-B;</li>
+<li>envio 2: PC do 2º setor, do S1 para o S2;</li>
+<li>envio 3: do PC S1 do 2º setor para o PC S1 do 1º setor.</li>
+</ul>
+<p>Abra a vista <strong>Tempo</strong> e toque <strong>⏭⏭ Ir ao fim</strong>. Leia o resultado em <strong>Envios</strong>.</p>
+<p>Para o último teste, volte à vista <strong>Lógica</strong>. Clique no cabo do roteador e toque <strong>Apagar cabo</strong>. Rode de novo e leia o envio 3. Depois volte à vista <strong>Lógica</strong> e toque <strong>Desfazer</strong>.</p>
 <p>Preencha com o que <strong>você previu</strong> e com o que <strong>aconteceu</strong>:</p>
 <div class="tab-rola"><table class="tab">
 <thead>
 <tr>
 <th>Teste</th>
+<th>Envio</th>
 <th>Previsão</th>
 <th>Resultado</th>
 <th>Por quê</th>
@@ -82,47 +97,40 @@
 <tbody>
 <tr>
 <td>Mesma VLAN, mesmo switch</td>
+<td>1</td>
 <td></td>
 <td></td>
 <td></td>
 </tr>
 <tr>
 <td>Mesma VLAN, switches diferentes</td>
+<td>2</td>
 <td></td>
 <td></td>
 <td></td>
 </tr>
 <tr>
 <td>VLANs diferentes, com o roteador</td>
+<td>3</td>
 <td></td>
 <td></td>
 <td></td>
 </tr>
 <tr>
 <td>VLANs diferentes, sem o cabo do roteador</td>
-<td></td>
-<td></td>
-<td></td>
-</tr>
-<tr>
-<td>Visitantes para o setor protegido, com a regra</td>
+<td>3</td>
 <td></td>
 <td></td>
 <td></td>
 </tr>
 </tbody>
 </table></div>
-<p>Para a última linha, crie no roteador uma lista de acesso que barre os visitantes para o setor protegido e <strong>deixe o resto passar</strong>. Modelo, com números de exemplo:</p>
-<pre tabindex="0"><code>access-list 110 deny ip 10.9.30.0 0.0.0.255 10.9.10.0 0.0.0.255
-access-list 110 permit ip any any
-interface gi0/0.30
- ip access-group 110 in
-</code></pre>
+<p>A última linha é a sua <strong>prova negativa</strong>. Com o roteador ligado, ele liga as VLANs entre si: barrar um setor específico exige regra de filtro no roteador, fora desta atividade.</p>
 <h3>Passo 4. Causar e explicar um defeito</h3>
 <p>Aplique o defeito que saiu na sua tabela. Anote quais testes do Passo 3 mudam <strong>e quais não mudam</strong>. Depois conserte.</p>
 <h3>O que entregar</h3>
 <ul>
-<li>O arquivo do simulador, funcionando.</li>
+<li>O projeto funcionando. Toque <strong>Salvar</strong> e mude o nome do arquivo para <code>a2-pronto.bancada</code>.</li>
 <li>O plano do Passo 1 e a tabela do Passo 3.</li>
 <li>A explicação do defeito, em 3 a 5 frases: o que parou, o que continuou e por quê.</li>
 <li>Resposta curta: se a empresa crescer para 10 switches, o que você mudaria neste desenho?</li>
@@ -146,9 +154,20 @@ interface gi0/0.30
 'use strict';
 R1.atividade('A2', function (g, m) {
   var b = g.int(2, 24) * 10, v = [b + g.int(1, 3), b + g.int(4, 6), b + g.int(7, 9)], o = g.int(16, 199), nm = g.mistura(['FINANCEIRO', 'VENDAS', 'SUPORTE', 'PROJETOS', 'RH']).slice(0, 2).concat('VISITANTES'), c1 = g.int(3, 6), c2 = g.int(3, 6), nat = g.int(900, 998);
-  R1.$('#tv').innerHTML = R1.tabela({ titulo: 'Setores', cols: ['Setor', 'VLAN', 'Sub-rede', 'Portas no Switch 1', 'Portas no Switch 2'], lin: nm.map(function (n, i) { var a = i * c1 + 1, z = i * c2 + 1; return [n, v[i], '10.' + o + '.' + v[i] + '.0/24', 'fa0/' + a + ' a fa0/' + (a + c1 - 1), 'fa0/' + z + ' a fa0/' + (z + c2 - 1)]; }) });
-  R1.$('#tl').innerHTML = R1.tabela({ titulo: 'Outros valores', cols: ['Item', 'Valor'], lin: [['VLAN nativa do tronco', nat], ['Setor protegido dos visitantes', nm[0]], ['Tronco entre os switches', 'gi0/1 nos dois'], ['Tronco até o roteador', 'gi0/2 do Switch 1']] });
-  R1.$('#df').textContent = 'Seu defeito do Passo 4: ' + g.de(['retire a VLAN ' + v[1] + ' da lista permitida do tronco entre os switches.', 'ponha o PC de ' + nm[1] + ' do Switch 2 numa porta da VLAN ' + v[0] + ', sem mudar o IP dele.', 'troque o tronco do Switch 2 (gi0/1) para modo de acesso na VLAN ' + v[0] + '.', 'apague o gateway padrão do PC de ' + nm[1] + ' do Switch 1.']);
+  R1.$('#tv').innerHTML = R1.tabela({ titulo: 'Setores', cols: ['Setor', 'VLAN', 'Sub-rede', 'Portas no Switch 1', 'Portas no Switch 2'], lin: nm.map(function (n, i) { var a = i * c1 + 1, z = i * c2 + 1; return [n, v[i], '10.' + o + '.' + v[i] + '.0/24', 'porta ' + a + ' a ' + (a + c1 - 1), 'porta ' + z + ' a ' + (z + c2 - 1)]; }) });
+  R1.$('#tl').innerHTML = R1.tabela({ titulo: 'Outros valores', cols: ['Item', 'Valor'], lin: [['VLAN nativa do tronco', nat], ['Tronco entre os switches', 'porta 23 dos dois'], ['Tronco até o roteador', 'porta 24 do Switch 1']] });
+  R1.$('#df').textContent = 'Seu defeito do Passo 4: ' + g.de(['retire a VLAN ' + v[1] + ' da lista permitida do tronco entre os switches.', 'ponha o PC de ' + nm[1] + ' do Switch 2 numa porta da VLAN ' + v[0] + ' (mude o número da VLAN da porta dele), sem mudar o IP dele.', 'troque o tronco do Switch 2 (porta 23) para modo de acesso na VLAN ' + v[0] + '.', 'apague o gateway padrão do PC de ' + nm[1] + ' do Switch 1 (o S1, não o S1-B).']);
+  /* Projeto da Bancada já cabeado, sem configuração: a Bancada não deixa escolher a porta ao ligar um cabo. */
+  R1.$('#bx').onclick = function () {
+    var disp = [], cabos = [], seq = 0;
+    function novo(tipo, nome, x, y, np) { var id = 'd' + (++seq), p = []; for (var i = 0; i < np; i++) p.push({ id: 'p' + i, nic: 1e9, fila: 64 }); disp.push({ id: id, tipo: tipo, nome: nome, x: x, y: y, portas: p, config: { mac: '02:bc:00:00:00:' + (seq < 16 ? '0' : '') + seq.toString(16) }, trava: 'editavel' }); return id; }
+    function liga(a, pa, b, pb) { cabos.push({ id: 'c' + (++seq), tipo: 'cat6', a: [a, 'p' + (pa - 1)], b: [b, 'p' + (pb - 1)], comprimento: 10 }); }
+    var s1 = novo('switch', 'Switch 1', 275, 300, 24), s2 = novo('switch', 'Switch 2', 850, 300, 24), r = novo('roteador', 'Roteador', 275, 160, 4);
+    liga(r, 1, s1, 24); liga(s1, 23, s2, 23);
+    nm.forEach(function (n, i) { liga(novo('pc', 'PC ' + n + ' S1', [50, 200, 500][i], 450, 1), 1, s1, i * c1 + 1); liga(novo('pc', 'PC ' + n + ' S2', 700 + 150 * i, 450, 1), 1, s2, i * c2 + 1); });
+    liga(novo('pc', 'PC ' + nm[1] + ' S1-B', 350, 450, 1), 1, s1, c1 + 2);
+    R1.baixar('a2.bancada', JSON.stringify({ versao: 1, meta: { titulo: 'A2 - matrícula ' + m, modo: 'tecnico', escala: 'predio', criado: new Date().toISOString(), seq: seq }, dispositivos: disp, cabos: cabos, envios: [], simulacao: { semente: 1, fim: null }, atividade: null, aluno: null, enderecamento: { sub: [] }, sdn: { controlador: 'caminho', latencia: 0.005 }, falhas: [], planta: null, historico: [] }, null, 1));
+  };
 });
 })();
   </script>
